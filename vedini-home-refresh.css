@@ -1,0 +1,149 @@
+/* Vedini homepage refresh — preview branch only, December 2026.
+   Shared reader and audio behavior are intentionally untouched. */
+:root {
+  --home-paper:#fdfbf7;
+  --home-white:#fffefa;
+  --home-forest:#254d40;
+  --home-forest-2:#3c6853;
+  --home-ink:#344139;
+  --home-muted:#637269;
+  --home-gold:#b68b59;
+  --home-rose:#996d70;
+  --home-line:#e5e2d9;
+}
+html{scroll-behavior:smooth}
+.vedini-home{margin:0;background:#f0f2ed;color:var(--home-ink);font:16px/1.7 Georgia,"Times New Roman",serif}
+.vedini-home .page{max-width:1440px;min-height:100vh;margin:0 auto;padding:0 clamp(17px,4vw,64px);background:var(--home-paper)}
+.vedini-home .vedini-site-header{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px 25px;
+ margin:0;border:0;border-bottom:1px solid var(--home-line);border-radius:0;
+ background:var(--home-paper);padding:22px 0 19px;text-align:left
+}
+.vedini-home .vedini-brand{display:inline-flex;align-items:center;gap:11px;text-decoration:none;color:var(--home-forest);flex:none}
+.vedini-home .vedini-mark{display:inline-flex;width:52px;height:52px;align-items:center;justify-content:center}
+.vedini-home .vedini-mark svg{display:block;width:50px;height:50px}
+.vedini-home .vedini-brand-copy{display:flex;flex-direction:column;gap:3px}
+.vedini-home .vedini-wordmark{font:500 31px/1.1 Georgia,serif;letter-spacing:-.045em}
+.vedini-home .vedini-brand-tagline{font:600 9px/1.4 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:#876e60}
+.vedini-home .site-tabs{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(12px,2vw,29px);width:auto;margin:0}
+.vedini-home .site-tab{
+ display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 0 8px;
+ border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;box-shadow:none;
+ color:#637268;text-decoration:none;font:600 13px/1.4 system-ui,sans-serif;white-space:nowrap
+}
+.vedini-home .site-tab.active,.vedini-home .site-tab[aria-current="page"]{
+ background:transparent;color:var(--home-forest);border-bottom-color:var(--home-gold)
+}
+.vedini-home .site-tab:hover{background:transparent;color:var(--home-forest);border-bottom-color:#c5b49c}
+.vedini-home a:focus-visible{outline:3px solid #6a937c;outline-offset:4px}
+.vedini-home .home-hero{
+ position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+ text-align:center;min-height:530px;margin:25px 0 0;overflow:hidden;
+ padding:72px clamp(22px,5vw,76px);border:1px solid #e1e3da;border-radius:26px;
+ background:radial-gradient(circle at 14% 16%,#e8f1e6 0,transparent 34%),
+            radial-gradient(circle at 85% 78%,#f8ede7 0,transparent 38%),
+            linear-gradient(120deg,#f4f5ed 0%,#fffaf1 56%,#f8f1eb 100%)
+}
+.vedini-home .home-hero::after{
+ content:"";position:absolute;inset:18px;z-index:-1;pointer-events:none;
+ border:1px solid rgba(174,165,139,.20);border-radius:19px
+}
+.vedini-home .home-hero-inner{position:relative;max-width:910px;margin:auto}
+.vedini-home .hero-kicker,.vedini-home .section-eyebrow{
+ display:block;margin:0 0 17px;color:#956f56;font:700 11px/1.6 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase
+}
+.vedini-home .hero-lotus{display:block;width:64px;height:64px;margin:0 auto 16px;opacity:.86}
+.vedini-home .home-hero h1{
+ margin:0;color:var(--home-forest);font:400 clamp(39px,5.5vw,76px)/1.13 Georgia,serif;
+ letter-spacing:-.052em;text-wrap:balance
+}
+.vedini-home .home-hero h1 em{font-style:italic;font-weight:400;color:#8a6965}
+.vedini-home .hero-mantra{margin:20px 0 0;color:var(--home-forest-2);font:500 clamp(17px,1.8vw,22px)/1.45 Georgia,serif;letter-spacing:.025em}
+.vedini-home .hero-intro{margin:14px auto 0;max-width:620px;color:#526459;font:16px/1.85 Georgia,serif}
+.vedini-home .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:31px}
+.vedini-home .hero-primary,.vedini-home .hero-secondary{
+ display:inline-flex;justify-content:center;align-items:center;gap:13px;min-height:48px;
+ padding:12px 23px;border-radius:999px;text-decoration:none;
+ font:650 13px/1.4 system-ui,sans-serif;transition:transform .18s ease,background .18s ease
+}
+.vedini-home .hero-primary{color:#fff;background:var(--home-forest);border:1px solid var(--home-forest)}
+.vedini-home .hero-secondary{color:var(--home-forest);background:rgba(255,255,255,.6);border:1px solid #c9d4c7}
+.vedini-home .hero-primary:hover{background:#376a53;transform:translateY(-2px)}
+.vedini-home .hero-secondary:hover{background:#fff;transform:translateY(-2px)}
+.vedini-home .experience{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:39px auto 0;
+ max-width:1130px;padding:0 7px 39px;border-bottom:1px solid var(--home-line)
+}
+.vedini-home .experience-item{padding:12px clamp(16px,3vw,36px);text-align:center}
+.vedini-home .experience-item+.experience-item{border-left:1px solid var(--home-line)}
+.vedini-home .experience-number{font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;color:var(--home-gold)}
+.vedini-home .experience-item h2{margin:7px 0 7px;color:var(--home-forest);font:400 25px/1.2 Georgia,serif}
+.vedini-home .experience-item p{margin:0;color:var(--home-muted);font:14px/1.65 system-ui,sans-serif}
+.vedini-home .collections-section{max-width:1150px;margin:75px auto 0}
+.vedini-home .section-heading{text-align:center;margin:0 auto 31px;max-width:690px}
+.vedini-home .section-heading h2{margin:0 0 8px;font:400 clamp(31px,3.6vw,45px)/1.2 Georgia,serif;letter-spacing:-.035em;color:var(--home-forest)}
+.vedini-home .section-heading p:last-child{margin:9px auto 0;color:var(--home-muted);font:15px/1.65 system-ui,sans-serif}
+.vedini-home .featured-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vedini-home .featured-collection{
+ position:relative;display:flex;flex-direction:column;min-height:285px;padding:32px clamp(24px,3.6vw,45px);
+ border:1px solid #dde3d9;border-radius:22px;text-decoration:none;color:var(--home-ink);
+ background:linear-gradient(130deg,#f1f6ef,#fffdf8 68%);box-shadow:0 9px 28px rgba(41,62,49,.042);
+ transition:transform .18s ease,box-shadow .18s ease
+}
+.vedini-home .featured-collection:nth-child(2){background:linear-gradient(130deg,#faf0ea,#fffdfa 74%);border-color:#e8ded5}
+.vedini-home .featured-collection:hover{transform:translateY(-4px);box-shadow:0 17px 37px rgba(41,62,49,.09)}
+.vedini-home .collection-overline{font:700 11px/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#987963}
+.vedini-home .featured-collection h3{font:400 clamp(25px,2.5vw,34px)/1.24 Georgia,serif;letter-spacing:-.025em;color:var(--home-forest);margin:30px 0 5px}
+.vedini-home .featured-collection .collection-script{font:400 clamp(18px,2vw,23px)/1.6 "Noto Serif Devanagari","Kohinoor Devanagari",serif;color:#6f816c;margin:0 0 11px}
+.vedini-home .featured-collection .collection-description{font:15px/1.7 system-ui,sans-serif;color:#5c6e61;margin:0 0 25px}
+.vedini-home .collection-link{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font:700 13px/1.4 system-ui,sans-serif;color:var(--home-forest)}
+.vedini-home .upcoming{padding:31px 0 0}
+.vedini-home .upcoming-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:0 2px 15px}
+.vedini-home .upcoming-heading h3{margin:0;font:400 22px/1.25 Georgia,serif;color:var(--home-forest)}
+.vedini-home .upcoming-heading p{margin:0;color:var(--home-muted);font:12px/1.5 system-ui,sans-serif}
+.vedini-home .upcoming-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.vedini-home .upcoming-item{padding:20px 21px;border:1px solid var(--home-line);border-radius:16px;background:#faf9f5}
+.vedini-home .upcoming-item h4{margin:0 0 6px;color:#496052;font:500 19px/1.35 Georgia,serif}
+.vedini-home .upcoming-item .upcoming-script{font:17px/1.6 "Noto Serif Devanagari","Kohinoor Devanagari",serif;color:#7d887e;margin:0 0 10px}
+.vedini-home .upcoming-item .upcoming-status{font:700 11px/1.5 system-ui,sans-serif;color:#948474;letter-spacing:.065em;text-transform:uppercase}
+.vedini-home .why-vedini{display:grid;grid-template-columns:minmax(200px,.7fr) minmax(0,1.3fr);gap:clamp(20px,5vw,75px);margin:81px auto 0;max-width:1150px;padding:55px clamp(25px,5vw,62px);border:1px solid var(--home-line);border-radius:22px;background:#f1f4ec}
+.vedini-home .why-vedini h2{font:400 clamp(29px,3vw,40px)/1.23 Georgia,serif;letter-spacing:-.035em;color:var(--home-forest);margin:0}
+.vedini-home .why-vedini p{font:15px/1.9 Georgia,serif;color:#43594d;margin:0 0 15px}
+.vedini-home .why-vedini .signature{margin:22px 0 0;color:#987367;font:italic 17px/1.5 Georgia,serif}
+.vedini-home .bottom{margin-top:74px;padding:28px 0 34px;border-top:1px solid var(--home-line);text-align:center;color:#849087;font:12px/1.75 system-ui,sans-serif}
+.vedini-home .bottom a{color:var(--home-forest);text-decoration:none}
+.vedini-home .bottom a:hover{text-decoration:underline}
+@media(max-width:950px){
+ .vedini-home .vedini-site-header{justify-content:center}
+ .vedini-home .site-tabs{justify-content:center;width:100%}
+ .vedini-home .home-hero{min-height:480px}
+}
+@media(max-width:700px){
+ .vedini-home .page{padding:0 13px}
+ .vedini-home .vedini-site-header{justify-content:flex-start;padding:14px 3px 9px}
+ .vedini-home .vedini-mark{width:42px;height:42px}
+ .vedini-home .vedini-mark svg{width:42px;height:42px}
+ .vedini-home .vedini-wordmark{font-size:27px}
+ .vedini-home .vedini-brand-tagline{font-size:8px}
+ .vedini-home .site-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:21px;padding:0 2px;scrollbar-width:thin}
+ .vedini-home .site-tab{flex:none;font-size:12px;min-height:40px}
+ .vedini-home .home-hero{padding:47px 20px 52px;margin-top:13px;min-height:0;border-radius:19px}
+ .vedini-home .home-hero::after{inset:9px;border-radius:14px}
+ .vedini-home .hero-lotus{width:50px;height:50px}
+ .vedini-home .hero-intro{font-size:15px}
+ .vedini-home .hero-actions{flex-direction:column;align-items:stretch;gap:10px}
+ .vedini-home .experience{grid-template-columns:1fr;padding-bottom:15px;margin-top:20px}
+ .vedini-home .experience-item{padding:16px 15px}
+ .vedini-home .experience-item+.experience-item{border-left:0;border-top:1px solid var(--home-line)}
+ .vedini-home .collections-section{margin-top:49px}
+ .vedini-home .featured-grid,.vedini-home .upcoming-grid{grid-template-columns:1fr}
+ .vedini-home .featured-collection{min-height:238px;padding:27px 25px}
+ .vedini-home .featured-collection h3{margin-top:19px}
+ .vedini-home .upcoming-grid{gap:9px}
+ .vedini-home .upcoming-item{padding:15px 19px}
+ .vedini-home .why-vedini{grid-template-columns:1fr;margin-top:53px;padding:28px 23px;gap:19px}
+ .vedini-home .bottom{margin-top:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ .vedini-home .featured-collection,.vedini-home .hero-primary,.vedini-home .hero-secondary{transition:none}
+}
