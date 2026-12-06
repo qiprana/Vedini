@@ -11,6 +11,9 @@ let view="verses",pageIndex=0,selectedVerse=1;
 let lastSearch=null;
 let readerMode="study";
 const fullMeanings=new Map();
+const verseNavigation={};
+function verseStudyTitle(number,isDhyana){return isDhyana?(dhyana.find(v=>v.verse_number===number)?.title||""):(verseNavigation[number]?.title||"");}
+
 let activeAudioElement=null;
 function claimAudioFocus(audio){
  if(!audio)return;
@@ -1380,11 +1383,12 @@ function fitVerseLines(){
 }
 function fullCard(v,isDhyana){
  const n=v.verse_number,kn=language==="kn",reading=v.reading||{};
+ const title=verseStudyTitle(n,isDhyana);
  const lines=kn?(reading.kannada?.length?reading.kannada:(reading.devanagari||[]).map(kannadaFromDevanagari)):(reading.devanagari||[]);
  const info=(isDhyana?dhyanaData:verseData)[n]||{};
  const mean=kn?(v.meaning?.kannada||fullMeanings.get((isDhyana?"d-":"s-")+n)?.kn):(v.meaning?.english||fullMeanings.get((isDhyana?"d-":"s-")+n)?.en);
  const deep=anyMeaning(info,"traditional_interpretation");
- return "<article class='full-verse-card' id='"+(isDhyana?"dhyana-":"verse-")+n+"'><div class='full-verse-head'><strong>"+esc(langText(isDhyana?"Dhyāna "+n:"Śloka "+n,isDhyana?"ಧ್ಯಾನ "+n:"ಶ್ಲೋಕ "+n))+"</strong><button type='button' data-full-start='"+(isDhyana?"d":"s")+"-"+n+"'>▶ Start here</button></div><div class='full-script' lang='"+(kn?"kn":"sa")+"'>"+lines.map(verseLine).join("")+"</div><div class='full-iast'>"+(reading.iast||[]).map(verseLine).join("")+"</div><section class='full-simple'><strong>"+esc(langText("Simple meaning","ಸರಳ ಅರ್ಥ"))+"</strong><p>"+esc(mean||"")+"</p></section>"+(deep?"<details class='full-deep'><summary>"+esc(langText("Deeper meaning","ಆಳವಾದ ಅರ್ಥ"))+"</summary>"+richParagraphs(deep)+"</details>":"")+"</article>";
+ return "<article class='full-verse-card' id='"+(isDhyana?"dhyana-":"verse-")+n+"'><div class='full-verse-head'><strong>"+esc(langText(isDhyana?"Dhyāna "+n:"Śloka "+n,isDhyana?"ಧ್ಯಾನ "+n:"ಶ್ಲೋಕ "+n))+(title?" <span class='vedini-verse-title' lang='en'>· "+esc(title)+"</span>":"")+"</strong><button type='button' data-full-start='"+(isDhyana?"d":"s")+"-"+n+"'>▶ Start here</button></div><div class='full-script' lang='"+(kn?"kn":"sa")+"'>"+lines.map(verseLine).join("")+"</div><div class='full-iast'>"+(reading.iast||[]).map(verseLine).join("")+"</div><section class='full-simple'><strong>"+esc(langText("Simple meaning","ಸರಳ ಅರ್ಥ"))+"</strong><p>"+esc(mean||"")+"</p></section>"+(deep?"<details class='full-deep'><summary>"+esc(langText("Deeper meaning","ಆಳವಾದ ಅರ್ಥ"))+"</summary>"+richParagraphs(deep)+"</details>":"")+"</article>";
 }
 function applyReaderOptions(){
  const root=$(".reader-page");
@@ -1411,13 +1415,14 @@ function card(v,isDhyana){
  const iast=reading.iast||[];
  const id=(isDhyana?"dhyana-":"verse-")+number;
  const label=langText(isDhyana?"Dhyāna "+number:"Śloka "+number,isDhyana?"ಧ್ಯಾನ "+number:"ಶ್ಲೋಕ "+number);
+ const title=verseStudyTitle(number,isDhyana);
  const left="<section class='verse-reading-panel' aria-label='"+esc(langText("Śloka and transliteration","ಶ್ಲೋಕ ಮತ್ತು ಲಿಪ್ಯಂತರ"))+"'><div class='reading-label'>"+esc(language==="kn"?"ಕನ್ನಡ":"देवनागरी")+"</div><div class='verse-script "+(language==="kn"?"kannada":"devanagari")+"'>"+selected.map(verseLine).join("")+"</div><div class='reading-label iast-heading'>IAST</div><div class='verse-iast'>"+iast.map(verseLine).join("")+"</div>"+"</section>";
  const right="<div class='verse-names-panel'>"+(isDhyana?dhyanaPhrasePanel(v):nameSection(v))+"</div>";
- return "<article class='card vedini-study-card' id='"+id+"'><div class='card-head'><b>"+esc(label)+"</b>"+makeAudio(v,isDhyana)+"</div><div class='verse-content-grid'>"+left+right+"</div><div class='verse-meaning-panel'>"+(isDhyana?dhyanaVerseMeaning(v):mainVerseMeaning(v))+"</div><p class='meta'>"+esc(langText("Interpretation draft · Sanskrit and Kannada editorial review recommended","ವ್ಯಾಖ್ಯಾನ ಕರಡು · ಸಂಸ್ಕೃತ ಮತ್ತು ಕನ್ನಡ ಪರಿಶೀಲನೆ ಅಗತ್ಯ"))+"</p></article>";
+ return "<article class='card vedini-study-card' id='"+id+"'><div class='card-head'><b>"+esc(label)+(title?" <span class='vedini-verse-title' lang='en'>· "+esc(title)+"</span>":"")+"</b>"+makeAudio(v,isDhyana)+"</div><div class='verse-content-grid'>"+left+right+"</div><div class='verse-meaning-panel'>"+(isDhyana?dhyanaVerseMeaning(v):mainVerseMeaning(v))+"</div><p class='meta'>"+esc(langText("Interpretation draft · Sanskrit and Kannada editorial review recommended","ವ್ಯಾಖ್ಯಾನ ಕರಡು · ಸಂಸ್ಕೃತ ಮತ್ತು ಕನ್ನಡ ಪರಿಶೀಲನೆ ಅಗತ್ಯ"))+"</p></article>";
 }
 function searchText(v,dh){
  if(dh)return JSON.stringify(v)+" "+JSON.stringify(dhyanaData[v.verse_number]||{});
- return JSON.stringify(v)+" "+JSON.stringify(verseData[v.verse_number]||{})+" "+(v.names||[]).map(n=>[nameData[n.studyNumber]||{},spiritualBenefits[n.studyNumber]||{},significanceRewrites[n.studyNumber]||{},nameBenefits[n.studyNumber]||{},namaMantras[n.studyNumber]||{}].map(JSON.stringify).join(" ")).join(" ");
+ return JSON.stringify(v)+" "+JSON.stringify(verseNavigation[v.verse_number]||{})+" "+JSON.stringify(verseData[v.verse_number]||{})+" "+(v.names||[]).map(n=>[nameData[n.studyNumber]||{},spiritualBenefits[n.studyNumber]||{},significanceRewrites[n.studyNumber]||{},nameBenefits[n.studyNumber]||{},namaMantras[n.studyNumber]||{}].map(JSON.stringify).join(" ")).join(" ");
 }
 function savedDetails(){
  // Meaning disclosures always start collapsed on a fresh render; preserve only
@@ -1478,9 +1483,9 @@ function renderGroupTabs(){
  const picker=$("#verse-selector");if(!picker)return;
  if(!picker.options.length){
   const dh=document.createElement("optgroup");dh.label="Dhyāna";
-  for(let n=1;n<=dhyana.length;n++)dh.append(new Option("Dhyāna "+n,"d-"+n));
+  for(let n=1;n<=dhyana.length;n++)dh.append(new Option("Dhyāna "+n+(verseStudyTitle(n,true)?" · "+verseStudyTitle(n,true):""),"d-"+n));
   const main=document.createElement("optgroup");main.label="Lalitā Sahasranāma";
-  for(let n=1;n<=verses.length;n++)main.append(new Option("Śloka "+n,"s-"+n));
+  for(let n=1;n<=verses.length;n++)main.append(new Option("Śloka "+n+(verseStudyTitle(n,false)?" · "+verseStudyTitle(n,false):""),"s-"+n));
   picker.append(dh,main);
  }
  picker.value=(view==="dhyana"?"d-":"s-")+selectedVerse;
@@ -1518,6 +1523,8 @@ function selectVisibleVerse(number){
    else button.removeAttribute("aria-current");
   });
  }
+ const picker=$("#verse-selector");if(picker)picker.value="s-"+number;
+ const position=$("#verse-position");if(position)position.textContent="Śloka "+number+" of "+verses.length;
  const goto=$("#goto");if(goto)goto.value=String(number);
  document.querySelectorAll("#verse-cards .card").forEach(card=>
   card.classList.toggle("selected-verse",card.id==="verse-"+number)
@@ -2294,7 +2301,10 @@ async function init(){
    fetchJSON("lalita/deeper-overall-104-183.json")
   ]);
   const files=[...coreFiles,...packedVerses];
- meaningFiles.flatMap(f=>f.verses||[]).forEach(v=>fullMeanings.set("s-"+v.verse_number,v.meaning||{}));
+ meaningFiles.flatMap(f=>f.verses||[]).forEach(v=>{
+  fullMeanings.set("s-"+v.verse_number,v.meaning||{});
+  if(v.title)verseNavigation[v.verse_number]={title:v.title,tags:Array.isArray(v.tags)?v.tags:[]};
+ });
  significanceRewrites=Object.fromEntries((rewriteFile.names||[]).map(n=>[n.number,n]));
  nameBenefits=Object.fromEntries((benefitCatalog.names||[]).map(n=>[n.number,n]));
  if(Object.keys(nameBenefits).length!==1000)throw Error("Expected 1,000 distinct name benefits");
