@@ -1,75 +1,108 @@
-/* Kannada / IAST script-choice pill beside existing meaning headings.
-   Romanizes Kannada explanations in place; scripture, audio and pages stay as-is. */
-.vedini-kn-iast-switch{
- display:inline-flex!important;align-items:center!important;justify-content:center;
- gap:2px!important;vertical-align:middle;
- flex:0 0 auto;max-width:100%;padding:2px!important;margin:0!important;
- border:1px solid #c8d8c7!important;border-radius:999px!important;
- background:#f8fbf6!important;white-space:nowrap!important;
- font:500 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- letter-spacing:0!important;text-transform:none!important;
- box-shadow:none!important;
+/* One compact, keyboard-friendly language selector alongside search.
+   Existing language buttons stay in the DOM for their original event handlers. */
+.reader-page .vedini-script-legacy,
+.vidura-page .vedini-script-legacy{display:none!important}
+.reader-page .lalita-search-actions,
+.vidura-page .vidura-toolbar{
+ min-width:0;
 }
-.vedini-kn-iast-switch button{
- appearance:none!important;display:inline-flex!important;
- align-items:center!important;justify-content:center!important;
- border:0!important;border-radius:999px!important;
- min-width:45px!important;min-height:28px!important;
- padding:5px 9px!important;margin:0!important;
- background:transparent!important;color:#56715d!important;
- font:600 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- letter-spacing:0!important;text-transform:none!important;
+.vedini-compact-script-picker{
+ box-sizing:border-box!important;position:relative!important;
+ display:inline-flex!important;align-items:center!important;
+ flex:0 0 auto!important;gap:8px!important;
+ min-width:123px!important;max-width:148px!important;
+ min-height:42px!important;margin:0!important;
+ border:1px solid transparent!important;border-radius:12px!important;
+ background:transparent!important;color:#526252!important;
+ padding:0 6px 0 7px!important;
  box-shadow:none!important;cursor:pointer!important;
 }
-.vedini-kn-iast-switch button[aria-pressed="true"]{
- background:#315d47!important;color:#fff!important;
- box-shadow:0 1px 3px rgba(26,66,39,.12)!important;
+.vedini-compact-script-picker:hover,
+.vedini-compact-script-picker:focus-within{
+ border-color:#d7e4d4!important;background:#f0f5ef!important;
 }
-.vedini-kn-iast-switch button:hover:not([aria-pressed="true"]){background:#e9f1e7!important;color:#285b3d!important}
-.vedini-kn-iast-switch button:focus-visible{
- outline:2px solid #407b57!important;outline-offset:2px!important;
+.vedini-compact-script-picker:focus-within{outline:2px solid #46775a;outline-offset:2px}
+.vedini-compact-script-globe{
+ display:block!important;flex:0 0 21px!important;
+ width:21px!important;height:21px!important;color:#556559!important;
 }
-.reader-page .vedini-roman-ready>summary,
-.vidura-page .vidura-part-meaning.vedini-roman-ready>summary{
- display:flex!important;align-items:center!important;
- justify-content:space-between!important;flex-wrap:wrap!important;
- gap:5px 10px!important;padding-right:35px!important;
+.vedini-compact-script-picker select{
+ appearance:none!important;-webkit-appearance:none!important;
+ flex:1 1 auto!important;min-width:0!important;max-width:100%!important;
+ width:100%!important;height:40px!important;min-height:40px!important;
+ border:0!important;outline:none!important;border-radius:0!important;
+ background:transparent!important;color:#344f41!important;
+ font:600 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;text-transform:none!important;
+ margin:0!important;padding:0 15px 0 0!important;
+ box-shadow:none!important;cursor:pointer!important;
 }
-.reader-page .vedini-roman-ready>summary .vedini-kn-iast-switch,
-.vidura-page .vidura-part-meaning>summary .vedini-kn-iast-switch{
- margin-left:auto!important;position:relative;z-index:1;
+.vedini-compact-script-picker:after{
+ content:"";position:absolute;right:7px;top:calc(50% - 5px);
+ width:7px;height:7px;transform:rotate(45deg);
+ border-right:1.7px solid #536a58;border-bottom:1.7px solid #536a58;
+ pointer-events:none;
 }
-.reader-page .name-section.vedini-roman-ready > .section-title{
- display:flex!important;flex-wrap:wrap;align-items:center!important;gap:6px 10px!important;
+.vedini-compact-script-picker select option{
+ color:#294e3b;background:#fffefa;font:500 15px/1.5 system-ui,sans-serif;
 }
-.reader-page .name-section > .section-title .vedini-kn-iast-switch{
- margin-left:auto!important;
+/* Keep search and reading choice as one compact row, as in the reference. */
+.reader-page .lalita-search-actions{
+ display:flex!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:8px!important;
 }
-.reader-page .full-simple.vedini-roman-ready > .vedini-kn-iast-switch,
-.vidura-page .vidura-inline-meaning.vedini-roman-ready > .vedini-kn-iast-switch{
- float:right!important;margin:0 0 5px 12px!important;
+.reader-page .lalita-search-actions .lalita-search-field{
+ flex:1 1 auto!important;min-width:0!important;
 }
-.reader-page .full-deep.vedini-roman-ready > summary{
- display:flex!important;align-items:center!important;justify-content:space-between!important;
- gap:8px!important;
+.reader-page .lalita-search-actions .lalita-search-field input[type="search"],
+.vidura-page .vidura-toolbar .vidura-search input[type="search"]{
+ box-sizing:border-box!important;
+ min-width:0!important;max-width:100%!important;width:100%!important;
+ min-height:43px!important;height:43px!important;
+ padding:9px 13px!important;
+ background:#fffefa!important;border:1px solid #d7e0d7!important;
+ border-radius:14px!important;box-shadow:none!important;
+ color:#344d40!important;
+ font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
 }
-.vidura-page .vidura-part-meaning.vedini-roman-ready > summary .vidura-part-summary-chevron{
- margin-left:0!important;
+.reader-page .lalita-search-actions .lalita-search-field input[type="search"]::placeholder,
+.vidura-page .vidura-toolbar .vidura-search input[type="search"]::placeholder{
+ color:#929e96!important;opacity:1;
 }
-@media(max-width:620px){
- .vedini-kn-iast-switch button{
-  min-height:30px!important;min-width:43px!important;
-  padding:5px 7px!important;
+.reader-page .lalita-search-actions .lalita-search-field input[type="search"]:focus-visible,
+.vidura-page .vidura-toolbar .vidura-search input[type="search"]:focus-visible{
+ outline:2px solid #467b5a!important;outline-offset:2px!important;
+}
+.vidura-page .vidura-toolbar{
+ display:flex!important;flex-wrap:nowrap!important;
+ align-items:center!important;gap:9px!important;justify-content:space-between!important;
+}
+.vidura-page .vidura-toolbar .vidura-search{
+ order:0;flex:1 1 auto!important;min-width:0!important;
+ max-width:440px!important;font-size:0!important;
+ display:block!important;margin:0!important;
+}
+.vidura-page .vidura-toolbar .vidura-search input[type="search"]{
+ display:block!important;font-size:15px!important;
+}
+.vidura-page .vidura-toolbar .vedini-compact-script-picker{order:1!important}
+@media(max-width:650px){
+ .vedini-compact-script-picker{
+  min-width:114px!important;max-width:131px!important;
+  gap:6px!important;padding-left:3px!important;
  }
- .reader-page .vedini-roman-ready>summary,
- .vidura-page .vidura-part-meaning.vedini-roman-ready>summary{
-  gap:6px!important;
+ .vedini-compact-script-globe{
+  flex-basis:19px!important;width:19px!important;height:19px!important;
+ }
+ .vedini-compact-script-picker select{font-size:14px!important;padding-right:12px!important}
+ .reader-page .lalita-search-actions .lalita-search-field input[type="search"],
+ .vidura-page .vidura-toolbar .vidura-search input[type="search"]{
+  min-height:42px!important;height:42px!important;font-size:14px!important;
+  padding:8px 10px!important;
  }
 }
-
-
-/* Romanized Kannada is read with a Latin text face; this does not alter
-   the original Kannada script typography when the switch is off. */
+/* Preserve existing Kannada text styling; use a Latin font only for
+   romanized Kannada explanations, never the original Sanskrit ślokas. */
 .reader-page.vedini-roman-view .name-significance .deeper-reading,
 .reader-page.vedini-roman-view .name-significance .deeper-reading p,
 .reader-page.vedini-roman-view .verse-meaning-copy,
@@ -82,8 +115,7 @@
 .vidura-page.vedini-roman-view .vidura-part-meaning-body .vidura-part-gloss{
  font-family:Georgia,"Times New Roman",serif!important;
  font-size:clamp(15px,1.4vw,18px)!important;
- line-height:1.75!important;
- font-weight:400!important;
+ line-height:1.75!important;font-weight:400!important;
  letter-spacing:0!important;
 }
 .reader-page.vedini-roman-view .name-essence,
