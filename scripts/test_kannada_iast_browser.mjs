@@ -64,6 +64,13 @@ try{
  await awaitLalita(full);
  await full.waitForFunction(()=>document.querySelectorAll(".full-verse-card").length===187,{timeout:65000});
  await full.locator("#kn").click();
+ // Full Chanting deliberately starts with meanings hidden; preserve that
+ // established behavior and enable them only inside this test.
+ await full.evaluate(()=>{
+  const input=document.querySelector("#reader-show-meaning");
+  input.checked=true;
+  input.dispatchEvent(new Event("change",{bubbles:true}));
+ });
  await full.waitForFunction(()=>document.querySelectorAll(".full-simple .vedini-kn-iast-switch").length===187,{timeout:30000});
  await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=iast]").first().click();
  const last=full.locator(".full-verse-card .full-simple p").last();
