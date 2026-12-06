@@ -1,6 +1,6 @@
-/* One restrained collection header across Lalitā Study, Divine Names,
+/* Shared collection typography across Lalitā Study, Divine Names,
    Full Chanting (same study page), and Viduranīti.
-   The About paragraphs are unchanged and remain within <details>. */
+   Individual collections keep their own approved introduction format. */
 body .page .vedini-collection-hero,
 body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero{
  box-sizing:border-box!important;
@@ -117,4 +117,53 @@ body .page.names-reference .vedini-collection-hero h1{
 }
 @media(prefers-reduced-motion:reduce){
  body .page .vedini-collection-hero>.about-lalita>summary::after{transition:none}
+}
+
+/* Lalitā: readable, permanently visible introduction under a restrained hero.
+   Scoped to this collection only; Viduranīti and Nāmāvalī retain their
+   existing expandable About sections and layout. */
+body .page .vedini-collection-hero.vedini-lalita-hero{
+ padding:clamp(22px,2.7vw,34px) clamp(20px,4.2vw,50px) clamp(22px,2.6vw,31px)!important;
+ margin:0 0 16px!important;
+ background:linear-gradient(120deg,#f7f7f1 0%,#fffdfa 49%,#f1f5ed 100%)!important;
+}
+body .page .vedini-collection-hero.vedini-lalita-hero h1{
+ font-family:"Iowan Old Style","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif!important;
+ font-size:clamp(31px,3.6vw,47px)!important;
+ font-weight:500!important;
+ font-style:italic!important;
+ line-height:1.17!important;
+ letter-spacing:-.025em!important;
+ color:#2c5640!important;
+}
+body .page .vedini-collection-hero.vedini-lalita-hero .vedini-lalita-intro{
+ display:block!important;
+ width:100%!important;max-width:850px!important;
+ margin:14px auto 0!important;
+ padding:0!important;
+ color:#445b4c!important;
+ text-align:left!important;
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(15px,1.23vw,17px)!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ line-height:1.75!important;
+ letter-spacing:0!important;
+ text-wrap:pretty;
+}
+body .page .vedini-collection-hero.vedini-lalita-hero .vedini-lalita-intro em{
+ font-style:italic;font-weight:400;
+}
+@media(max-width:700px){
+ body .page .vedini-collection-hero.vedini-lalita-hero{
+  padding:19px 17px 21px!important;
+  margin-bottom:12px!important;
+ }
+ body .page .vedini-collection-hero.vedini-lalita-hero h1{
+  font-size:clamp(29px,7.4vw,37px)!important;
+ }
+ body .page .vedini-collection-hero.vedini-lalita-hero .vedini-lalita-intro{
+  margin-top:10px!important;
+  font-size:15.5px!important;line-height:1.7!important;
+ }
 }
