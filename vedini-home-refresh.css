@@ -103,6 +103,7 @@ html{scroll-behavior:smooth}
 .vedini-home .upcoming-heading p{margin:0;color:var(--home-muted);font:12px/1.5 system-ui,sans-serif}
 .vedini-home .upcoming-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .vedini-home .upcoming-item{padding:20px 21px;border:1px solid var(--home-line);border-radius:16px;background:#faf9f5}
+.vedini-home .upcoming-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .vedini-home .upcoming-item h4{margin:0 0 6px;color:#496052;font:500 19px/1.35 Georgia,serif}
 .vedini-home .upcoming-item .upcoming-script{font:17px/1.6 "Noto Serif Devanagari","Kohinoor Devanagari",serif;color:#7d887e;margin:0 0 10px}
 .vedini-home .upcoming-item .upcoming-status{font:700 11px/1.5 system-ui,sans-serif;color:#948474;letter-spacing:.065em;text-transform:uppercase}
