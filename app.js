@@ -2337,10 +2337,10 @@ function syncDock(){
  next.title=isGuided?"Skip to next name or śloka":active?"Skip to next śloka in range":"Go to next śloka";
  next.setAttribute("aria-label",next.title);
  next.querySelector(".dock-button-label").textContent=active?"Skip":"Next";
- const play=document.getElementById("dock-play");play.disabled=false;
- play.title=active?(paused?"Resume chanting":"Pause chanting"):"Play chanting";
- play.querySelector(".dock-button-label").textContent=active?(paused?"Resume":"Pause"):"Play";
- play.querySelector(".dock-button-icon").textContent=active?(paused?"▶":"⏸"):"▶";
+ const play=document.getElementById("dock-play");play.disabled=active;
+ play.title=active?"Playback in progress — use Pause or Resume":"Play chanting";
+ play.querySelector(".dock-button-label").textContent=active?"Playing":"Play";
+ play.querySelector(".dock-button-icon").textContent="▶";
  const p=document.getElementById("dock-pause");p.querySelector(".dock-button-label").textContent=paused?"Resume":"Pause";p.querySelector(".dock-button-icon").textContent=paused?"▶":"⏸";
  const src=document.getElementById(isGuided?"guided-status":"practice-status");document.getElementById("dock-status").textContent=src?.textContent||"Ready";
  const title=document.getElementById("dock-track-title"),detail=document.getElementById("dock-track-detail");
