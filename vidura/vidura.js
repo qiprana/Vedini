@@ -33,6 +33,7 @@ card.querySelector('[data-chant-slot]').addEventListener('click',e=>{if(e.target
 root.appendChild(card);}
 mountPartPicker();
 if(!root.children.length)root.innerHTML='<p class="vidura-foot">No matching ślokas.</p>';
+window.VediniKannadaIAST?.enhance();
 }
 function verseLabel(v){return v.isPrayer?'Prārthanā '+v.prayerNumber:'Śloka '+v.verse_number;}
 function updateIndexSelection(){const v=verse();const n=state.verses.findIndex(x=>String(x.verse_number)===verseSelect.value);const prev=document.getElementById('vidura-prev-verse'),forward=document.getElementById('vidura-next-verse'),count=document.getElementById('vidura-verse-position');if(prev)prev.disabled=n<=0;if(forward)forward.disabled=n>=state.verses.length-1;if(count)count.textContent=(v?verseLabel(v):'')+' · '+(n+1)+' of '+state.verses.length;const title=document.getElementById('vidura-player-selection');if(title&&v)title.textContent=verseLabel(v)+' · '+v.theme;}
@@ -100,7 +101,7 @@ function renderParts(){
   return '<div class="vidura-part" data-verse="'+v.verse_number+'"><div class="vidura-part-title">Part '+(i+1)+'</div><div class="vidura-part-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+escapeHtml(p[state.script])+'</div><div class="vidura-part-iast">'+escapeHtml(p.iast)+'</div><div class="vidura-part-controls"><button type="button" data-part="'+i+'" '+(state.playParts[i]?'':'disabled')+' aria-label="Play part '+(i+1)+' of '+verseLabel(v)+'">▶ Play</button></div><details class="vidura-part-meaning"><summary><span>'+(language==='kn'?'ಅರ್ಥ · ಪದಪದಾರ್ಥ':'Meaning · Word by word')+'</span><span class="vidura-part-summary-chevron" aria-hidden="true">⌄</span></summary><div class="vidura-part-meaning-body"><p class="vidura-part-gloss">'+escapeHtml(meaning)+'</p>'+partWordGrid(groups[i],language)+'</div></details></div>';
  }).join('');
  partPicker.querySelectorAll('[data-part]').forEach(b=>b.addEventListener('click',()=>startAudio(Number(b.dataset.part))));
-
+ window.VediniKannadaIAST?.enhance();
 }
 async function selectRecording(){const id=++state.objectId;state.token++;audio.pause();audio.removeAttribute('src');audio.load();clearFocus();state.lastHighlightedPart=-1;state.audioReady=false;state.fullReady=false;state.playParts=[];state.sequence=[];state.queueIndex=0;play.disabled=true;pause.disabled=true;stop.disabled=true;next.disabled=true;stateLabel.textContent='Checking recordings…';const v=verse();if(!v)return;
 if(v.verse_number!==19&&!v.isPrayer){state.fullReady=true;state.playParts=Array(v.practice.length).fill(true);state.audioReady=true;play.disabled=false;next.disabled=false;stateLabel.textContent='Full śloka ready · Practice '+v.practice.length+'/'+v.practice.length+' clips ready';renderParts();return;}
