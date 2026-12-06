@@ -1,0 +1,108 @@
+import assert from "node:assert/strict";
+import {chromium} from "playwright";
+
+const origin="http://127.0.0.1:8765";
+const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
+const hasKannada=s=>/[\u0c80-\u0cff]/u.test(s||"");
+const violations=[];
+async function openPage(path){
+ const page=await browser.newPage({viewport:{width:1260,height:850}});
+ page.on("pageerror",e=>violations.push(path+": "+e.message));
+ await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:30000});
+ return page;
+}
+async function awaitLalita(page){
+ await page.waitForFunction(()=>document.querySelector("#verse-cards .card, #dhyana-cards .card, .full-verse-card")&&window.VediniKannadaIAST,{timeout:65000});
+}
+async function confirmControl(page,selector){
+ await page.locator(selector+" .vedini-kn-iast-switch button[data-script=iast]").waitFor({timeout:20000});
+ assert.equal(await page.locator(selector+" .vedini-kn-iast-switch button").count(),2,"Both Kannada and IAST must be present");
+}
+try{
+ const page=await openPage("/lalita/");
+ await awaitLalita(page);
+ assert.equal(await page.evaluate(()=>VediniKannadaIAST.transliterate("ಕನ್ನಡ ಅರ್ಥ ಮತ್ತು ಮಹತ್ವ, ಶ್ರೀಮಾತಾ.")),
+ "kannaḍa artha mattu mahatva, śrīmātā.","Kannada romanization must preserve diacritics and words");
+ assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"Do not add Kannada-only controls to Devanagari view");
+ await page.locator("#kn").click();
+ const sig=".reader-page .name-significance";
+ await confirmControl(page,sig);
+ await page.locator(sig).first().locator("summary").click();
+ const panel=page.locator(sig).first();
+ const original=await panel.locator(".deeper-reading").textContent();
+ assert(hasKannada(original),"The meaning/significance source should be Kannada script");
+ await panel.locator("button[data-script=iast]").click();
+ const roman=await panel.locator(".deeper-reading").textContent();
+ assert(!hasKannada(roman),"The meaning should be romanized without Kannada glyphs");
+ assert.notEqual(roman,original,"The romanized text must differ");
+ assert.equal(await panel.evaluate(node=>node.open),true,"Toggle must not close an expanded panel");
+ assert.equal(await panel.locator("button[data-script=iast]").getAttribute("aria-pressed"),"true","IAST button active");
+ await panel.locator("button[data-script=kn]").click();
+ assert.equal(await panel.locator(".deeper-reading").textContent(),original,"Switching back must restore exact original Kannada");
+ assert.equal(await panel.evaluate(node=>node.open),true,"Switching back must not collapse panel");
+ await panel.locator("button[data-script=iast]").click();
+ await page.locator("#verse-next").click();
+ await confirmControl(page,sig);
+ assert.equal(await page.locator(sig).first().locator("button[data-script=iast]").getAttribute("aria-pressed"),"true",
+ "IAST choice should persist on the next sloka");
+ await page.locator("#verse-selector").selectOption("d-1");
+ await page.waitForFunction(()=>document.querySelector(".dhyana-phrase-section .vedini-kn-iast-switch"),{timeout:15000});
+ const phrase=page.locator(".dhyana-phrase-section .phrase-simple-meaning").first();
+ const phraseRoman=await phrase.textContent();
+ assert(!hasKannada(phraseRoman),"Dhyana meanings must respect the IAST reading setting");
+ await page.locator(".dhyana-phrase-section .vedini-kn-iast-switch button[data-script=kn]").click();
+ assert(hasKannada(await phrase.textContent()),"Dhyana phrases should restore Kannada script");
+ await page.locator("#dev").click();
+ assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"No Kannada switch in Devanagari mode");
+ console.log("PASS Lalita meaning and significance toggles, exact restoration, Dhyana and next-verse continuity");
+ await page.close();
+
+ const full=await openPage("/lalita/index.html?mode=full");
+ await awaitLalita(full);
+ await full.waitForFunction(()=>document.querySelectorAll(".full-verse-card").length===187,{timeout:65000});
+ await full.locator("#kn").click();
+ await full.waitForFunction(()=>document.querySelectorAll(".full-simple .vedini-kn-iast-switch").length===187,{timeout:30000});
+ await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=iast]").first().click();
+ const last=full.locator(".full-verse-card .full-simple p").last();
+ assert(!hasKannada(await last.textContent()),"All 183 slokas and four Dhyana simple meanings must romanize");
+ assert(hasKannada(await full.locator(".full-verse-card .full-script").first().textContent()),
+ "Original Kannada scripture remains unchanged");
+ await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=kn]").first().click();
+ assert(hasKannada(await last.textContent()),"All full-reader meanings must restore Kannada exactly");
+ console.log("PASS all 187 Lalita full-reading entries retain scripture with Kannada/IAST meaning selection");
+ await full.close();
+
+ const vidura=await openPage("/vidura/");
+ await vidura.waitForFunction(()=>document.querySelector(".vidura-inline-meaning")&&window.VediniKannadaIAST,{timeout:65000});
+ assert.equal(await vidura.locator(".vedini-kn-iast-switch").count(),0,"Vidura starts without Kannada controls in Devanagari view");
+ await vidura.locator("#vidura-kn").click();
+ const main=".vidura-inline-meaning";
+ await confirmControl(vidura,main);
+ const first=vidura.locator(".vidura-meaning").first();
+ const prayer=await first.textContent();
+ assert(hasKannada(prayer),"Prarthana meaning must be Kannada");
+ await vidura.locator(main+" .vedini-kn-iast-switch button[data-script=iast]").click();
+ assert(!hasKannada(await first.textContent()),"Prarthana meaning should romanize");
+ await vidura.locator(".vidura-part-meaning").first().locator("summary").click();
+ const part=vidura.locator(".vidura-part-meaning-body .vidura-part-gloss").first();
+ assert(!hasKannada(await part.textContent()),"Prarthana part meaning should romanize too");
+ await vidura.locator("#vidura-verse").selectOption("5");
+ await vidura.waitForFunction(()=>document.querySelector(".vidura-inline-meaning .vedini-kn-iast-switch"),{timeout:15000});
+ assert.equal(await vidura.locator(main+" button[data-script=iast]").getAttribute("aria-pressed"),"true",
+ "IAST remains selected for subsequent Viduraniti slokas");
+ assert(!hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Subsequent Viduraniti meaning should romanize");
+ await vidura.locator(main+" button[data-script=kn]").click();
+ assert(hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Viduraniti Kannada must be restorable");
+ await vidura.locator("#vidura-dev").click();
+ assert.equal(await vidura.locator(".vedini-kn-iast-switch").count(),0,"No Kannada-only switches in Devanagari view");
+ console.log("PASS Viduraniti all verses, Prarthana and part meanings with in-place Kannada/IAST toggle");
+ await vidura.close();
+ assert.equal(violations.length,0,"Unexpected page errors: "+violations.join("; "));
+ console.log("All Vedini Kannada/IAST browser checks passed.");
+}catch(error){
+ console.error("Kannada/IAST test failed:",error);
+ if(violations.length)console.error("Browser page errors:",violations);
+ process.exitCode=1;
+}finally{
+ await browser.close();
+}
