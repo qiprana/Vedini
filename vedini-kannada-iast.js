@@ -108,6 +108,7 @@
   });
  }
  function apply(page){
+  page.classList.toggle("vedini-roman-view",displayMode==="iast");
   for(const selector of readingTargets){
    page.querySelectorAll(selector).forEach(applyToNode);
   }
