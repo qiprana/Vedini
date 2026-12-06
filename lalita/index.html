@@ -10,7 +10,6 @@
 <link rel="icon" href="../assets/vedini-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../vedini-identity.css?v=20261205-sticky-v1">
 <link rel="stylesheet" href="../vedini-player.css?v=20261205-unified-v2">
-<link rel="stylesheet" href="./divine-names-view.css?v=20261205-integrated-v1">
   <script defer src="../vedini-shell.js?v=20261205-sticky-v1"></script>
 </head>
 <body>
@@ -152,10 +151,7 @@
       </aside>
       <div class="study-main-content">
     <div class="toolbar reader-top-tools lalita-reader-toolbar">
-    <div class="lalita-view-switcher" role="group" aria-label="Lalitā reading views">
-      <button type="button" data-lalita-panel="study" aria-pressed="true">Study ślokas</button>
-      <button type="button" data-lalita-panel="names" aria-pressed="false">Divine Names</button>
-    </div>
+    <nav class="lalita-view-switcher" aria-label="Lalitā reading modes"><a href="./index.html?mode=study" data-lalita-tab="study" aria-current="page">Study ślokas</a><a href="./chant.html" data-lalita-tab="full">Full Chanting</a><a href="./names.html">Divine Names</a></nav>
       <div class="lalita-search-actions"><button id="return-to-results" type="button" class="return-to-results" aria-label="Back to search results" hidden>← Results</button><label class="lalita-search-field"><span class="visually-hidden">Search</span><input id="search" type="search" placeholder="Search ślokas, names, or meanings…" aria-label="Search Lalitā text and meanings" autocomplete="off"></label></div>
     </div>
     <nav id="sticky-verse-navigation" class="sticky-verse-navigation verse-swipe-navigation" aria-label="Swipeable Dhyāna and śloka index">
@@ -177,28 +173,6 @@
       <h2 id="search-results-heading">Search results</h2>
       <div id="search-result-list"></div>
     </section>
-    <section id="divine-names-panel" hidden aria-label="Lalitā Divine Names directory">
-      <div class="vedini-names-intro">
-        <h2>Divine Names · Nāmāvalī</h2>
-        <p>Read the 1,000 names, their meanings, and available interpretations. The chanting player remains the same; select <strong>Name by name</strong> to listen with MSS.</p>
-      </div>
-      <div class="vedini-names-controls">
-        <label>Search names<input id="divine-name-search" type="search" placeholder="Name, meaning, or number…" autocomplete="off"></label>
-        <label>Names<select id="divine-name-range">
-          <option value="1">1–200</option><option value="2">201–400</option>
-          <option value="3">401–600</option><option value="4">601–800</option>
-          <option value="5">801–1,000</option><option value="0">All names</option>
-        </select></label>
-      </div>
-      <p id="divine-names-count" class="vedini-names-count" role="status" aria-live="polite">Loading divine names…</p>
-      <div class="vedini-names-table-wrap">
-        <table class="vedini-names-table">
-          <thead><tr><th scope="col">No.</th><th scope="col">Nāmāvalī</th><th scope="col">Meaning</th><th scope="col" class="benefit-only">Benefit</th></tr></thead>
-          <tbody id="divine-names-rows"></tbody>
-        </table>
-      </div>
-      <p class="vedini-names-note">The benefit descriptions are editorial associations for contemplation, not promises of worldly outcomes. Kannada mode shows available Kannada meanings; untranslated English-only benefits are omitted.</p>
-    </section>
     <section id="dhyana">
       <h2 id="dhyana-heading" class="visually-hidden">Dhyāna Ślokas</h2>
       <div id="dhyana-cards"></div>
@@ -214,7 +188,7 @@
         <button type="button" id="bottom-next">Next śloka →</button>
       </div>
     </nav>
-    <p class="foot">Explore each śloka with word-by-word meanings, or browse all Divine Names without leaving the chanting player.</p>
+    <p class="foot">Study the ślokas with word-by-word meanings, or switch to Full Chanting for all 183 ślokas in a continuous, readable view. IAST and meanings can be shown or hidden from the player settings.</p>
       </div>
     </div>
   </section>
@@ -231,5 +205,5 @@
 <script src="./sticky-reader-nav.js?v=20261028-sticky-player-v2"></script>
 <script src="./practice-dock-controls.js?v=20261028-sticky-player-v2"></script>
 <script src="./language-preference.js?v=1"></script>
-<script src="../app.js?v=20261205-unified-names-v2"></script>
+<script src="../app.js?v=20261205-restored-views-v1"></script>
 </body></html>
