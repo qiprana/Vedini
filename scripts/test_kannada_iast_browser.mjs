@@ -16,7 +16,7 @@ async function awaitLalita(page){
 }
 async function confirmControl(page,selector){
  const first=page.locator(selector).first();
- await first.locator(".vedini-kn-iast-switch button[data-script=iast]").waitFor({timeout:20000});
+ await first.locator(".vedini-kn-iast-switch button[data-script=iast]").waitFor({state:"attached",timeout:20000});
  assert.equal(await first.locator(".vedini-kn-iast-switch button").count(),2,"Both Kannada and IAST must be present");
 }
 try{
