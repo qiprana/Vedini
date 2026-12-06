@@ -12,6 +12,64 @@ async function open(path,viewport){
  await page.locator(".vedini-site-header").waitFor();
  return {page,errors};
 }
+async function checkLibraryMenu(page,path){
+ const navigation=page.locator(".vedini-site-header .site-tabs");
+ const headings=await navigation.locator("a.site-tab").allTextContents();
+ assert.deepEqual(headings,["Home","Library","About","Contact"],path+" must have same header navigation");
+ const holder=page.locator(".vedini-library-nav");
+ await holder.waitFor();
+ const links=holder.locator(".vedini-library-menu a");
+ assert.equal(await links.count(),3,path+" Library menu should contain exactly two available chants and Library");
+ const destinations=await links.evaluateAll(items=>items.map(a=>new URL(a.href).pathname));
+ assert(destinations[0].endsWith("/lalita/index.html"),path+" Lalita quick link");
+ assert(destinations[1].endsWith("/vidura/index.html"),path+" Viduraniti quick link");
+ assert(destinations[2].endsWith("/library.html"),path+" full Library link");
+ const toggle=holder.locator(".vedini-library-toggle");
+ await holder.locator("a.site-tab").hover();
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),true,path+" Library should open on hover");
+ await toggle.focus();
+ await page.keyboard.press("Escape");
+ assert.equal(await toggle.getAttribute("aria-expanded"),"false",path+" Escape must close Library");
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,path+" closed dropdown must not remain visible");
+ await toggle.click();
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),true,path+" dropdown should open on button click");
+ await page.keyboard.press("Escape");
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,path+" Escape should close clicked dropdown");
+ console.log("PASS Library hover, click, keyboard and navigation consistency "+path);
+}
+async function checkDhyanaGuidedRange(page){
+ const from=page.locator("#lalita-player-from"),to=page.locator("#lalita-player-to");
+ await page.waitForFunction(()=>document.querySelector("#lalita-player-from")?.options.length===187,{timeout:60000});
+ const values=await from.evaluate(e=>[...e.options].map(o=>o.value));
+ const labels=await from.evaluate(e=>[...e.options].map(o=>o.textContent));
+ assert.deepEqual(values.slice(0,4),["d-1","d-2","d-3","d-4"],"Dhyana entries must precede slokas");
+ assert.equal(values[4],"s-1","Sloka 1 must follow Dhyana 4");
+ assert.equal(values.at(-1),"s-183","All 183 slokas should remain available");
+ assert.equal(labels[0],"Dhyāna 1","Dhyana label must be shown in range");
+ assert.equal(labels[4],"Śloka 1","Sloka labels must be consistent");
+ await page.locator('[data-chant-mode="names"]').click();
+ assert.deepEqual(await from.evaluate(e=>[...e.options].map(o=>o.value)),values,"Name by name needs identical full sloka range options");
+ await from.selectOption("d-2");
+ await to.selectOption("s-3");
+ assert.equal(await page.locator("#guided-from").inputValue(),"d-2","Dhyana selection should reach guided audio engine");
+ assert.equal(await page.locator("#guided-to").inputValue(),"s-3","Ending sloka should reach guided audio engine");
+ await page.locator('[data-chant-mode="repeat"]').click();
+ assert.equal(await from.inputValue(),"d-2","Dhyana start should persist when changing modes");
+ assert.equal(await to.inputValue(),"s-3","Ending sloka should persist when changing modes");
+ await page.locator('[data-chant-mode="names"]').click();
+ assert.equal(await from.inputValue(),"d-2","Dhyana start should persist returning to names");
+ assert.equal(await to.inputValue(),"s-3","Ending sloka should persist returning to names");
+ await page.locator("#lalita-auto-next").uncheck();
+ assert.equal(await to.isDisabled(),true,"To should be disabled for single Dhyana");
+ // Click the visible transport; the Dhyana phrase playback state should start.
+ await page.locator("#dock-play").click();
+ await page.waitForFunction(()=>document.querySelector("#dock-track-title")?.textContent.includes("Dhyāna 2"),{timeout:10000});
+ assert.equal(await page.locator("#dock-track-title").textContent(),"Dhyāna 2 of 4","Dhyana must be named in player status");
+ await page.locator("#dock-stop").click();
+ await page.locator("#lalita-auto-next").check();
+ console.log("PASS Name-by-name Dhyana 1–4, typed 187-item ranges, mode persistence and Dhyana playback selection");
+}
+
 async function checkSticky(page,path){
  const result=await page.evaluate(()=>{
   const header=document.querySelector(".vedini-site-header");
@@ -60,6 +118,7 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
    assert.equal(await page.locator("#guided-name-repeat").inputValue(),"3","Repeat choice must reach the MSS engine");
    await page.locator('[data-chant-mode="repeat"]').click();
    assert.equal(await page.locator(".vedini-unified-fields select").count(),4,"Full śloka must preserve the same four fields");
+   await checkDhyanaGuidedRange(page);
   }else{
    assert.equal(await page.locator("#vidura-mode").inputValue(),"practice");
    assert.equal(await page.locator(".vidura-reader-intro, .vidura-intro.vedini-reader-intro").count(),1);
@@ -103,6 +162,7 @@ try{
   const {page,errors}=await open(path,{width:1280,height:800});
   try{
    await checkSticky(page,path);
+   await checkLibraryMenu(page,path);
    assert(errors.length===0,path+" page errors: "+errors.join("; "));
    console.log("PASS desktop "+path+" sticky navigation");
   }finally{await page.close();}
@@ -115,6 +175,7 @@ try{
   try{
    await page.locator(".vedini-compact-player").waitFor();
    await checkSticky(page,path+" mobile");
+   await checkLibraryMenu(page,path+" mobile");
    const dims=await page.evaluate(()=>({
     viewport:innerWidth,
     content:document.documentElement.scrollWidth,
