@@ -242,3 +242,12 @@ body .page .vedini-context-help summary:focus-visible{outline:2px solid #548167;
 @media(prefers-reduced-motion:reduce){
   body .page .vedini-site-header .site-tab{transition:none}
 }
+
+
+/* Fast-reader handoff: visible feedback while the first śloka is prepared. */
+.reader-page .vedini-reader-loading{
+  display:flex;align-items:center;justify-content:center;min-height:145px;
+  margin:13px 0 20px;padding:25px;border:1px solid #dce5d8;border-radius:16px;
+  background:linear-gradient(110deg,#f1f5ee,#fffdf8 70%);
+  color:#486a53;font:500 16px/1.6 Georgia,"Times New Roman",serif;text-align:center;
+}
