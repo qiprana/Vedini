@@ -2085,6 +2085,35 @@ function guidedBuildUnits(from,to,mode,nameRepeat,verseRepeat){
  }
  return units;
 }
+// A single ordered range is shared by complete-śloka and guided MSS playback.
+// Dhyāna 1–4 use the existing MSS phrase mappings, then Śloka 1–183 uses
+// the existing name-by-name audio units. Source JSON and clip paths are unchanged.
+function lalitaRangeRank(value){
+ if(!/^[ds]-\\d+$/.test(value||""))return -1;
+ const n=Number(value.slice(2));
+ return value.startsWith("d-")?(n>=1&&n<=4?n:-1):
+   (n>=1&&n<=verses.length?4+n:-1);
+}
+function guidedBuildSequence(startKey,endKey,nameRepeat){
+ const start=lalitaRangeRank(startKey),end=lalitaRangeRank(endKey);
+ if(start<1||end<start)return [];
+ const units=[];
+ for(let r=start;r<=end;r++){
+  if(r<=4){
+   const rows=dhyanaPhraseData[r]||[];
+   rows.forEach((row,index)=>{
+    const clips=(Array.isArray(row.clips)?row.clips:[row.clip]).filter(Boolean);
+    if(clips.length)units.push({
+     verse:r,dhyana:true,phraseIndex:index,name:null,text:row.iast||"",
+     clips:clips.map(mssClipPath),repeats:nameRepeat
+    });
+   });
+  }else{
+   units.push(...guidedBuildUnits(r-4,r-4,"names",nameRepeat,1));
+  }
+ }
+ return units;
+}
 // Predecode and schedule original MSS clips on the audio clock; no MP3 reload between repeats.
 async function guidedPlayClip(){
  if(!guided.active||guided.paused)return;
@@ -2155,19 +2184,22 @@ function startVerseParts(n,isDhyana){
 }
 function guidedInit(){
  const from=$("#guided-from"),to=$("#guided-to"),audio=$("#practice-audio");
- const options=verses.map(v=>"<option value='"+v.verse_number+"'>"+v.verse_number+"</option>").join("");
- from.innerHTML=options;to.innerHTML=options;from.value="1";to.value=String(Math.min(10,verses.length));
- from.addEventListener("change",()=>{if(+from.value>+to.value)to.value=from.value;});
- to.addEventListener("change",()=>{if(+to.value<+from.value)from.value=to.value;});
+ // Use exactly the same Dhyāna / Śloka identifiers and labels in both modes.
+ const options=dhyana.map(v=>"<option value='d-"+v.verse_number+"'>Dhyāna "+v.verse_number+"</option>").join("")+
+  verses.map(v=>"<option value='s-"+v.verse_number+"'>Śloka "+v.verse_number+"</option>").join("");
+ from.innerHTML=options;to.innerHTML=options;from.value="s-1";to.value="s-"+Math.min(10,verses.length);
+ from.addEventListener("change",()=>{if(lalitaRangeRank(from.value)>lalitaRangeRank(to.value))to.value=from.value;});
+ to.addEventListener("change",()=>{if(lalitaRangeRank(to.value)<lalitaRangeRank(from.value))from.value=to.value;});
  // Guided MSS uses the shared panel and Web Audio scheduling.
 
  $("#guided-play").addEventListener("click",()=>{
-  const f=+from.value,t=$("#lalita-auto-next")?.checked===false?f:+to.value;
-  if(f<1||t>verses.length||f>t){guidedStatus("Select a valid range");return;}
+  const startKey=from.value,endKey=$("#lalita-auto-next")?.checked===false?startKey:to.value;
+  if(lalitaRangeRank(startKey)<1||lalitaRangeRank(endKey)<lalitaRangeRank(startKey)){
+   guidedStatus("Select a valid range");return;
+  }
   guidedStop("");
-  const mode="names";
-  guided.units=guidedBuildUnits(f,t,mode,+$("#guided-name-repeat").value,+$("#guided-verse-repeat").value);
-  if(!guided.units.length){guidedStatus("No individually mapped MSS recordings in this range");return;}
+  guided.units=guidedBuildSequence(startKey,endKey,+$("#guided-name-repeat").value);
+  if(!guided.units.length){guidedStatus("No mapped MSS name or Dhyāna phrase recordings in this range");return;}
   // Existing practice and individual players stop when the guided audio takes focus.
   practiceStop("Stopped for guided chanting");stopNameAudio();stopSlokaMss();
   guided.active=true;guided.paused=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
@@ -2454,17 +2486,14 @@ function initLearningMode(){
   // A change in the chanting style should not reset the selected śloka.
   // Both modes share the same range and transport geometry.
   if(previousMode!==mode){
-   if(mode==="names"){
-    const f=$("#practice-from")?.value||"";
-    const t=$("#practice-to")?.value||"";
-    if(f.startsWith("s-")&&$("#guided-from")?.options.length)$("#guided-from").value=f.slice(2);
-    if(t.startsWith("s-")&&$("#guided-to")?.options.length)$("#guided-to").value=t.slice(2);
-   }else if(previousMode==="names"){
-    const f=$("#guided-from")?.value||"1";
-    const t=$("#guided-to")?.value||f;
-    if($("#practice-from")?.options.length)$("#practice-from").value="s-"+f;
-    if($("#practice-to")?.options.length)$("#practice-to").value="s-"+t;
-   }
+   const fromSource=previousMode==="names"?$("#guided-from"):$("#practice-from");
+   const toSource=previousMode==="names"?$("#guided-to"):$("#practice-to");
+   const fromTarget=mode==="names"?$("#guided-from"):$("#practice-from");
+   const toTarget=mode==="names"?$("#guided-to"):$("#practice-to");
+   // All four selects now use the same d-N / s-N values; preserve Dhyāna
+   // and śloka selections when switching playback style.
+   if(fromSource?.value&&fromTarget?.options.length)fromTarget.value=fromSource.value;
+   if(toSource?.value&&toTarget?.options.length)toTarget.value=toSource.value;
   }
   previousMode=mode;
   document.querySelectorAll("[data-chant-mode]").forEach(button=>{
