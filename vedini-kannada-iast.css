@@ -185,3 +185,40 @@
   min-width:106px!important;max-width:126px!important;
  }
 }
+
+
+/* The compact language selector follows the same serif scale as the top menu.
+   Kannada's larger optical letterforms are aligned to the Sanskrit label. */
+body .reader-page .vedini-reading-controls .vedini-compact-script-picker select,
+body .vidura-page .vedini-reading-controls .vedini-compact-script-picker select{
+ color:#335746!important;
+ font-family:Georgia,"Noto Sans Kannada","Kannada Sangam MN",serif!important;
+ font-size:16px!important;
+ font-weight:500!important;
+ line-height:1.4!important;
+}
+body .reader-page .vedini-reading-controls .vedini-compact-script-picker select:lang(kn),
+body .vidura-page .vedini-reading-controls .vedini-compact-script-picker select:lang(kn){
+ font-family:"Noto Sans Kannada","Kannada Sangam MN",sans-serif!important;
+ font-size:17px!important;
+ font-weight:500!important;
+}
+body .reader-page .vedini-reading-controls .vedini-compact-script-picker,
+body .vidura-page .vedini-reading-controls .vedini-compact-script-picker{
+ min-width:137px!important;
+ max-width:154px!important;
+}
+@media(max-width:650px){
+ body .reader-page .vedini-reading-controls .vedini-compact-script-picker,
+ body .vidura-page .vedini-reading-controls .vedini-compact-script-picker{
+  min-width:116px!important;max-width:132px!important;
+ }
+ body .reader-page .vedini-reading-controls .vedini-compact-script-picker select,
+ body .vidura-page .vedini-reading-controls .vedini-compact-script-picker select{
+  font-size:14px!important;
+ }
+ body .reader-page .vedini-reading-controls .vedini-compact-script-picker select:lang(kn),
+ body .vidura-page .vedini-reading-controls .vedini-compact-script-picker select:lang(kn){
+  font-size:15px!important;
+ }
+}
