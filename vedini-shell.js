@@ -57,7 +57,9 @@
    if(event.pointerType==="mouse")setOpen(true);
   });
   holder.addEventListener("pointerleave",event=>{
-   if(event.pointerType==="mouse"&&!holder.contains(document.activeElement))setOpen(false);
+   // A mouse-click leaves focus on the menu button. Close on pointer exit
+   // regardless, otherwise the dropdown can get stuck open over page controls.
+   if(event.pointerType==="mouse")setOpen(false);
   });
   holder.addEventListener("focusin",()=>setOpen(true));
   holder.addEventListener("focusout",event=>{
