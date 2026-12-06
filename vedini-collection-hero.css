@@ -1,0 +1,120 @@
+/* One restrained collection header across Lalitā Study, Divine Names,
+   Full Chanting (same study page), and Viduranīti.
+   The About paragraphs are unchanged and remain within <details>. */
+body .page .vedini-collection-hero,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero{
+ box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:100%!important;
+ margin:0 0 16px!important;
+ padding:18px clamp(16px,3vw,36px) 15px!important;
+ border:1px solid #d7e3d5!important;
+ border-radius:19px!important;
+ background:linear-gradient(112deg,#f2f6ef 0%,#fffefa 48%,#f0f5ed 100%)!important;
+ text-align:center!important;box-shadow:none!important;
+}
+body .page .vedini-collection-hero>.top,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero>.top{
+ display:block!important;width:100%!important;max-width:none!important;
+ margin:0!important;padding:0!important;
+ text-align:center!important;justify-content:center!important;
+}
+body .page .vedini-collection-hero h1,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero h1{
+ display:block!important;max-width:100%!important;
+ margin:0!important;padding:0!important;
+ border:0!important;
+ color:#2d5541!important;
+ font-family:"Iowan Old Style","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif!important;
+ font-size:clamp(30px,3.4vw,45px)!important;
+ font-weight:500!important;
+ letter-spacing:-.035em!important;
+ line-height:1.19!important;
+ text-align:center!important;text-wrap:balance;
+}
+body .page .vedini-collection-hero .vedini-hero-subtitle,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero .vedini-hero-subtitle{
+ max-width:100%!important;margin:7px 0 7px!important;
+ padding:0!important;
+ color:#6a806e!important;
+ font:500 clamp(12px,1.05vw,14px)/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:.015em;text-align:center!important;
+}
+body .page .vedini-collection-hero>.about-lalita,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero>.about-lalita{
+ display:block!important;box-sizing:border-box!important;
+ width:auto!important;max-width:min(100%,810px)!important;min-width:0!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ text-align:center!important;
+}
+body .page .vedini-collection-hero>.about-lalita>summary,
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero>.about-lalita>summary{
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+ min-height:32px!important;
+ margin:0 auto!important;padding:5px 8px!important;
+ border:0!important;border-radius:7px!important;
+ background:transparent!important;box-shadow:none!important;
+ color:#466b52!important;
+ cursor:pointer;list-style:none;
+ font:600 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ text-align:center!important;text-decoration:underline;text-decoration-color:#b9ccb9;
+ text-underline-offset:4px;
+}
+body .page .vedini-collection-hero>.about-lalita>summary::-webkit-details-marker{display:none}
+body .page .vedini-collection-hero>.about-lalita>summary::before{display:none!important;content:none!important}
+body .page .vedini-collection-hero>.about-lalita>summary::after{
+ display:inline-block!important;
+ content:"⌄"!important;font:16px/1 Georgia,serif!important;
+ text-decoration:none!important;transition:transform .18s ease;
+}
+body .page .vedini-collection-hero>.about-lalita[open]>summary::after{
+ transform:rotate(180deg);
+}
+body .page .vedini-collection-hero>.about-lalita>summary:hover{
+ background:#e8f0e7!important;color:#29583d!important;
+}
+body .page .vedini-collection-hero>.about-lalita>summary:focus-visible{
+ outline:2px solid #467854!important;outline-offset:2px!important;
+}
+body .page .vedini-collection-hero .about-lalita-body{
+ box-sizing:border-box;max-width:790px!important;
+ margin:9px auto 2px!important;
+ padding:13px clamp(12px,2vw,22px)!important;
+ border:1px solid #dce8d9!important;border-radius:12px!important;
+ background:rgba(255,255,255,.70)!important;
+ color:#4b6453!important;text-align:left!important;
+ font:400 14px/1.72 Georgia,"Times New Roman",serif!important;
+}
+body .page .vedini-collection-hero .about-lalita-body p{
+ margin:0 0 9px!important;font:inherit!important;
+}
+body .page .vedini-collection-hero .about-lalita-body p:last-child{margin-bottom:0!important}
+body .page .vedini-collection-hero .about-lalita-body a{
+ color:#285b43;text-decoration:underline;text-underline-offset:3px;
+}
+body .page.names-reference .vedini-collection-hero{margin-bottom:14px!important}
+/* Legacy Nāmāvalī stylesheet imposes a separate H1 scale; the shared
+   hero wins without changing the page's table or disabled player. */
+body .page.names-reference .vedini-collection-hero h1{
+ font-family:"Iowan Old Style","Baskerville","Palatino Linotype","Book Antiqua",Georgia,serif!important;
+ font-size:clamp(30px,3.4vw,45px)!important;
+}
+@media(max-width:700px){
+ body .page .vedini-collection-hero,
+ body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero{
+  margin-bottom:12px!important;padding:14px 13px 12px!important;
+  border-radius:15px!important;
+ }
+ body .page .vedini-collection-hero h1,
+ body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero h1{
+  font-size:clamp(27px,7vw,37px)!important;line-height:1.2!important;
+ }
+ body .page .vedini-collection-hero .vedini-hero-subtitle{margin:6px 0!important;font-size:12px!important}
+ body .page .vedini-collection-hero .about-lalita-body{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body .page .vedini-collection-hero>.about-lalita>summary::after{transition:none}
+}
