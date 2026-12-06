@@ -56,6 +56,63 @@ async function checkLibraryMenu(page,path){
   path+" second mobile tap must close Library");
  console.log("PASS Library hover, click, keyboard and navigation consistency "+path);
 }
+async function checkTitledLalitaDropdown(page){
+ const picker=page.locator("#verse-selector");
+ await page.waitForFunction(()=>document.querySelector("#verse-selector")?.options.length===187,{timeout:65000});
+ assert.equal(await picker.isVisible(),true,"Lalita's native title dropdown should be visible");
+ const options=await picker.evaluate(el=>Array.from(el.options).map(x=>({value:x.value,text:x.textContent})));
+ assert.equal(options.length,187,"Four Dhyana plus all 183 Lalita verses");
+ for(const option of options){
+  assert(option.text.includes(" · "),"Each Dhyana/sloka needs a meaning-based title: "+option.value);
+  assert(option.text.length<=115,"Keep native menu entries compact: "+option.text);
+ }
+ assert.equal(options[4].value,"s-1");
+ assert.equal(options[4].text,"Śloka 1 · The Divine Mother and Her Manifestation");
+ assert.equal(options.at(-1).value,"s-183");
+ assert.equal(options.at(-1).text,"Śloka 183 · The Union of Śiva and Śakti");
+ const hiddenRail=page.locator("#verse-rail");
+ assert.equal(await hiddenRail.isVisible(),false,"The old long numbered strip must not compete with native dropdown");
+ assert.equal(await hiddenRail.locator("button").count(),0,"Avoid building 183 unused numbered buttons");
+ await picker.selectOption("s-183");
+ await page.waitForFunction(()=>document.querySelector("#verse-cards .card#verse-183"),{timeout:25000});
+ assert((await page.locator("#verse-183 .card-head").textContent()).includes("The Union of Śiva and Śakti"),
+  "Verse header must carry its title without changing reading layout");
+ assert.equal(await page.locator("#verse-183 .verse-reading-panel").count(),1,"Keep existing verse-left panel");
+ assert.equal(await page.locator("#verse-183 .verse-names-panel").count(),1,"Keep existing word-by-word panel");
+ await picker.selectOption("d-3");
+ await page.waitForFunction(()=>document.querySelector("#dhyana-cards .card#dhyana-3"),{timeout:25000});
+ assert((await page.locator("#dhyana-3 .card-head").textContent()).includes("Lotus-Seated Goddess of Wisdom and Peace"));
+ await picker.selectOption("s-1");
+ await page.waitForFunction(()=>document.querySelector("#verse-cards .card#verse-1"),{timeout:25000});
+ await page.locator("#search").fill("Kuṇḍalinī & Cakras");
+ await page.waitForFunction(()=>document.querySelector('#search-results:not([hidden]) .search-result[data-number="38"]'),{timeout:15000});
+ assert((await page.locator('#search-results .search-result[data-number="38"]').textContent()).includes("Mūlādhāra"),
+  "Tags should make the source verse discoverable and the result should show its title");
+ await page.locator("#search").fill("");
+ console.log("PASS Lalita all 183 titled options, four Dhyana entries, native dropdown, unchanged card layout and searchable tags");
+}
+async function checkIntegratedHeader(page,path){
+ const dimensions=await page.evaluate(()=>{
+  const header=document.querySelector(".page > .vedini-site-header"),page=document.querySelector(".page");
+  const H=header.getBoundingClientRect(),P=page.getBoundingClientRect();
+  const bg=getComputedStyle(header).backgroundColor;
+  window.scrollTo({top:Math.min(850,document.documentElement.scrollHeight-innerHeight-5),behavior:"instant"});
+  const rect=header.getBoundingClientRect();
+  return {pageLeft:P.left,pageWidth:P.width,headerLeft:H.left,headerWidth:H.width,background:bg,
+   pageScrollWidth:document.documentElement.scrollWidth,viewport:innerWidth,
+   scrollY:scrollY,stickyTop:rect.top};
+ });
+ assert(Math.abs(dimensions.pageLeft-dimensions.headerLeft)<3&&
+        Math.abs(dimensions.pageWidth-dimensions.headerWidth)<5,
+  path+" header should visually fill the page without floating side gutters: "+JSON.stringify(dimensions));
+ assert(!dimensions.background.includes("0.97")&&dimensions.background!=="rgba(0, 0, 0, 0)",
+  path+" sticky header must be opaque: "+dimensions.background);
+ assert(dimensions.pageScrollWidth<=dimensions.viewport+3,path+" horizontal overflow");
+ if(dimensions.scrollY>80)assert(Math.abs(dimensions.stickyTop)<3,path+" header should remain pinned");
+ await page.evaluate(()=>window.scrollTo(0,0));
+ console.log("PASS "+path+" opaque integrated site header without floating gutters");
+}
+
 async function checkDhyanaGuidedRange(page){
  const from=page.locator("#lalita-player-from"),to=page.locator("#lalita-player-to");
  await page.waitForFunction(()=>document.querySelector("#lalita-player-from")?.options.length===187,{timeout:60000});
@@ -147,6 +204,8 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   await page.waitForFunction(id=>document.getElementById(id)?.options.length>1,rangeId,{timeout:60000});
   await page.waitForTimeout(150);
   if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
+  if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
+  await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
   await checkSticky(page,path);
   await page.evaluate(()=>window.scrollTo(0,0));
