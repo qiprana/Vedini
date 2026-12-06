@@ -6,8 +6,10 @@ on:
   pull_request:
     paths:
       - 'app.js'
-      - 'vedini-collection-switch.js'
-      - 'scripts/check_vedini_collection_nav.py'
+      - 'vedini-shell.js'
+      - 'vedini-player.css'
+      - 'vedini-identity.css'
+      - 'scripts/check_vedini_ui.py'
       - 'lalita/index.html'
       - 'lalita/names.html'
       - 'vidura/index.html'
@@ -25,8 +27,9 @@ jobs:
         run: |
           node --check app.js
           node --check lalita-source-review.js
-          node --check vedini-collection-switch.js
-      - name: Verify shared collection navigation
-        run: python3 scripts/check_vedini_collection_nav.py
+          node --check vidura/vidura.js
+          node --check vedini-shell.js
+      - name: Validate shared sticky header and compact players
+        run: python3 scripts/check_vedini_ui.py
       - name: Validate Lalita verse packs match sources
         run: python3 scripts/build_lalita_verse_packs.py --check
