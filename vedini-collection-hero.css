@@ -290,3 +290,15 @@ body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidur
     line-height:1.72!important;
   }
 }
+
+
+/* The reader gutter is 14px on narrow screens. Keep both full-bleed
+   editorial heroes aligned to that gutter, not the 18px desktop minimum. */
+@media(max-width:700px){
+ body main.page.reader-page .vedini-collection-hero.vedini-lalita-hero,
+ body main.page.vidura-page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero{
+  margin-left:calc(-1 * var(--vedini-reader-gutter,14px))!important;
+  margin-right:calc(-1 * var(--vedini-reader-gutter,14px))!important;
+  max-width:none!important;
+ }
+}
