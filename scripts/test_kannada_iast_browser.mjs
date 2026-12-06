@@ -35,12 +35,30 @@ async function roman(page,on=true){
  if((await b.getAttribute("aria-pressed"))!==(on?"true":"false"))await b.click();
  assert.equal(await b.getAttribute("aria-pressed"),String(on));
 }
-async function hero(page,title){
+async function hero(page,title,{visibleIntro=false}={}){
  const h=page.locator(".vedini-collection-hero");
  assert.equal(await h.count(),1,title+" should have one shared hero");
  assert.equal((await h.locator("h1").textContent()).trim(),title,"Hero should keep collection title");
+ if(visibleIntro){
+  assert.equal(await h.locator("details.about-lalita").count(),0,"Lalita introduction should not be collapsed into About");
+  assert.equal(await h.locator(".vedini-hero-subtitle").count(),0,"Remove the former Lalita subtitle");
+  const intro=h.locator(".vedini-lalita-intro");
+  assert.equal(await intro.count(),1,"Lalita introduction must be visible under title");
+  const txt=await intro.textContent();
+  assert(txt.includes("Lalitā Sahasranāma is a sacred hymn of one thousand names"),"Preserve original opening sentence");
+  assert(txt.includes("Brahmāṇḍa Purāṇa"),"Preserve the source reference");
+  assert(txt.endsWith("traditionally recited both as devotion and as contemplation."),"Stop at the user-approved final sentence");
+  assert(!txt.includes("Vedini presents it śloka by śloka"),"Remove the unrequested additional sentence");
+  const format=await intro.evaluate(el=>{
+   const css=getComputedStyle(el),r=el.getBoundingClientRect();
+   return {fontSize:parseFloat(css.fontSize),lineHeight:parseFloat(css.lineHeight),width:r.width,visible:r.height>0};
+  });
+  assert(format.visible&&format.fontSize>=15&&format.lineHeight>=24&&format.width<=855,
+    "Introduction needs legible editorial typography: "+JSON.stringify(format));
+  return;
+ }
  const details=h.locator("details.about-lalita");
- assert.equal(await details.count(),1,"About stays in its collection hero");
+ assert.equal(await details.count(),1,"Other collections retain their own expandable About");
  await details.locator("summary").click();
  assert.equal(await details.evaluate(e=>e.open),true,"About should expand in place");
  await details.locator("summary").click();
@@ -49,7 +67,7 @@ async function hero(page,title){
 try{
  const page=await open("/lalita/");
  await ready(page,"Lalita");
- await hero(page,"Lalitā Sahasranāma");
+ await hero(page,"Lalitā Sahasranāma",{visibleIntro:true});
  assert.equal(await page.evaluate(()=>VediniKannadaIAST.transliterate("ಕನ್ನಡ ಅರ್ಥ ಮತ್ತು ಮಹತ್ವ, ಶ್ರೀಮಾತಾ.")),"kannaḍa artha mattu mahatva, śrīmātā.");
  await lang(page,"kn");
  await page.locator("details.name-details").first().locator(":scope > summary").click();
@@ -134,6 +152,7 @@ try{
   const mobile=await open(path,{width:390,height:844});
   try{
    await ready(mobile,path+" mobile");
+   if(path==="/lalita/")await hero(mobile,"Lalitā Sahasranāma",{visibleIntro:true});
    await lang(mobile,"kn");
    await roman(mobile);
    const bounds=await mobile.evaluate(()=>{
