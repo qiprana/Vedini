@@ -12,7 +12,7 @@ const KN={overall:"\u0cb6\u0ccd\u0cb2\u0ccb\u0c95\u0ca6 \u0c92\u0c9f\u0ccd\u0c9f
 let reviewed=null,scheduled=false;
 const warnings=[],readings=new Map();
 function validPair(p){return p&&typeof p.en==="string"&&p.en.trim()&&typeof p.kn==="string"&&p.kn.trim();}
-async function readJSON(path){const r=await nativeFetch(new URL(path+"?v="+VERSION,DATA).href,{cache:"no-cache"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
+async function readJSON(path){const r=await nativeFetch(new URL(path+"?v="+VERSION,DATA).href,{cache:"default"});if(!r.ok)throw new Error(path+": HTTP "+r.status);return r.json();}
 function validateBase(files){
  const result={names:files.flatMap(f=>f.names||[]),verses:files.flatMap(f=>f.verses||[]),sources:Object.assign({},...files.map(f=>f.sources||{}))};
  const ns=new Set(),vs=new Set();
@@ -48,13 +48,18 @@ window.fetch=async function sourceAwareFetch(input,init){
  if(method!=="GET"||url.origin!==DATA.origin||!url.pathname.startsWith(DATA.pathname))return nativeFetch(input,init);
  const path=url.pathname.slice(DATA.pathname.length);
  if(path.startsWith("source-reviewed-")||path.startsWith("expanded-verses-")||path.includes("dhyana"))return nativeFetch(input,init);
- const content=await reviewPromise,range=path.match(/^deeper-meanings-(\d+)-(\d+)\.json$/);
+ const range=path.match(/^deeper-meanings-(\d+)-(\d+)\.json$/);
+ const isOverall=/^deeper-overall-\d+-\d+\.json$/.test(path);
+ const isVerse=/^verses\/verse-\d{3}\.json$/.test(path);
+ // Only revised meanings or legacy single-verse requests depend on the
+ // editorial review layer; all other JSON should load immediately.
+ const content=(range||isOverall||isVerse)?await reviewPromise:null;
  if(range){const first=Number(range[1]),last=Number(range[2]);return jsonResponse({names:content.names.filter(n=>n.number>=first&&n.number<=last),verses:first===1?content.verses.map(v=>({verse_number:v.verse_number,en:v.deeper.en,kn:v.deeper.kn})):[]});}
- if(/^deeper-overall-\d+-\d+\.json$/.test(path))return jsonResponse({verses:[]});
+ if(isOverall)return jsonResponse({verses:[]});
  const response=await nativeFetch(input,init);if(!response.ok||!path.endsWith(".json"))return response;
  let value;try{value=await response.clone().json();}catch(_){return response;}
  value=withoutOldInterpretations(value);
- if(/^verses\/verse-\d{3}\.json$/.test(path)){readings.set(value.verse_number,value);const v=content.verses.find(v=>v.verse_number===value.verse_number);if(v)value.meaning={...(value.meaning||{}),english:v.meaning.en,kannada:v.meaning.kn};}
+ if(isVerse){readings.set(value.verse_number,value);const v=content.verses.find(v=>v.verse_number===value.verse_number);if(v)value.meaning={...(value.meaning||{}),english:v.meaning.en,kannada:v.meaning.kn};}
  return jsonResponse(value);
 };
 const style=document.createElement("style");style.textContent=`.source-review-links{display:none!important}.source-review-status{font-size:.87em;line-height:1.6;opacity:.8}.source-overall-meaning{padding:0 0 1.25rem;margin:0 0 1.25rem;border-bottom:1px solid rgba(58,92,70,.2)}.source-overall-meaning h3{margin-top:0}.source-overall-meaning p,.source-reviewed-block p{line-height:1.85;overflow-wrap:break-word}.source-overall-meaning p+p,.source-reviewed-block p+p{margin-top:1em}.source-review-notice{font-size:.9rem;line-height:1.65;max-width:85ch}.reader-page .verse-meaning-panel{min-width:0}`;document.head.append(style);
