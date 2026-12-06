@@ -1450,11 +1450,12 @@ function showResultList(q){
  }else{
   list.innerHTML=matches.slice(0,40).map(x=>{
    const v=x.v,dh=x.type==="dhyana",label=dh?langText("Dhyāna","ಧ್ಯಾನ"):langText("Śloka","ಶ್ಲೋಕ");
+   const editorial=verseStudyTitle(v.verse_number,dh);
    const first=v.reading?.iast?.[0]||"";
    const meaning=language==="kn"?v.meaning?.kannada:v.meaning?.english;
    const word=(v.names||[]).flatMap(n=>findComponents(v,n,nameData[n.studyNumber]||{})).find(c=>norm([c.dev,c.iast,c.en,c.kn].join(" ")).includes(q));
    const wordSnippet=word?"<span class='result-glossary'>"+esc(langText("Word by word","ಪದದ ಅರ್ಥ"))+": "+highlighted(word.iast)+" · "+highlightedPair(word[language]||"",word[language==="kn"?"en":"kn"]||"")+"</span>":"";
-   return "<button class='search-result' type='button' data-kind='"+x.type+"' data-number='"+v.verse_number+"'><span class='result-heading'>"+esc(label+" "+v.verse_number)+" <span aria-hidden='true'>→</span></span><span class='result-reading'>"+highlighted(first)+"</span><span class='result-meaning'>"+highlighted(meaning||"")+"</span>"+wordSnippet+"</button>";
+   return "<button class='search-result' type='button' data-kind='"+x.type+"' data-number='"+v.verse_number+"'><span class='result-heading'>"+esc(label+" "+v.verse_number+(editorial?" · "+editorial:""))+" <span aria-hidden='true'>→</span></span><span class='result-reading'>"+highlighted(first)+"</span><span class='result-meaning'>"+highlighted(meaning||"")+"</span>"+wordSnippet+"</button>";
   }).join("");
   if(matches.length>40)list.innerHTML+="<p class='small-note'>"+esc(langText("Showing the first 40 matching sections. Refine the search for more precise results.","ಮೊದಲ ೪೦ ಫಲಿತಾಂಶಗಳು ಮಾತ್ರ ಕಾಣುತ್ತಿವೆ. ಹುಡುಕಾಟವನ್ನು ನಿರ್ದಿಷ್ಟಗೊಳಿಸಿ."))+"</p>";
  }
