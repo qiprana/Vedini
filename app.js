@@ -41,7 +41,7 @@ function kannadaFromDevanagari(s){
  return c;
  }).join("").replace(/ಣ್ಡ/g,"ಂಡ").replace(/ಮ್ಭ/g,"ಂಭ");
 }
-async function fetchJSON(p){const r=await fetch("../data/"+p,{cache:"no-store"});if(!r.ok)throw new Error("Missing "+p);return r.json()}
+async function fetchJSON(p){const r=await fetch("../data/"+p,{cache:"default"});if(!r.ok)throw new Error("Missing "+p);return r.json()}
 function msg(id,en,kn){const e=$(id);if(e)e.textContent=langText(en,kn)}
 function anyMeaning(b,field){return b?.[field]?.[language]||""}
 function findComponents(v,n,info){
@@ -2203,15 +2203,54 @@ function switchLanguage(kn){
  render();
 }
 async function init(){
- const paths=["lalita/dhyana.json","lalita/names-interpretations-draft.json","lalita/study-names-011-018.json","lalita/study-names-019-026.json","lalita/study-dhyana-01-02.json","lalita/study-dhyana-03-04.json","lalita/study-verses-001-010.json",...Array.from({length:183},(_,i)=>"lalita/verses/verse-"+String(i+1).padStart(3,"0")+".json")];
- try{
- const [files,briefNames,dhyanaPhrases]=await Promise.all([Promise.all(paths.map(fetchJSON)),fetchJSON("lalita/brief-names-draft.json"),fetchJSON("lalita/dhyana-mss-phrases.json?v=20261024-v14")]);
- const meaningFiles=await Promise.all(["001-010","011-020","021-030","031-040","041-050","051-100","101-150","151-183"].map(k=>fetchJSON("lalita/expanded-verses-"+k+".json")));
+ // Load individual verse packs as one logical collection. Each pack is
+ // assembled from the original verse JSON and verified before use.
+ const paths=["lalita/dhyana.json","lalita/names-interpretations-draft.json","lalita/study-names-011-018.json","lalita/study-names-019-026.json","lalita/study-dhyana-01-02.json","lalita/study-dhyana-03-04.json","lalita/study-verses-001-010.json"];
+ async function loadVersePacks(){
+  try {
+   const ranges=Array.from({length:Math.ceil(plannedVerses/18)},(_,i)=>{
+    const first=i*18+1,last=Math.min(first+17,plannedVerses);
+    const file="lalita/packs/verses-"+String(first).padStart(3,"0")+"-"+String(last).padStart(3,"0")+".json";
+    return {first,last,file};
+   });
+   const packs=await Promise.all(ranges.map(async ({first,last,file})=>{
+    const pack=await fetchJSON(file);
+    if(pack.start!==first||pack.end!==last||!Array.isArray(pack.verses)||pack.verses.length!==last-first+1
+       ||pack.verses.some((v,i)=>v?.verse_number!==first+i))throw Error("Invalid verse pack: "+file);
+    return pack.verses;
+   }));
+   const all=packs.flat();
+   if(all.length!==plannedVerses)throw Error("Incomplete packed verse collection");
+   return all;
+  }catch(error){
+   // Keep the reader usable even if a pack was missed in a deployment.
+   console.warn("Lalitā verse packs unavailable; loading individual verse files.",error);
+   return Promise.all(Array.from({length:plannedVerses},(_,i)=>fetchJSON("lalita/verses/verse-"+String(i+1).padStart(3,"0")+".json")));
+  }
+ }
+ try {
+  // All independent study resources now start together instead of in
+  // successive waves. The same content is retained, with fewer verse requests.
+  const [coreFiles,packedVerses,briefNames,dhyanaPhrases,
+   meaningFiles,benefitFiles,namavaliFile,benefitCatalog,rewriteFile,
+   componentDrafts,deeperDrafts,overallDraft,nextOverall,finalOverall]=await Promise.all([
+   Promise.all(paths.map(fetchJSON)),
+   loadVersePacks(),
+   fetchJSON("lalita/brief-names-draft.json"),
+   fetchJSON("lalita/dhyana-mss-phrases.json?v=20261024-v14"),
+   Promise.all(["001-010","011-020","021-030","031-040","041-050","051-100","101-150","151-183"].map(k=>fetchJSON("lalita/expanded-verses-"+k+".json"))),
+   Promise.all(["001-0200","201-0400","401-0600","601-0800","801-1000"].map(range=>fetchJSON("lalita/wisdom-insights-"+range+".json"))),
+   fetchJSON("lalita/namavali-001-1000.json"),
+   fetchJSON("lalita/name-benefits.json"),
+   fetchJSON("lalita/significance-rewrites.json"),
+   Promise.all(["lalita/word-components-001-031.json","lalita/word-components-032-040.json","lalita/word-components-041-060.json","lalita/word-components-061-111.json","lalita/word-components-112-117.json","lalita/word-components-118-151.json","lalita/word-components-152-192.json","lalita/word-components-193-304.json","lalita/word-components-305-340.json","lalita/word-components-341-423.json","lalita/word-components-424-490.json","lalita/word-components-491-1000.json"].map(fetchJSON)),
+   Promise.all(["lalita/deeper-meanings-001-005.json","lalita/deeper-meanings-006-010.json","lalita/deeper-meanings-011-025.json","lalita/deeper-meanings-026-050.json","lalita/deeper-meanings-051-100.json","lalita/deeper-meanings-101-150.json","lalita/deeper-meanings-151-200.json","lalita/deeper-meanings-201-250.json","lalita/deeper-meanings-251-300.json","lalita/deeper-meanings-301-350.json","lalita/deeper-meanings-351-400.json","lalita/deeper-meanings-401-450.json","lalita/deeper-meanings-451-500.json","lalita/deeper-meanings-501-550.json","lalita/deeper-meanings-551-600.json","lalita/deeper-meanings-601-650.json","lalita/deeper-meanings-651-700.json","lalita/deeper-meanings-701-750.json","lalita/deeper-meanings-751-800.json","lalita/deeper-meanings-801-850.json","lalita/deeper-meanings-851-900.json","lalita/deeper-meanings-901-950.json","lalita/deeper-meanings-951-1000.json"].map(fetchJSON)),
+   fetchJSON("lalita/deeper-overall-022-052.json"),
+   fetchJSON("lalita/deeper-overall-053-103.json"),
+   fetchJSON("lalita/deeper-overall-104-183.json")
+  ]);
+  const files=[...coreFiles,...packedVerses];
  meaningFiles.flatMap(f=>f.verses||[]).forEach(v=>fullMeanings.set("s-"+v.verse_number,v.meaning||{}));
- const benefitFiles=await Promise.all(["001-0200","201-0400","401-0600","601-0800","801-1000"].map(range=>fetchJSON("lalita/wisdom-insights-"+range+".json")));
- const namavaliFile=await fetchJSON("lalita/namavali-001-1000.json");
- const benefitCatalog=await fetchJSON("lalita/name-benefits.json");
- const rewriteFile=await fetchJSON("lalita/significance-rewrites.json");
  significanceRewrites=Object.fromEntries((rewriteFile.names||[]).map(n=>[n.number,n]));
  nameBenefits=Object.fromEntries((benefitCatalog.names||[]).map(n=>[n.number,n]));
  if(Object.keys(nameBenefits).length!==1000)throw Error("Expected 1,000 distinct name benefits");
@@ -2235,16 +2274,11 @@ async function init(){
  verses=files.slice(7); const byVerse=new Map(); briefNames.forEach(n=>{if(!byVerse.has(n.verse_number))byVerse.set(n.verse_number,[]);byVerse.get(n.verse_number).push(n);});verses.forEach(v=>{if(!(v.names||[]).length)v.names=(byVerse.get(v.verse_number)||[]).map(n=>({...n,display_devanagari:n.sanskrit,display_iast:n.iast}));});
  let index=0;
  verses.forEach(v=>{if(v.study?.traditional_interpretation)verseData[v.verse_number]=v.study;(v.names||[]).forEach(n=>{n.studyNumber=++index;if(n.essential_meaning&&n.traditional_interpretation)nameData[n.studyNumber]={...(nameData[n.studyNumber]||{}),...n};});});
- const componentDrafts=await Promise.all(["lalita/word-components-001-031.json","lalita/word-components-032-040.json","lalita/word-components-041-060.json","lalita/word-components-061-111.json","lalita/word-components-112-117.json","lalita/word-components-118-151.json","lalita/word-components-152-192.json","lalita/word-components-193-304.json","lalita/word-components-305-340.json","lalita/word-components-341-423.json","lalita/word-components-424-490.json","lalita/word-components-491-1000.json"].map(fetchJSON));
  componentDrafts.flatMap(d=>d.entries).filter(e=>e.components?.length&&e.review_status!=="automated_exact_component_match_needs_review").forEach(e=>{nameData[e.number]={...(nameData[e.number]||{}),components:e.components.map(c=>({...c,dev:c.dev||iastToDevanagari(c.iast)}))};});
-  const deeperDrafts=await Promise.all(["lalita/deeper-meanings-001-005.json","lalita/deeper-meanings-006-010.json","lalita/deeper-meanings-011-025.json","lalita/deeper-meanings-026-050.json","lalita/deeper-meanings-051-100.json","lalita/deeper-meanings-101-150.json","lalita/deeper-meanings-151-200.json","lalita/deeper-meanings-201-250.json","lalita/deeper-meanings-251-300.json","lalita/deeper-meanings-301-350.json","lalita/deeper-meanings-351-400.json","lalita/deeper-meanings-401-450.json","lalita/deeper-meanings-451-500.json","lalita/deeper-meanings-501-550.json","lalita/deeper-meanings-551-600.json","lalita/deeper-meanings-601-650.json","lalita/deeper-meanings-651-700.json","lalita/deeper-meanings-701-750.json","lalita/deeper-meanings-751-800.json","lalita/deeper-meanings-801-850.json","lalita/deeper-meanings-851-900.json","lalita/deeper-meanings-901-950.json","lalita/deeper-meanings-951-1000.json"].map(fetchJSON));
  deeperDrafts.flatMap(d=>d.names).forEach(e=>{nameData[e.number]={...(nameData[e.number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
  deeperDrafts.flatMap(d=>d.verses).forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
- const overallDraft=await fetchJSON("lalita/deeper-overall-022-052.json");
  overallDraft.verses.forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
- const nextOverall=await fetchJSON("lalita/deeper-overall-053-103.json");
  nextOverall.verses.forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
- const finalOverall=await fetchJSON("lalita/deeper-overall-104-183.json");
  finalOverall.verses.forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
  if(index<111)throw new Error("At least the first 111 names are expected; found "+index);
  initPractice();guidedInit();syncDock();readerMode=new URLSearchParams(location.search).get("mode")==="full"?"full":"study";$("#reader-mode").value=readerMode;$("#learning-mode").value="repeat";
