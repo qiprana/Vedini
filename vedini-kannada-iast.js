@@ -111,6 +111,7 @@
   if(!select)return;
   const kn=originalLanguage(page)==="kn";
   select.value=kn?"kn":"dev";
+  select.lang=kn?"kn":"en";
   const roman=page.querySelector(".vedini-roman-toggle");
   if(roman){
    roman.hidden=!kn;
@@ -149,8 +150,8 @@
   // IAST is a reading option for Kannada, not a separate language.
   group.innerHTML=`<label class="vedini-compact-script-picker">
     <svg class="vedini-compact-script-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.8 4.5 5.8 4.5 9S15 18.2 12 21M12 3C9 5.8 7.5 8.8 7.5 12S9 18.2 12 21"/></svg>
-    <select id="vedini-reading-language" aria-label="Reading language" title="Choose English or Kannada">
-     <option value="dev">English</option>
+    <select id="vedini-reading-language" aria-label="Reading script" title="Choose Sanskrit or Kannada">
+     <option value="dev">Sanskrit</option>
      <option value="kn">ಕನ್ನಡ</option>
     </select>
    </label>
