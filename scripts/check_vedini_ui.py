@@ -4,6 +4,7 @@ from __future__ import annotations
 from html.parser import HTMLParser
 from pathlib import Path
 import re
+import json
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = (
@@ -86,6 +87,12 @@ for path in PAGES:
     source = (ROOT / path).read_text(encoding="utf-8")
     p = Markup()
     p.feed(source)
+    nav=re.search(r'<nav class="site-tabs"[^>]*>(.*?)</nav>',source,re.S)
+    assert nav, f"{path}: missing standard site navigation"
+    labels=re.findall(r'<a class="site-tab[^"]*"[^>]*>([^<]+)</a>',nav.group(1))
+    assert labels==["Home","Library","About","Contact"], f"{path}: inconsistent navigation labels {labels}"
+    assert "vedini-shell.js?v=20261206-menu-v1" in source, f"{path}: shared menu version missing"
+    assert "vedini-identity.css?v=20261206-menu-v1" in source, f"{path}: shared navigation styles missing"
     assert not p.errors and not p.stack, f"Broken section nesting {path}: {p.errors[:4]} {p.stack[:4]}"
     assert "vedini-site-header" in p.classes, f"{path}: missing site header"
     assert any("vedini-shell.js" in x for x in p.scripts), f"{path}: sticky shell missing"
@@ -123,4 +130,15 @@ assert re.search(r"\.vedini-site-header[\s\S]*?position:sticky", styles), "Globa
 for script in ("vedini-shell.js", "vedini-player.css"):
     assert (ROOT / script).exists(), f"Missing {script}"
 assert not (ROOT / "vedini-collection-switch.js").exists(), "Rejected switcher still tracked"
+audio_map=json.loads((ROOT/"data/lalita/dhyana-mss-phrases.json").read_text(encoding="utf-8"))
+by_dhyana={n:0 for n in range(1,5)}
+for phrase in audio_map["phrases"]:
+    if phrase["verse"] in by_dhyana:
+        assert phrase.get("clip") or phrase.get("clips"), f"Unmapped Dhyana phrase: {phrase}"
+        by_dhyana[phrase["verse"]]+=1
+assert all(count>0 for count in by_dhyana.values()), f"Missing Dhyana phrase audio: {by_dhyana}"
+application=(ROOT/"app.js").read_text(encoding="utf-8")
+assert "function guidedBuildSequence(" in application, "Guided playback needs Dhyana-aware range"
+assert 'from.value="s-1"' in application and 'to.value="s-"+Math.min(10,verses.length)' in application, "Default range should match both modes"
+print("PASS Dhyana phrase mappings:",by_dhyana)
 print("PASS shared shell and reader-player contracts")
