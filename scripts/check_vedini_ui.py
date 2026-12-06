@@ -92,7 +92,10 @@ for path in PAGES:
     labels=re.findall(r'<a class="site-tab[^"]*"[^>]*>([^<]+)</a>',nav.group(1))
     assert labels==["Home","Library","About","Contact"], f"{path}: inconsistent navigation labels {labels}"
     assert "vedini-shell.js?v=20261206-menu-tap-v3" in source, f"{path}: shared menu version missing"
-    assert "vedini-identity.css?v=20261206-unified-nav-v4" in source, f"{path}: shared navigation styles missing"
+    expected_style=("20261206-integrated-header-v5" if path in
+      {"lalita/index.html","lalita/names.html","vidura/index.html"}
+      else "20261206-unified-nav-v4")
+    assert "vedini-identity.css?v="+expected_style in source, f"{path}: shared navigation styles missing"
     assert not p.errors and not p.stack, f"Broken section nesting {path}: {p.errors[:4]} {p.stack[:4]}"
     assert "vedini-site-header" in p.classes, f"{path}: missing site header"
     assert any("vedini-shell.js" in x for x in p.scripts), f"{path}: sticky shell missing"
@@ -153,3 +156,33 @@ for selector in ("lalita-view-switcher a","verse-type-tabs button","vidura-verse
 print("PASS consistent navigation and Sanskrit/Kannada type labels")
 print("PASS Dhyana phrase mappings:",by_dhyana)
 print("PASS shared shell and reader-player contracts")
+
+
+# Editorial headings are attached to the established expanded meaning files,
+# not to a parallel database or separate sloka pages.
+files=("001-010","011-020","021-030","031-040","041-050","051-100","101-150","151-183")
+metadata=[]
+for section in files:
+    contents=json.loads((ROOT/f"data/lalita/expanded-verses-{section}.json").read_text(encoding="utf-8"))
+    metadata.extend(contents["verses"])
+assert len(metadata)==183
+assert sorted(v["verse_number"] for v in metadata)==list(range(1,184)), "All 183 sloka numbers must remain stable"
+for verse in metadata:
+    assert isinstance(verse.get("title"),str) and 9<=len(verse["title"])<=95, f"Bad title in sloka {verse['verse_number']}"
+    tags=verse.get("tags")
+    assert isinstance(tags,list) and 2<=len(tags)<=3, f"Missing tags in sloka {verse['verse_number']}"
+    assert len(set(tags))==len(tags), f"Repeated tags in sloka {verse['verse_number']}"
+    assert verse.get("meaning",{}).get("en") and verse.get("meaning",{}).get("kn"), f"Meaning lost for sloka {verse['verse_number']}"
+dh=json.loads((ROOT/"data/lalita/dhyana.json").read_text(encoding="utf-8"))
+assert len(dh)==4 and all(v.get("title") and v.get("tags") for v in dh), "All Dhyana verses need headings"
+lalita_html=(ROOT/"lalita/index.html").read_text(encoding="utf-8")
+assert 'class="vedini-verse-dropdown"' in lalita_html and 'id="verse-selector"' in lalita_html, "Native titled dropdown required"
+assert 'id="verse-rail"' in lalita_html and 'hidden' in lalita_html, "Do not show long numbered strip"
+assert 'vedini-verse-navigation.css' in lalita_html, "Missing compact dropdown styling"
+app=(ROOT/"app.js").read_text(encoding="utf-8")
+assert 'verseStudyTitle' in app and 'JSON.stringify(verseNavigation' in app, "Titles and tags must reach headings and search"
+vidura_html=(ROOT/"vidura/index.html").read_text(encoding="utf-8")
+assert 'class="vedini-vidura-intro"' in vidura_html and '<details class="about-lalita">' not in vidura_html, "Viduraniti needs readable visible hero"
+for cssfile in ("vedini-verse-navigation.css","vedini-collection-hero.css"):
+    assert (ROOT/cssfile).is_file(), f"Missing {cssfile}"
+print("PASS 183 Lalita titles, tags, Dhyana headings, native dropdown and Viduraniti hero")
