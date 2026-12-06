@@ -238,3 +238,55 @@ body .vidura-page #vidura-player .vidura-shruti-controls{margin-top:4px!importan
 @media(prefers-reduced-motion:reduce){
  body .vedini-compact-player button,body .vedini-compact-player select{transition:none!important}
 }
+
+/* Lalitā has two internal audio engines but ONE visible set of player fields.
+   No legacy engine buttons or changing second panel should enter the layout. */
+body .reader-page #practice-dock .vedini-engine-controls[hidden]{
+ display:none!important;
+ width:0!important;height:0!important;
+ overflow:hidden!important;visibility:hidden!important;
+}
+body .reader-page #practice-dock .vedini-unified-fields{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+ padding:12px!important;margin:0!important;
+ background:#fffefa!important;
+}
+body .reader-page #practice-dock .vedini-unified-fields label{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:4px!important;min-width:0!important;margin:0!important;
+ color:#536d59!important;
+ font:600 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+body .reader-page #practice-dock .vedini-unified-fields select{
+ display:block!important;box-sizing:border-box!important;
+ appearance:none!important;-webkit-appearance:none!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ min-height:40px!important;height:40px!important;
+ margin:0!important;padding:8px 27px 8px 10px!important;
+ border:1px solid #cbdacb!important;border-radius:9px!important;
+ color:#315341!important;background-color:#fffefa!important;
+ background-image:linear-gradient(45deg,transparent 50%,#62846b 50%),linear-gradient(135deg,#62846b 50%,transparent 50%)!important;
+ background-position:calc(100% - 15px) 18px,calc(100% - 10px) 18px!important;
+ background-size:5px 5px!important;background-repeat:no-repeat!important;
+ font:500 13px/1.3 Georgia,"Times New Roman",serif!important;
+ cursor:pointer;
+}
+body .reader-page #practice-dock .vedini-unified-fields select:disabled{
+ opacity:.55!important;
+ background-color:#f0f5ee!important;
+ cursor:not-allowed!important;
+}
+body .reader-page #practice-dock .vedini-unified-fields select:focus-visible{
+ outline:2px solid #3e7756!important;outline-offset:2px!important;
+}
+body .reader-page #practice-dock .vedini-player-auto-next{
+ margin-bottom:0!important;
+}
+@media(max-width:620px){
+ body .reader-page #practice-dock .vedini-unified-fields select{
+  min-height:44px!important;height:44px!important;font-size:16px!important;
+  background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px!important;
+ }
+}
