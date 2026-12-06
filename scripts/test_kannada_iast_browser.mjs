@@ -211,10 +211,19 @@ try{
  await lang(vidura,"kn");
  const viduraKannada=await fontMetrics(vidura,'.vidura-script[lang="kn"]');
  assertComparableScript(viduraSanskrit,viduraKannada,"Viduraniti");
- const prev=await vidura.locator(".vidura-verse-navigation button").first().evaluate(e=>{
-  const s=getComputedStyle(e);return {font:s.fontFamily,radius:parseFloat(s.borderTopLeftRadius)};
+ // Viduranīti now shares Lalitā's compact, rounded title-selector navigation,
+ // replacing the old underlined Previous/Next text menu.
+ assert.equal(await vidura.locator("#vidura-verse-index.vedini-vidura-verse-nav .verse-step").count(),2,
+  "Viduraniti must have Previous and Next arrows beside the titled dropdown");
+ const navStyle=await vidura.locator("#vidura-verse-index").evaluate(nav=>{
+  const prev=nav.querySelector("#vidura-prev-verse"),select=nav.querySelector("#vidura-verse");
+  const p=getComputedStyle(prev),s=getComputedStyle(select);
+  return {prevFont:p.fontFamily,prevRadius:parseFloat(p.borderTopLeftRadius),
+   selectFont:s.fontFamily,selectRadius:parseFloat(s.borderTopLeftRadius)};
  });
- assert(prev.font.includes("Georgia")&&prev.radius===0,"Viduraniti verse menu should match top underline style");
+ assert(navStyle.prevFont.includes("Georgia")&&navStyle.selectFont.includes("Georgia")&&
+  navStyle.prevRadius>=7&&navStyle.selectRadius>=7,
+  "Viduraniti should match Lalita's compact rounded title dropdown: "+JSON.stringify(navStyle));
  const prayer=vidura.locator(".vidura-meaning").first();
  const orig=await prayer.textContent();
  assert(hasKannada(orig),"Viduraniti meaning must exist in Kannada");
