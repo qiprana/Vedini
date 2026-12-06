@@ -35,6 +35,11 @@ async function checkLibraryMenu(page,path){
  assert.equal(await holder.locator(".vedini-library-menu").isVisible(),true,path+" dropdown should open on button click");
  await page.keyboard.press("Escape");
  assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,path+" Escape should close clicked dropdown");
+ await holder.locator("a.site-tab").hover();
+ await toggle.focus();
+ await page.mouse.move(1,1);
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,
+  path+" Library must close when a pointer leaves a focused menu");
  console.log("PASS Library hover, click, keyboard and navigation consistency "+path);
 }
 async function checkDhyanaGuidedRange(page){
@@ -70,6 +75,42 @@ async function checkDhyanaGuidedRange(page){
  console.log("PASS Name-by-name Dhyana 1–4, typed 187-item ranges, mode persistence and Dhyana playback selection");
 }
 
+async function checkReadingMenuStyle(page,path){
+ const nav=page.locator(".lalita-view-switcher");
+ await nav.waitFor();
+ const styles=await page.evaluate(()=>{
+  const globalLink=document.querySelector(".vedini-site-header .site-tab");
+  const localLink=document.querySelector(".lalita-view-switcher a");
+  const selected=document.querySelector('.lalita-view-switcher a[aria-current="page"]');
+  function style(el){
+   const s=getComputedStyle(el),r=el.getBoundingClientRect();
+   return {font:s.fontFamily,size:parseFloat(s.fontSize),radius:parseFloat(s.borderTopLeftRadius),bottom:parseFloat(s.borderBottomWidth),height:r.height};
+  }
+  return {global:style(globalLink),local:style(localLink),selected:selected?style(selected):null};
+ });
+ assert(styles.local.font.includes("Georgia")&&styles.global.font.includes("Georgia"),path+" both menus should have serif typography");
+ assert(styles.local.radius===0,path+" subnavigation should use underlines, not pill buttons: "+JSON.stringify(styles));
+ assert(styles.local.size>=13&&styles.local.size<=18,path+" subnav type size should match top nav");
+ assert(styles.selected&&styles.selected.bottom>=2,path+" active tab should have an underline");
+ assert(styles.local.height>=39,path+" menu links need accessible targets");
+ const overlap=await page.evaluate(()=>{
+  window.scrollTo({top:850,behavior:"instant"});
+  const h=document.querySelector(".vedini-site-header"),
+   t=document.querySelector(".study-main-content > .lalita-reader-toolbar"),
+   n=document.querySelector(".study-main-content > .sticky-verse-navigation");
+  if(!h||!t)return null;
+  const H=h.getBoundingClientRect(),T=t.getBoundingClientRect(),N=n?.getBoundingClientRect();
+  return {headerBottom:H.bottom,toolbarTop:T.top,toolbarBottom:T.bottom,railTop:N?.top,scrollY:scrollY};
+ });
+ if(overlap&&overlap.scrollY>100){
+  assert(overlap.toolbarTop>=overlap.headerBottom-4,path+" tab bar covers site menu: "+JSON.stringify(overlap));
+  if(overlap.railTop!==undefined&&overlap.railTop>=0&&overlap.toolbarBottom>=0)
+   assert(overlap.railTop>=overlap.toolbarBottom-4,path+" verse rail covers tab bar: "+JSON.stringify(overlap));
+ }
+ await page.evaluate(()=>window.scrollTo(0,0));
+ console.log("PASS matching underline menus and no sticky overlap "+path);
+}
+
 async function checkSticky(page,path){
  const result=await page.evaluate(()=>{
   const header=document.querySelector(".vedini-site-header");
@@ -90,6 +131,7 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   await player.waitFor();
   await page.waitForFunction(id=>document.getElementById(id)?.options.length>1,rangeId,{timeout:60000});
   await page.waitForTimeout(150);
+  if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
   await checkSticky(page,path);
   await page.evaluate(()=>window.scrollTo(0,0));
@@ -142,6 +184,7 @@ async function checkSeparateLalitaViews(){
   await page.waitForFunction(()=>document.querySelectorAll("#name-rows tr").length>100,{timeout:35000});
   assert.equal(await page.locator('.lalita-view-switcher a[href="./chant.html"]').count(),1,"Divine Names must link to Full Chanting");
   assert.equal(await page.locator(".namavali-main-content").count(),1,"Original Divine Names layout should be preserved");
+  await checkReadingMenuStyle(page,"/lalita/names.html");
   assert(errors.length===0,"Lalita separate-page navigation errors: "+errors.join("; "));
   console.log("PASS original standalone Divine Names page, 1000-name content and Full Chanting link");
  }finally{await page.close();}
@@ -152,6 +195,7 @@ async function checkSeparateLalitaViews(){
   assert.equal(await full.locator("#reader-mode").inputValue(),"full","Full Chanting must render its existing full reading mode");
   assert.equal(await full.locator('.lalita-view-switcher a[data-lalita-tab="full"]').getAttribute("aria-current"),"page","Full Chanting navigation must be active");
   assert.equal(await full.locator('.lalita-view-switcher a[href="./names.html"]').count(),1,"Full Chanting must link back to Divine Names");
+  await checkReadingMenuStyle(full,"/lalita/chant.html");
   assert(fullErrors.length===0,"Full Chanting errors: "+fullErrors.join("; "));
   console.log("PASS Full Chanting route and all 183 verses in original full reading mode");
  }finally{await full.close();}
