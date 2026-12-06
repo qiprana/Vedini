@@ -1596,6 +1596,8 @@ function render(){
   document.querySelectorAll(".card").forEach(e=>e.classList.toggle("selected-verse",e.id==="verse-"+selectedVerse));
  }
  restoreDetails(opened);
+ // Keep Kannada meaning panels in place; offer an optional romanized reading.
+ window.VediniKannadaIAST?.enhance();
  // Every reader render replaces the names; reconnect their inline MSS playback.
  initNameAudio();
  initDhyanaPhraseAudio();
