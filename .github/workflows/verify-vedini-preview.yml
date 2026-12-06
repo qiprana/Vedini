@@ -21,6 +21,10 @@ on:
       - 'lalita-source-review.js'
       - 'data/lalita/verses/**'
       - 'data/lalita/packs/**'
+      - 'data/lalita/expanded-verses-*.json'
+      - 'data/lalita/dhyana.json'
+      - 'vedini-verse-navigation.css'
+      - 'vedini-collection-hero.css'
       - 'scripts/build_lalita_verse_packs.py'
 jobs:
   check:
@@ -36,6 +40,7 @@ jobs:
           node --check vedini-shell.js
           node --check vedini-kannada-iast.js
           node --check scripts/test_kannada_iast_browser.mjs
+          node --check scripts/smoke_vedini_browser.mjs
       - name: Validate shared sticky header and compact players
         run: python3 scripts/check_vedini_ui.py
       - name: Validate Lalita verse packs match sources
