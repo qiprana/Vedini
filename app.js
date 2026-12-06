@@ -903,7 +903,10 @@ function inlineWisdomInsight(number){
  const sourced=benefit?.source==="sanskrit_channel_screenshot";
  const benefitLabel=sourced?langText("Benefit from The Sanskrit Channel","ಸಂಸ್ಕೃತ ಚಾನೆಲ್‌ನ ಪ್ರಯೋಜನ"):langText("Suggested benefit","ಸೂಚಿಸಲಾದ ಪ್ರಯೋಜನ");
  const significance=phrase?"<span class='name-inline-wisdom' lang='"+(language==="kn"?"kn":"en")+"'><span class='name-inline-wisdom-label' aria-hidden='true'>✧</span><span class='name-inline-wisdom-theme'>"+highlighted(phrase)+"</span></span>":"";
- const benefitLine=benefit?"<span class='name-benefit-line' data-benefit-source='"+esc(benefit.source)+"' title='"+esc(benefitLabel)+"'><span class='name-benefit-text' lang='en'>"+highlighted(benefit.en)+"</span></span>":"";
+ // Name-benefits data currently contains only English. Do not render untranslated
+ // English benefits in Kannada mode; editorially reviewed Kannada may be added later.
+ const benefitText=language==="kn"?(benefit?.kn||""):(benefit?.en||"");
+ const benefitLine=benefitText?"<span class='name-benefit-line' data-benefit-source='"+esc(benefit.source)+"' title='"+esc(benefitLabel)+"'><span class='name-benefit-text' lang='"+(language==="kn"?"kn":"en")+"'>"+highlighted(benefitText)+"</span></span>":"";
  return "<span class='name-compact-meta'>"+significance+benefitLine+"</span>";
 }
 function nameSection(v){
@@ -916,7 +919,7 @@ function nameSection(v){
   const original=nameWithOriginalVerseHyphens(v,n);
   const written=language==="kn"?kannadaFromDevanagari(original.dev):original.dev;
   const roman=original.roman;
-  const essential=language==="kn"?(n.kannada||anyMeaning(info,"essential_meaning")||n.english||""):(anyMeaning(info,"essential_meaning")||n.english||"");
+  const essential=language==="kn"?(n.kannada||anyMeaning(info,"essential_meaning")||"ಕನ್ನಡ ಅರ್ಥ ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ"):(anyMeaning(info,"essential_meaning")||n.english||"");
   const pairedEssential=language==="kn"?(info.essential_meaning?.en||n.english||""):(n.kannada||info.essential_meaning?.kn||"");
   const sections=studySections(info,parts,number);
   // A shared phrase's assigned name has a button; names with no clip have none.
@@ -2281,7 +2284,7 @@ async function init(){
  nextOverall.verses.forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
  finalOverall.verses.forEach(e=>{verseData[e.verse_number]={...(verseData[e.verse_number]||{}),traditional_interpretation:{en:e.en,kn:e.kn}};});
  if(index<111)throw new Error("At least the first 111 names are expected; found "+index);
- initPractice();guidedInit();syncDock();readerMode=new URLSearchParams(location.search).get("mode")==="full"?"full":"study";$("#reader-mode").value=readerMode;$("#learning-mode").value="repeat";
+ initPractice();guidedInit();window.vediniRefreshPlayerFields?.();syncDock();readerMode=new URLSearchParams(location.search).get("mode")==="full"?"full":"study";$("#reader-mode").value=readerMode;$("#learning-mode").value="repeat";
 const initial=loadInitialLocation();if(readerMode==="full"&&initial)$("#practice-from").value=(view==="dhyana"?"d-":"s-")+selectedVerse;render();if(initial)scrollToElement(initial);
  }catch(err){
   console.error("Lalitā study content initialization failed",err);
@@ -2315,7 +2318,7 @@ $("#rail-dhyana").onclick=()=>chooseVerse("d-1");$("#rail-slokas").onclick=()=>c
 $("#verse-rail").onclick=e=>{const b=e.target.closest("[data-rail]");if(b)chooseVerse(b.dataset.rail);};
 $("#reader-mode").onchange=e=>{$("#learning-mode").value="repeat";$("#learning-mode").dispatchEvent(new Event("change"));};
 for(const id of ["reader-show-iast","reader-show-meaning","reader-show-deeper"])$("#"+id).onchange=applyReaderOptions;
-$("#reader-print").onclick=()=>window.print();
+
 $(".lalita-view-switcher").addEventListener("click",e=>{const a=e.target.closest("[data-reader-mode]");if(a){e.preventDefault();setReaderMode(a.dataset.readerMode);}});
 for(const id of ["verse-cards","dhyana-cards"])$("#"+id).addEventListener("click",e=>{const b=e.target.closest("[data-full-start]");if(!b)return;const n=Number(b.dataset.fullStart.slice(2));$("#learning-mode").value="continuous";$("#learning-mode").dispatchEvent(new Event("change"));$("#practice-from").value=(b.dataset.fullStart[0]==="d"?"d-":"s-")+n;$("#practice-to").value="s-"+verses.length;if(b.dataset.fullStart[0]==="d")practiceBegin(n,verses.length,1,true,true);else practiceBegin(n,verses.length,1,false,true);});
 window.addEventListener("scroll",queueVerseScrollUpdate,{passive:true});
@@ -2399,6 +2402,41 @@ function initDock(){
  },true);
  syncDock();
 }
+function initUnifiedPlayerFields(){
+ const ids={from:$("#lalita-player-from"),to:$("#lalita-player-to"),repeat:$("#lalita-player-repeat"),recording:$("#lalita-player-recording")};
+ if(Object.values(ids).some(x=>!x))return;
+ const sources={
+  repeat:{from:$("#practice-from"),to:$("#practice-to"),repeat:$("#practice-repeat"),recording:$("#practice-voice")},
+  names:{from:$("#guided-from"),to:$("#guided-to"),repeat:$("#guided-name-repeat"),recording:$("#guided-voice")}
+ };
+ function currentSources(){return sources[$("#learning-mode")?.value==="names"?"names":"repeat"];}
+ function syncSelect(target,source){
+  if(!source?.options.length){target.replaceChildren(new Option("Loading…",""));target.disabled=true;return;}
+  target.replaceChildren(...Array.from(source.options,option=>new Option(option.textContent,option.value)));
+  target.value=source.value;
+  target.disabled=source.disabled;
+ }
+ function refresh(){
+  const source=currentSources();
+  for(const key of Object.keys(ids))syncSelect(ids[key],source[key]);
+  ids.to.disabled=$("#lalita-auto-next")?.checked===false||!source.to?.options.length;
+  // The MSS-only recording is fixed by the source audio; its control still
+  // takes up the same space so the player never reshapes between modes.
+  ids.recording.disabled=$("#learning-mode")?.value==="names";
+ }
+ for(const [key,control] of Object.entries(ids)){
+  control.addEventListener("change",()=>{
+   const src=currentSources()[key];
+   if(!src?.options.length)return;
+   src.value=control.value;
+   src.dispatchEvent(new Event("change",{bubbles:true}));
+   refresh();
+  });
+ }
+ $("#lalita-auto-next")?.addEventListener("change",refresh);
+ window.vediniRefreshPlayerFields=refresh;
+ refresh();
+}
 function initLearningMode(){
  const selector=$("#learning-mode"),host=document.querySelector(".practice-dock .chanting-panels");
  const autoNext=$("#lalita-auto-next");
@@ -2446,6 +2484,7 @@ function initLearningMode(){
   $("#practice-mode-help").textContent=mode==="continuous"?"Continuous chanting displays only the śloka and simple meaning.":mode==="repeat"?"Choose a range, singer and repeat count. The active śloka is highlighted.":"Chant divine names with MSS, repeating each name as selected.";
   $("#practice-play").disabled=false;
   document.querySelectorAll(".guided-name-setting").forEach(el=>el.hidden=false);
+  window.vediniRefreshPlayerFields?.();
   syncDock();
  }
  document.querySelectorAll("[data-chant-mode]").forEach(button=>{
@@ -2466,6 +2505,6 @@ function initLearningMode(){
   $("#guided-style").addEventListener("change",choose);
  choose();
 }
-try{initLearningMode();setupChantSpeed();initDock();}catch(error){console.error("Lalitā player initialization failed",error);const notice=$("#result-note");if(notice){notice.hidden=false;notice.textContent="Player controls could not initialize: "+error.message;}}
+try{initLearningMode();initUnifiedPlayerFields();setupChantSpeed();initDock();}catch(error){console.error("Lalitā player initialization failed",error);const notice=$("#result-note");if(notice){notice.hidden=false;notice.textContent="Player controls could not initialize: "+error.message;}}
 init();
 })();
