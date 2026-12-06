@@ -2089,7 +2089,7 @@ function guidedBuildUnits(from,to,mode,nameRepeat,verseRepeat){
 // Dhyāna 1–4 use the existing MSS phrase mappings, then Śloka 1–183 uses
 // the existing name-by-name audio units. Source JSON and clip paths are unchanged.
 function lalitaRangeRank(value){
- if(!/^[ds]-\\d+$/.test(value||""))return -1;
+ if(!/^[ds]-\d+$/.test(value||""))return -1;
  const n=Number(value.slice(2));
  return value.startsWith("d-")?(n>=1&&n<=4?n:-1):
    (n>=1&&n<=verses.length?4+n:-1);
