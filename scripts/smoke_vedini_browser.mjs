@@ -69,44 +69,33 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   results.push(path);
  }finally{await page.close();}
 }
-async function checkLalitaNamesAndKannada(){
+async function checkSeparateLalitaViews(){
  const {page,errors}=await open("/lalita/",{width:1280,height:800});
  try{
   await page.waitForFunction(()=>document.querySelector("#verse-cards .card")&&document.querySelector("#lalita-player-from")?.options.length>4,{timeout:60000});
-  const initial=page.url();
-  await page.locator('[data-lalita-panel="names"]').click();
-  assert(page.url().includes("#divine-names"),"Divine Names should be a reader view, not a separate HTML page");
-  assert.equal(await page.locator("#practice-dock").count(),1,"The same chanting player must remain visible");
-  assert.equal(await page.locator("#divine-names-panel").isVisible(),true,"Divine Names must open within the same reader");
-  await page.waitForFunction(()=>document.querySelectorAll("#divine-names-rows tr").length>=190,{timeout:30000});
-  assert.equal(await page.locator("#divine-names-rows tr").count(),200,"Default directory should show names 1–200");
-  await page.locator("#kn").click();
-  await page.waitForTimeout(100);
-  const kannada=await page.evaluate(()=>{
-   const row=document.querySelector("#divine-names-rows tr");
-   return {
-    meaning:row?.querySelector("td.meaning")?.textContent,
-    benefitVisible:row?.querySelector("td.benefit-only")?getComputedStyle(row.querySelector("td.benefit-only")).display!=="none":null,
-    number:row?.querySelector("td.number")?.textContent
-   };
-  });
-  assert(/[\u0c80-\u0cff]/u.test(kannada.meaning||""),"Kannada meaning must appear in Divine Names view");
-  assert.equal(kannada.benefitVisible,false,"English-only benefits must not be visible in Kannada mode");
-  await page.locator('[data-lalita-panel="study"]').click();
-  assert.equal(await page.locator("#divine-names-panel").isVisible(),false,"Study returns without navigation to another page");
-  assert(await page.locator("#verse-cards .name-essence").count()>0,"Study must retain name-by-name meanings");
-  assert.equal(await page.locator("#verse-cards .name-benefit-line").count(),0,"No English-only benefits in Kannada śloka study");
-  assert.equal(await page.locator("#practice-dock").count(),1,"Player remains identical after changing views");
-  assert(errors.length===0,"Lalita Divine Names / Kannada page errors: "+errors.join("; "));
-  console.log("PASS Divine Names stays in reader with one player; Kannada-only meanings and no English-only benefits");
+  assert.equal(await page.locator("#divine-names-panel").count(),0,"Unrequested in-page Divine Names view must be absent");
+  const links=page.locator(".lalita-view-switcher a");
+  assert.deepEqual(await links.allTextContents(),["Study ślokas","Full Chanting","Divine Names"],"Original three reading destinations must remain separate");
+  assert.equal(await page.locator("#practice-dock").count(),1,"The study player should be unchanged");
+  await page.locator('.lalita-view-switcher a[href="./names.html"]').click();
+  await page.waitForURL(/\/lalita\/names\.html/,{timeout:15000});
+  assert.equal(await page.locator("#name-rows").count(),1,"Divine Names table must be restored at its original URL");
+  await page.waitForFunction(()=>document.querySelectorAll("#name-rows tr").length>100,{timeout:35000});
+  assert.equal(await page.locator('.lalita-view-switcher a[href="./chant.html"]').count(),1,"Divine Names must link to Full Chanting");
+  assert.equal(await page.locator(".namavali-main-content").count(),1,"Original Divine Names layout should be preserved");
+  assert(errors.length===0,"Lalita separate-page navigation errors: "+errors.join("; "));
+  console.log("PASS original standalone Divine Names page, 1000-name content and Full Chanting link");
  }finally{await page.close();}
- const legacy=await browser.newPage();
+ const {page:full,errors:fullErrors}=await open("/lalita/chant.html",{width:1280,height:800});
  try{
-  await legacy.goto(root+"/lalita/names.html",{waitUntil:"domcontentloaded",timeout:30000});
-  await legacy.waitForURL(/index\.html#divine-names/,{timeout:15000});
-  assert.equal(await legacy.locator(".vedini-compact-player").count(),1,"Legacy URL must redirect to shared player");
-  console.log("PASS legacy Divine Names URL redirects to unified reader");
- }finally{await legacy.close();}
+  await full.waitForURL(/\/lalita\/index\.html\?mode=full/,{timeout:15000});
+  await full.waitForFunction(()=>document.querySelectorAll("#verse-cards .full-verse-card").length===183,{timeout:60000});
+  assert.equal(await full.locator("#reader-mode").inputValue(),"full","Full Chanting must render its existing full reading mode");
+  assert.equal(await full.locator('.lalita-view-switcher a[data-lalita-tab="full"]').getAttribute("aria-current"),"page","Full Chanting navigation must be active");
+  assert.equal(await full.locator('.lalita-view-switcher a[href="./names.html"]').count(),1,"Full Chanting must link back to Divine Names");
+  assert(fullErrors.length===0,"Full Chanting errors: "+fullErrors.join("; "));
+  console.log("PASS Full Chanting route and all 183 verses in original full reading mode");
+ }finally{await full.close();}
 }
 
 try{
@@ -120,7 +109,7 @@ try{
  }
  await reader("/lalita/","data-chant-mode","lalita-auto-next","lalita-player-to","names");
  await reader("/vidura/","data-vidura-mode","vidura-auto-next","vidura-range-to","practice");
- await checkLalitaNamesAndKannada();
+ await checkSeparateLalitaViews();
  for(const path of ["/lalita/","/vidura/"]){
   const {page,errors}=await open(path,{width:390,height:844});
   try{
