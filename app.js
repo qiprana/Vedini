@@ -1493,7 +1493,7 @@ function renderGroupTabs(){
  $("#verse-previous").disabled=at===0;
  $("#verse-next").disabled=at===dhyana.length+verses.length-1;
  $("#verse-position").textContent=view==="dhyana"?"Dhyāna "+selectedVerse+" of "+dhyana.length:"Śloka "+selectedVerse+" of "+verses.length;
- const rail=$("#verse-rail");if(rail){const values=view==="dhyana"?dhyana:verses;rail.innerHTML=values.map(v=>"<button type=\"button\" data-rail=\""+(view==="dhyana"?"d-":"s-")+v.verse_number+"\" class=\""+(v.verse_number===selectedVerse?"current":"")+"\">"+v.verse_number+"</button>").join("");requestAnimationFrame(()=>{const selected=rail.querySelector(".current");if(selected)rail.scrollLeft=selected.offsetLeft-rail.offsetLeft-(rail.clientWidth-selected.clientWidth)/2;});}$("#verse-rail-heading").textContent=readerMode==="full"?"Full Chanting":"Śloka Study";
+ const rail=$("#verse-rail");if(rail&&!rail.hidden){const values=view==="dhyana"?dhyana:verses;rail.innerHTML=values.map(v=>"<button type=\"button\" data-rail=\""+(view==="dhyana"?"d-":"s-")+v.verse_number+"\" class=\""+(v.verse_number===selectedVerse?"current":"")+"\">"+v.verse_number+"</button>").join("");requestAnimationFrame(()=>{const selected=rail.querySelector(".current");if(selected)rail.scrollLeft=selected.offsetLeft-rail.offsetLeft-(rail.clientWidth-selected.clientWidth)/2;});}$("#verse-rail-heading").textContent=readerMode==="full"?"Full Chanting":"Śloka Study";
  $("#rail-dhyana").setAttribute("aria-pressed",String(view==="dhyana"));$("#rail-slokas").setAttribute("aria-pressed",String(view!=="dhyana"));
 }
 function updateNavigation(){
