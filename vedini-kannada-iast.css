@@ -1,0 +1,68 @@
+/* Kannada / IAST script-choice pill beside existing meaning headings.
+   Romanizes Kannada explanations in place; scripture, audio and pages stay as-is. */
+.vedini-kn-iast-switch{
+ display:inline-flex!important;align-items:center!important;justify-content:center;
+ gap:2px!important;vertical-align:middle;
+ flex:0 0 auto;max-width:100%;padding:2px!important;margin:0!important;
+ border:1px solid #c8d8c7!important;border-radius:999px!important;
+ background:#f8fbf6!important;white-space:nowrap!important;
+ font:500 11px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;text-transform:none!important;
+ box-shadow:none!important;
+}
+.vedini-kn-iast-switch button{
+ appearance:none!important;display:inline-flex!important;
+ align-items:center!important;justify-content:center!important;
+ border:0!important;border-radius:999px!important;
+ min-width:45px!important;min-height:28px!important;
+ padding:5px 9px!important;margin:0!important;
+ background:transparent!important;color:#56715d!important;
+ font:600 11px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;text-transform:none!important;
+ box-shadow:none!important;cursor:pointer!important;
+}
+.vedini-kn-iast-switch button[aria-pressed="true"]{
+ background:#315d47!important;color:#fff!important;
+ box-shadow:0 1px 3px rgba(26,66,39,.12)!important;
+}
+.vedini-kn-iast-switch button:hover:not([aria-pressed="true"]){background:#e9f1e7!important;color:#285b3d!important}
+.vedini-kn-iast-switch button:focus-visible{
+ outline:2px solid #407b57!important;outline-offset:2px!important;
+}
+.reader-page .vedini-roman-ready>summary,
+.vidura-page .vidura-part-meaning.vedini-roman-ready>summary{
+ display:flex!important;align-items:center!important;
+ justify-content:space-between!important;flex-wrap:wrap!important;
+ gap:5px 10px!important;padding-right:35px!important;
+}
+.reader-page .vedini-roman-ready>summary .vedini-kn-iast-switch,
+.vidura-page .vidura-part-meaning>summary .vedini-kn-iast-switch{
+ margin-left:auto!important;position:relative;z-index:1;
+}
+.reader-page .name-section.vedini-roman-ready > .section-title{
+ display:flex!important;flex-wrap:wrap;align-items:center!important;gap:6px 10px!important;
+}
+.reader-page .name-section > .section-title .vedini-kn-iast-switch{
+ margin-left:auto!important;
+}
+.reader-page .full-simple.vedini-roman-ready > .vedini-kn-iast-switch,
+.vidura-page .vidura-inline-meaning.vedini-roman-ready > .vedini-kn-iast-switch{
+ float:right!important;margin:0 0 5px 12px!important;
+}
+.reader-page .full-deep.vedini-roman-ready > summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;
+}
+.vidura-page .vidura-part-meaning.vedini-roman-ready > summary .vidura-part-summary-chevron{
+ margin-left:0!important;
+}
+@media(max-width:620px){
+ .vedini-kn-iast-switch button{
+  min-height:30px!important;min-width:43px!important;
+  padding:5px 7px!important;
+ }
+ .reader-page .vedini-roman-ready>summary,
+ .vidura-page .vidura-part-meaning.vedini-roman-ready>summary{
+  gap:6px!important;
+ }
+}
