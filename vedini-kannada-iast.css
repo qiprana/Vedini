@@ -222,3 +222,33 @@ body .vidura-page .vedini-reading-controls .vedini-compact-script-picker{
   font-size:15px!important;
  }
 }
+
+/* Viduranīti: position Search + Sanskrit with the study workspace,
+   as in Lalitā, rather than above the chanting player. */
+body .vidura-page .vidura-study-main > .vidura-toolbar.vidura-reader-toolbar{
+ position:sticky!important;
+ top:calc(var(--vedini-site-header-height,98px) + 1px)!important;
+ z-index:65!important;
+ display:flex!important;align-items:center!important;
+ justify-content:flex-end!important;flex-wrap:nowrap!important;
+ gap:10px!important;min-width:0!important;
+ margin:8px 0 12px!important;padding:8px 10px!important;
+ border:1px solid #d9e4d8!important;border-radius:10px!important;
+ background:#fffaf2f5!important;
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ box-shadow:0 3px 12px #31533f16!important;
+}
+body .vidura-page .vidura-study-main > .vidura-reader-toolbar .vidura-search{
+ order:0!important;flex:0 1 440px!important;max-width:440px!important;width:100%!important;
+}
+body .vidura-page .vidura-study-main > .vidura-reader-toolbar .vedini-reading-controls{
+ order:1!important;flex:0 0 auto!important;
+}
+@media(max-width:650px){
+ body .vidura-page .vidura-study-main > .vidura-reader-toolbar{
+  gap:5px!important;padding:6px!important;margin:6px 0 9px!important;
+ }
+ body .vidura-page .vidura-study-main > .vidura-reader-toolbar .vidura-search{
+  flex:1 1 0!important;min-width:0!important;max-width:none!important;
+ }
+}

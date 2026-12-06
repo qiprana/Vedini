@@ -91,6 +91,39 @@ async function checkTitledLalitaDropdown(page){
  await page.locator("#search").fill("");
  console.log("PASS Lalita all 183 titled options, four Dhyana entries, native dropdown, unchanged card layout and searchable tags");
 }
+
+async function checkViduraUnifiedNavigation(page,view){
+ await page.waitForFunction(()=>document.querySelector("#vidura-verse")?.options.length===27,{timeout:20000});
+ assert.equal(await page.locator(".vidura-study-main > .vidura-reader-toolbar #vidura-search").count(),1,
+  view+" Vidura search belongs beside study content, not above player");
+ assert.equal(await page.locator(".vidura-study-main > .vidura-reader-toolbar #vedini-reading-language").count(),1,
+  view+" the Sanskrit selector must stay with Search");
+ assert.equal(await page.locator("#vidura-verse-index.vedini-vidura-verse-nav").count(),1,
+  view+" use the same single title-dropdown strip as Lalita");
+ const picker=page.locator("#vidura-verse");
+ assert.match(await picker.locator("option").first().textContent(),/Prārthanā 1/);
+ assert.match(await picker.locator("option").nth(2).textContent(),/Śloka 1/);
+ assert.match(await picker.locator("option").last().textContent(),/Śloka 25/);
+ const position=await page.evaluate(()=>{
+  const box=selector=>document.querySelector(selector).getBoundingClientRect();
+  const p=box("#vidura-prev-verse"),s=box("#vidura-verse"),n=box("#vidura-next-verse"),nav=box("#vidura-verse-index");
+  return {prev:p,select:s,next:n,nav,viewport:innerWidth};
+ });
+ const middle=r=>r.top+r.height/2;
+ assert(Math.abs(middle(position.prev)-middle(position.select))<4 &&
+  Math.abs(middle(position.next)-middle(position.select))<4,
+  view+" arrows and dropdown must form a single row: "+JSON.stringify(position));
+ assert(position.prev.right<=position.select.left+1 &&
+  position.select.right<=position.next.left+1,
+  view+" navigation controls cannot overlap");
+ assert(position.nav.left>=-3&&position.nav.right<=position.viewport+3,
+  view+" navigation must fit the viewport");
+ await picker.selectOption("7");
+ await page.waitForFunction(()=>document.querySelector("#vidura-player-selection")?.textContent.includes("Śloka 7"),{timeout:12000});
+ await picker.selectOption("-1");
+ console.log("PASS Vidura "+view+" Lalita-style single-row titled navigation, search/script and verse selection");
+}
+
 async function checkIntegratedHeader(page,path){
  const dimensions=await page.evaluate(()=>{
   const header=document.querySelector(".page > .vedini-site-header"),page=document.querySelector(".page");
@@ -205,6 +238,7 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   await page.waitForTimeout(150);
   if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
+  if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
   await checkSticky(page,path);
@@ -293,6 +327,10 @@ try{
   try{
    await page.locator(".vedini-compact-player").waitFor();
    await checkSticky(page,path+" mobile");
+   if(path.includes("vidura")){
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await checkViduraUnifiedNavigation(page,"mobile");
+   }
    await checkLibraryMenu(page,path+" mobile");
    const dims=await page.evaluate(()=>({
     viewport:innerWidth,

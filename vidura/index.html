@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../vedini-collection-hero.css?v=20261206-mobile-hero-v5">
 <link rel="stylesheet" href="../vedini-kannada-iast.css?v=20261206-sanskrit-v2">
 <link rel="stylesheet" href="../vedini-player.css?v=20261205-compact-v1">
+<link rel="stylesheet" href="../vedini-verse-navigation.css?v=20261206-vidura-unified-v2">
   <script defer src="../vedini-shell.js?v=20261206-menu-tap-v3"></script>
 <script defer src="../vedini-kannada-iast.js?v=20261206-sanskrit-v2"></script>
 </head>
@@ -27,7 +28,7 @@
   <div class="top"><h1 id="vidura-title">Viduranītiḥ</h1></div>
   <p class="vedini-vidura-intro">Viduranītiḥ is Vidura's counsel to Dhṛtarāṣṭra in the Udyoga Parva of the Mahābhārata. The supplied Samskrita Bharati recitation handout selects 25 ślokas. This study collection presents all 25 selected verses. Full-śloka and practice recordings are available for verses 1–18 and 20–25. Audio for verse 19 is still being prepared.</p>
 </section>
-<div class="vidura-toolbar"><div class="vidura-toggle" aria-label="Reading script"><button type="button" class="chosen" id="vidura-dev" data-script="dev" aria-pressed="true">देवनागरी</button><button type="button" id="vidura-kn" data-script="kn" aria-pressed="false">ಕನ್ನಡ</button></div><label class="vidura-search">Search<input type="search" id="vidura-search" placeholder="Search verse or meaning…"></label></div>
+
 
 <section class="vidura-workspace" id="vidura-workspace">
   <aside class="vidura-player practice-dock vedini-compact-player" id="vidura-player" aria-label="Viduranīti chanting practice player">
@@ -35,7 +36,7 @@
       <button type="button" id="vidura-dock-toggle" aria-controls="vidura-dock-body" aria-expanded="true" title="Collapse or expand the chanting player">
         <span class="dock-arrow" aria-hidden="true">◂</span><span class="dock-toggle-label">Collapse</span>
       </button>
-      <div class="dock-heading"><strong>Chanting Practice</strong><span>Listen · Repeat · Learn</span></div>
+      <div class="dock-heading"><strong>Chanting Player</strong><span>Listen · Repeat · Learn</span></div>
     </div>
     <div class="vidura-transport practice-dock-transport" role="group" aria-label="Chanting playback controls">
       <button id="vidura-play" type="button" disabled title="Play selected śloka or portions"><span class="dock-button-icon" aria-hidden="true">▶</span><span class="dock-button-label">Play</span></button>
@@ -96,13 +97,18 @@
     <audio id="vidura-audio" preload="none"></audio>
   </aside>
   <div class="vidura-study-main study-main-content">
+    <div class="vidura-toolbar vidura-reader-toolbar"><div class="vidura-toggle" aria-label="Reading script"><button type="button" class="chosen" id="vidura-dev" data-script="dev" aria-pressed="true">देवनागरी</button><button type="button" id="vidura-kn" data-script="kn" aria-pressed="false">ಕನ್ನಡ</button></div><label class="vidura-search">Search<input type="search" id="vidura-search" placeholder="Search verse or meaning…"></label></div>
     <!-- The single interactive portion player is moved beside the selected śloka by vidura.js.
          Keeping one element prevents duplicate audio players and repeat controls. -->
     <div class="vidura-practice-parking" hidden>
       <div id="vidura-part-picker" aria-label="Chanting portions for the selected śloka"></div>
     </div>
-    <div class="vidura-index-heading" id="vidura-verse-index"><label for="vidura-verse">Go to śloka</label><select id="vidura-verse" aria-label="Choose śloka by number and heading"><option value="1">Śloka 1</option><option value="2">Śloka 2</option><option value="3">Śloka 3</option><option value="4">Śloka 4</option><option value="5">Śloka 5</option><option value="6">Śloka 6</option><option value="7">Śloka 7</option><option value="8">Śloka 8</option><option value="9">Śloka 9</option><option value="10">Śloka 10</option><option value="11">Śloka 11</option><option value="12">Śloka 12</option><option value="13">Śloka 13</option><option value="14">Śloka 14</option><option value="15">Śloka 15</option><option value="16">Śloka 16</option><option value="17">Śloka 17</option><option value="18">Śloka 18</option><option value="19">Śloka 19</option><option value="20">Śloka 20</option><option value="21">Śloka 21</option><option value="22">Śloka 22</option><option value="23">Śloka 23</option><option value="24">Śloka 24</option><option value="25">Śloka 25</option></select></div>
-    <nav class="vidura-verse-navigation" aria-label="Śloka navigation"><button type="button" id="vidura-prev-verse">← Previous</button><span id="vidura-verse-position">1 of 25</span><button type="button" id="vidura-next-verse">Next →</button></nav>
+    <nav class="vidura-verse-navigation vedini-vidura-verse-nav" id="vidura-verse-index" aria-label="Prārthanā and śloka navigation">
+      <button type="button" id="vidura-prev-verse" class="verse-step" aria-label="Previous śloka">‹</button>
+      <label class="vedini-verse-dropdown" for="vidura-verse"><span class="visually-hidden">Go to Prārthanā or śloka by number and title</span><select id="vidura-verse" aria-label="Choose śloka by number and heading"><option value="1">Śloka 1</option><option value="2">Śloka 2</option><option value="3">Śloka 3</option><option value="4">Śloka 4</option><option value="5">Śloka 5</option><option value="6">Śloka 6</option><option value="7">Śloka 7</option><option value="8">Śloka 8</option><option value="9">Śloka 9</option><option value="10">Śloka 10</option><option value="11">Śloka 11</option><option value="12">Śloka 12</option><option value="13">Śloka 13</option><option value="14">Śloka 14</option><option value="15">Śloka 15</option><option value="16">Śloka 16</option><option value="17">Śloka 17</option><option value="18">Śloka 18</option><option value="19">Śloka 19</option><option value="20">Śloka 20</option><option value="21">Śloka 21</option><option value="22">Śloka 22</option><option value="23">Śloka 23</option><option value="24">Śloka 24</option><option value="25">Śloka 25</option></select></label>
+      <button type="button" id="vidura-next-verse" class="verse-step" aria-label="Next śloka">›</button>
+      <span id="vidura-verse-position" class="visually-hidden" aria-live="polite">Prārthanā 1 · 1 of 27</span>
+    </nav>
     <div id="vidura-verses" aria-live="polite"><p>Loading ślokas…</p></div>
   </div>
 </section>

@@ -94,3 +94,75 @@ body .reader-page .full-verse-head .vedini-verse-title{
   background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px!important;
  }
 }
+
+/* Viduranīti reuses Lalitā's compact titled-verse navigation strip.
+   Both opening Prārthanā and the 25 ślokas remain in the same dropdown. */
+body .vidura-page #vidura-verse-index.vedini-vidura-verse-nav{
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:8px!important;min-width:0!important;min-height:60px!important;
+ margin:12px 0 15px!important;padding:10px 12px!important;
+ border:1px solid #d7e2d5!important;border-radius:13px!important;
+ background:#fffdf8!important;box-shadow:0 4px 10px rgba(36,76,53,.045)!important;
+ position:sticky!important;
+ top:calc(var(--vedini-site-header-height,98px) + 70px)!important;
+ z-index:64!important;
+ scroll-margin-top:calc(var(--vedini-site-header-height,98px) + 75px);
+}
+body .vidura-page #vidura-verse-index .vedini-verse-dropdown{
+ display:block!important;flex:1 1 0!important;
+ min-width:0!important;max-width:none!important;width:auto!important;
+ margin:0!important;padding:0!important;
+}
+body .vidura-page #vidura-verse-index #vidura-verse{
+ box-sizing:border-box!important;
+ -webkit-appearance:none!important;appearance:none!important;
+ display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:44px!important;min-height:44px!important;
+ padding:8px 37px 8px 13px!important;
+ border:1px solid #c8d9ca!important;border-radius:10px!important;
+ background-color:#fffefa!important;
+ background-image:linear-gradient(45deg,transparent 50%,#54755d 50%),linear-gradient(135deg,#54755d 50%,transparent 50%)!important;
+ background-position:calc(100% - 18px) 19px,calc(100% - 12px) 19px!important;
+ background-size:6px 6px!important;background-repeat:no-repeat!important;
+ box-shadow:none!important;color:#315441!important;
+ font:500 15px/1.3 Georgia,"Times New Roman",serif!important;
+ text-overflow:ellipsis!important;cursor:pointer!important;
+}
+body .vidura-page #vidura-verse-index #vidura-verse:focus-visible{
+ outline:2px solid #4d7e5c!important;outline-offset:2px!important;
+}
+body .vidura-page #vidura-verse-index .verse-step{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 39px!important;width:39px!important;min-width:39px!important;
+ height:44px!important;min-height:44px!important;padding:0!important;
+ border:1px solid #c9d9c7!important;border-radius:9px!important;
+ background:#fbfcf8!important;color:#345c42!important;box-shadow:none!important;
+ font:600 25px/1 Georgia,serif!important;cursor:pointer!important;
+}
+body .vidura-page #vidura-verse-index .verse-step:disabled{
+ opacity:.45!important;cursor:not-allowed!important;
+}
+body .vidura-page #vidura-verse-index .verse-step:hover:not(:disabled),
+body .vidura-page #vidura-verse-index .verse-step:focus-visible{
+ background:#f1f6ee!important;border-color:#99b89e!important;
+}
+body .vidura-page #vidura-verse-index #vidura-verse-position.visually-hidden{
+ position:absolute!important;width:1px!important;height:1px!important;padding:0!important;
+ margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;
+ white-space:nowrap!important;border:0!important;
+}
+@media(max-width:720px){
+ body .vidura-page #vidura-verse-index.vedini-vidura-verse-nav{
+  gap:5px!important;padding:8px!important;min-height:58px!important;
+  margin:8px 0 12px!important;
+  top:calc(var(--vedini-site-header-height,98px) + 65px)!important;
+ }
+ body .vidura-page #vidura-verse-index .verse-step{
+  flex-basis:34px!important;min-width:34px!important;width:34px!important;
+  height:42px!important;min-height:42px!important;
+ }
+ body .vidura-page #vidura-verse-index #vidura-verse{
+  font-size:16px!important;height:43px!important;min-height:43px!important;
+  background-position:calc(100% - 18px) 18px,calc(100% - 12px) 18px!important;
+ }
+}
