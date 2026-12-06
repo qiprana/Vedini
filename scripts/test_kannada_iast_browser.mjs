@@ -5,135 +5,127 @@ const origin="http://127.0.0.1:8765";
 const browser=await chromium.launch({headless:true,args:["--no-sandbox"]});
 const hasKannada=s=>/[\u0c80-\u0cff]/u.test(s||"");
 const violations=[];
-async function openPage(path){
- const page=await browser.newPage({viewport:{width:1260,height:850}});
+async function openPage(path,viewport={width:1260,height:850}){
+ const page=await browser.newPage({viewport});
  page.on("pageerror",e=>violations.push(path+": "+e.message));
  await page.goto(origin+path,{waitUntil:"domcontentloaded",timeout:30000});
  return page;
 }
-async function awaitLalita(page){
- await page.waitForFunction(()=>document.querySelector("#verse-cards .card, #dhyana-cards .card, .full-verse-card")&&window.VediniKannadaIAST,{timeout:65000});
+async function waitForReader(page,path){
+ await page.waitForFunction(()=>(
+  (document.querySelector(".reader-page .verse-script, .reader-page .full-verse-card")||
+   document.querySelector(".vidura-page .vidura-script"))
+  &&document.querySelector("#vedini-reading-language")&&window.VediniKannadaIAST
+ ),{timeout:65000});
+ assert.equal(await page.locator("#vedini-reading-language").count(),1,path+" should have one dropdown");
+ assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,path+" should not repeat toggles inside meanings");
+ assert.equal(await page.locator("#vedini-reading-language option").count(),3,path+" must show English, Kannada, IAST");
+ const labels=await page.locator("#vedini-reading-language option").allTextContents();
+ assert.deepEqual(labels,["English","ಕನ್ನಡ","IAST"]);
+ assert.equal(await page.locator(".vedini-script-legacy:visible").count(),0,path+" must hide the old script buttons only after the new picker appears");
 }
-async function confirmControl(page,selector){
- const first=page.locator(selector).first();
- await first.locator(".vedini-kn-iast-switch button[data-script=iast]").waitFor({state:"attached",timeout:20000});
- assert.equal(await first.locator(".vedini-kn-iast-switch button").count(),2,"Both Kannada and IAST must be present");
+async function selectScript(page,mode){
+ await page.locator("#vedini-reading-language").selectOption(mode);
+ assert.equal(await page.locator("#vedini-reading-language").inputValue(),mode,"Language selector must reflect "+mode);
 }
 try{
  const page=await openPage("/lalita/");
- await awaitLalita(page);
+ await waitForReader(page,"Lalita study");
  assert.equal(await page.evaluate(()=>VediniKannadaIAST.transliterate("ಕನ್ನಡ ಅರ್ಥ ಮತ್ತು ಮಹತ್ವ, ಶ್ರೀಮಾತಾ.")),
- "kannaḍa artha mattu mahatva, śrīmātā.","Kannada romanization must preserve diacritics and words");
- assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"Do not add Kannada-only controls to Devanagari view");
- await page.locator("#kn").click();
- const sig=".reader-page .name-significance";
- // The script control is inside the user's existing collapsed name-study section.
+ "kannaḍa artha mattu mahatva, śrīmātā.","Transliteration should preserve original words and diacritics");
+ await selectScript(page,"kn");
+ assert.equal(await page.locator("#kn").getAttribute("aria-pressed"),"true","Original Kannada renderer remains connected");
  await page.locator("details.name-details").first().locator(":scope > summary").click();
- await confirmControl(page,sig);
- await page.locator(sig).first().locator(":scope > summary").click();
- const panel=page.locator(sig).first();
+ const panel=page.locator(".reader-page .name-significance").first();
+ await panel.locator(":scope > summary").click();
  const original=await panel.locator(".deeper-reading").textContent();
- assert(hasKannada(original),"The meaning/significance source should be Kannada script");
- await panel.locator("button[data-script=iast]").click();
- const roman=await panel.locator(".deeper-reading").textContent();
- assert(!hasKannada(roman),"The meaning should be romanized without Kannada glyphs");
- assert.notEqual(roman,original,"The romanized text must differ");
- assert.equal(await panel.evaluate(node=>node.open),true,"Toggle must not close an expanded panel");
- assert.equal(await panel.locator("button[data-script=iast]").getAttribute("aria-pressed"),"true","IAST button active");
- await panel.locator("button[data-script=kn]").click();
- assert.equal(await panel.locator(".deeper-reading").textContent(),original,"Switching back must restore exact original Kannada");
- assert.equal(await panel.evaluate(node=>node.open),true,"Switching back must not collapse panel");
- await panel.locator("button[data-script=iast]").click();
+ assert(hasKannada(original),"Name significance should contain original Kannada");
+ await selectScript(page,"iast");
+ assert(!hasKannada(await panel.locator(".deeper-reading").textContent()),"Kannada name meanings should romanize");
+ assert.equal(await panel.evaluate(node=>node.open),true,"Switch must not collapse an open meaning");
+ assert.equal(await page.locator(".vedini-compact-script-picker").count(),1,"One picker only");
+ await selectScript(page,"kn");
+ assert.equal(await panel.locator(".deeper-reading").textContent(),original,"Returning to Kannada must restore original exactly");
+ assert.equal(await panel.evaluate(node=>node.open),true,"Returning must not collapse meaning");
+ await selectScript(page,"iast");
  await page.locator("#verse-next").click();
- await confirmControl(page,sig);
- assert.equal(await page.locator(sig).first().locator("button[data-script=iast]").getAttribute("aria-pressed"),"true",
- "IAST choice should persist on the next sloka");
+ assert.equal(await page.locator("#vedini-reading-language").inputValue(),"iast","Choice persists when moving to next sloka");
  await page.locator("#verse-selector").selectOption("d-1");
- await page.waitForFunction(()=>document.querySelector(".dhyana-phrase-section .vedini-kn-iast-switch"),{timeout:15000});
  const phrase=page.locator(".dhyana-phrase-section .phrase-simple-meaning").first();
- const phraseRoman=await phrase.textContent();
- assert(!hasKannada(phraseRoman),"Dhyana meanings must respect the IAST reading setting");
- await page.locator(".dhyana-phrase-section .vedini-kn-iast-switch button[data-script=kn]").click();
- assert(hasKannada(await phrase.textContent()),"Dhyana phrases should restore Kannada script");
- await page.locator("#dev").click();
- assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"No Kannada switch in Devanagari mode");
- console.log("PASS Lalita meaning and significance toggles, exact restoration, Dhyana and next-verse continuity");
+ await phrase.waitFor();
+ assert(!hasKannada(await phrase.textContent()),"Dhyana phrase meaning should use IAST");
+ await selectScript(page,"kn");
+ assert(hasKannada(await phrase.textContent()),"Dhyana phrase meaning restores Kannada");
+ await selectScript(page,"dev");
+ assert.equal(await page.locator("#dev").getAttribute("aria-pressed"),"true","Original English/Devanagari mode remains connected");
+ assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"Do not reintroduce repeated controls");
+ console.log("PASS one compact Lalita language dropdown, meaning preservation, Dhyana and verse navigation");
  await page.close();
 
  const full=await openPage("/lalita/index.html?mode=full");
- await awaitLalita(full);
+ await waitForReader(full,"Full Chanting");
  await full.waitForFunction(()=>document.querySelectorAll(".full-verse-card").length===187,{timeout:65000});
- await full.locator("#kn").click();
- // Full Chanting deliberately starts with meanings hidden; preserve that
- // established behavior and enable them only inside this test.
- await full.evaluate(()=>{
-  const input=document.querySelector("#reader-show-meaning");
-  input.checked=true;
-  input.dispatchEvent(new Event("change",{bubbles:true}));
- });
- // All 183 ślokas have Kannada summaries via expanded-verses data.
- // The separate four Dhyāna full cards currently have no Kannada summary
- // field; do not invent content or add nonfunctional language switches.
- await full.waitForFunction(()=>document.querySelectorAll("#verse-cards .full-simple .vedini-kn-iast-switch").length===183,{timeout:30000});
- await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=iast]").first().click();
- const last=full.locator(".full-verse-card .full-simple p").last();
- assert(!hasKannada(await last.textContent()),"All 183 slokas and four Dhyana simple meanings must romanize");
- assert(hasKannada(await full.locator(".full-verse-card .full-script").first().textContent()),
- "Original Kannada scripture remains unchanged");
- await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=kn]").first().click();
- assert(hasKannada(await last.textContent()),"All full-reader meanings must restore Kannada exactly");
- console.log("PASS all 183 Lalita sloka Kannada summaries have the in-place IAST option; four Dhyana cards and scripture remain intact");
+ await selectScript(full,"kn");
+ // Full Chanting's meaning visibility is an existing preference, unchanged by this test.
+ await full.evaluate(()=>{const i=document.querySelector("#reader-show-meaning");i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}));});
+ await selectScript(full,"iast");
+ const last=full.locator("#verse-cards .full-verse-card .full-simple p").last();
+ assert(!hasKannada(await last.textContent()),"IAST must romanize all 183 Lalita sloka summaries");
+ assert(hasKannada(await full.locator(".full-verse-card .full-script").first().textContent()),"Original Kannada scripture must remain unchanged");
+ await selectScript(full,"kn");
+ assert(hasKannada(await last.textContent()),"Full Chanting Kannada meaning must restore");
+ assert.equal(await full.locator(".vedini-compact-script-picker").count(),1,"Full Chanting shares one language selector");
+ console.log("PASS Full Chanting keeps all 183 slokas and its original script while compact selector romanizes meanings");
  await full.close();
 
  const vidura=await openPage("/vidura/");
- await vidura.waitForFunction(()=>document.querySelector(".vidura-inline-meaning")&&window.VediniKannadaIAST,{timeout:65000});
- assert.equal(await vidura.locator(".vedini-kn-iast-switch").count(),0,"Vidura starts without Kannada controls in Devanagari view");
- await vidura.locator("#vidura-kn").click();
- const main=".vidura-inline-meaning";
- await confirmControl(vidura,main);
- const first=vidura.locator(".vidura-meaning").first();
- const prayer=await first.textContent();
- assert(hasKannada(prayer),"Prarthana meaning must be Kannada");
- await vidura.locator(main+" .vedini-kn-iast-switch button[data-script=iast]").click();
- assert(!hasKannada(await first.textContent()),"Prarthana meaning should romanize");
+ await waitForReader(vidura,"Viduraniti");
+ await selectScript(vidura,"kn");
+ assert.equal(await vidura.locator("#vidura-kn").getAttribute("aria-pressed"),"true","Original Viduraniti Kannada mode remains connected");
+ const meaning=vidura.locator(".vidura-meaning").first();
+ const prayer=await meaning.textContent();
+ assert(hasKannada(prayer),"Prarthana must have Kannada meaning");
+ await selectScript(vidura,"iast");
+ assert(!hasKannada(await meaning.textContent()),"Prarthana meaning should romanize");
  await vidura.locator(".vidura-part-meaning").first().locator("summary").click();
  const part=vidura.locator(".vidura-part-meaning-body .vidura-part-gloss").first();
- assert(!hasKannada(await part.textContent()),"Prarthana part meaning should romanize too");
+ assert(!hasKannada(await part.textContent()),"Prarthana word explanation should romanize");
  await vidura.locator("#vidura-verse").selectOption("5");
- await vidura.waitForFunction(()=>document.querySelector(".vidura-inline-meaning .vedini-kn-iast-switch"),{timeout:15000});
- assert.equal(await vidura.locator(main+" button[data-script=iast]").getAttribute("aria-pressed"),"true",
- "IAST remains selected for subsequent Viduraniti slokas");
- assert(!hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Subsequent Viduraniti meaning should romanize");
- await vidura.locator(main+" button[data-script=kn]").click();
- assert(hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Viduraniti Kannada must be restorable");
- await vidura.locator("#vidura-dev").click();
- assert.equal(await vidura.locator(".vedini-kn-iast-switch").count(),0,"No Kannada-only switches in Devanagari view");
- console.log("PASS Viduraniti all verses, Prarthana and part meanings with in-place Kannada/IAST toggle");
+ assert.equal(await vidura.locator("#vedini-reading-language").inputValue(),"iast","Viduraniti script choice persists across slokas");
+ assert(!hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Viduraniti sloka 5 should romanize");
+ await selectScript(vidura,"kn");
+ assert(hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Viduraniti Kannada restores");
+ await selectScript(vidura,"dev");
+ assert.equal(await vidura.locator("#vidura-dev").getAttribute("aria-pressed"),"true","Viduraniti original mode restored");
+ console.log("PASS Viduraniti and Prarthana with one compact English / Kannada / IAST selector");
  await vidura.close();
- for(const [path,selector] of [["/lalita/","#kn"],["/vidura/","#vidura-kn"]]){
-  const mobile=await browser.newPage({viewport:{width:390,height:844}});
-  mobile.on("pageerror",e=>violations.push(path+" mobile: "+e.message));
+
+ for(const path of ["/lalita/","/vidura/"]){
+  const mobile=await openPage(path,{width:390,height:844});
   try{
-   await mobile.goto(origin+path,{waitUntil:"domcontentloaded",timeout:30000});
-   await mobile.waitForFunction(()=>document.querySelector(".reader-page .verse-script, .vidura-page .vidura-script"),{timeout:65000});
-   await mobile.locator(selector).click();
-   await mobile.waitForFunction(()=>document.querySelectorAll(".vedini-kn-iast-switch").length>0,{timeout:15000});
-   const dims=await mobile.evaluate(()=>({
-    viewport:innerWidth,
-    scrollWidth:document.documentElement.scrollWidth,
-    maxSwitchWidth:Math.max(...[...document.querySelectorAll(".vedini-kn-iast-switch")].map(e=>e.getBoundingClientRect().width))
-   }));
-   assert(dims.scrollWidth<=dims.viewport+3,path+" Kannada script toggle must not cause mobile horizontal overflow: "+JSON.stringify(dims));
-   assert(dims.maxSwitchWidth<150,path+" Kannada/IAST control should remain compact");
-   console.log("PASS "+path+" mobile Kannada/IAST control fit and no horizontal scrolling");
+   await waitForReader(mobile,path+" mobile");
+   await selectScript(mobile,"kn");
+   await selectScript(mobile,"iast");
+   const dims=await mobile.evaluate(()=>{
+    const picker=document.querySelector(".vedini-compact-script-picker").getBoundingClientRect();
+    const field=document.querySelector(".reader-page .lalita-search-field input, .vidura-page .vidura-search input").getBoundingClientRect();
+    return {
+     viewport:innerWidth,content:document.documentElement.scrollWidth,
+     pickerWidth:picker.width,searchWidth:field.width,
+     rowGap:Math.abs(picker.top-field.top)
+    };
+   });
+   assert(dims.content<=dims.viewport+3,path+" mobile overflow: "+JSON.stringify(dims));
+   assert(dims.pickerWidth<=150,path+" dropdown must be compact");
+   assert(dims.searchWidth>=100,path+" must retain usable search width");
+   assert(dims.rowGap<=7,path+" search and language picker must appear in same row");
+   console.log("PASS "+path+" mobile compact search and language dropdown side by side");
   }finally{await mobile.close();}
  }
- assert.equal(violations.length,0,"Unexpected page errors: "+violations.join("; "));
- console.log("All Vedini Kannada/IAST browser checks passed.");
+ assert.equal(violations.length,0,"Browser JavaScript errors: "+violations.join("; "));
+ console.log("All Vedini compact language-selector browser checks passed.");
 }catch(error){
- console.error("Kannada/IAST test failed:",error);
- if(violations.length)console.error("Browser page errors:",violations);
+ console.error("Compact language-selector test failed:",error);
+ if(violations.length)console.error("Browser errors:",violations);
  process.exitCode=1;
-}finally{
- await browser.close();
-}
+}finally{await browser.close();}
