@@ -2,7 +2,7 @@
  * The existing Kannada translations remain the source of truth. This adds
  * optional IAST-style script transliteration, not an English translation
  * and not a replacement for Sanskrit verse IAST already in the reader.
- * Use the same compact control in the same meaning area for every śloka.
+ * One compact language dropdown is shared by every śloka and reading mode.
  */
 (function(){
  "use strict";
@@ -63,17 +63,9 @@
   return page?.classList.contains("kannada-mode")||
    Boolean(page?.classList.contains("vidura-page")&&page.querySelector('.vidura-script[lang="kn"]'));
  }
- const switchSpecs=[
-  {selector:".reader-page .name-significance",anchor:":scope > summary",body:":scope > .deeper-reading"},
-  {selector:".reader-page .verse-combined-meaning",anchor:":scope > summary",body:":scope > .verse-meaning-copy"},
-  {selector:".reader-page .name-section",anchor:":scope > .section-title",body:":scope > .name-study-list"},
-  {selector:".reader-page .full-simple",anchor:":scope > strong",body:":scope > p"},
-  {selector:".reader-page .full-deep",anchor:":scope > summary",body:":scope > p"},
-  {selector:".vidura-page .vidura-inline-meaning",anchor:":scope > h3",body:":scope > .vidura-meaning, :scope > .vidura-details .vidura-details-body"},
-  {selector:".vidura-page .vidura-part-meaning",anchor:":scope > summary",body:":scope > .vidura-part-meaning-body"}
- ];
- // Text whose content is a Kannada explanation, rather than the original
- // Sanskrit śloka / IAST transcription. Include names, Dhyāna and prayers.
+
+ // Display-only transliteration targets. The stored Kannada translations,
+ // Sanskrit text, existing IAST verses and audio handlers remain untouched.
  const readingTargets=[
   ".reader-page .name-essence",
   ".reader-page .name-section .word-translation",
@@ -101,72 +93,74 @@
    if(node.nodeValue!==wanted)node.nodeValue=wanted;
   }
  }
- function updateControls(page){
-  page.querySelectorAll(".vedini-kn-iast-switch button[data-script]").forEach(button=>{
-   const selected=button.dataset.script===displayMode;
-   button.setAttribute("aria-pressed",String(selected));
-  });
+ function originalLanguage(page){
+  const root=page?.classList.contains("reader-page")?
+   page.querySelector("#kn"):page?.querySelector("#vidura-kn");
+  return root?.classList.contains("chosen")||root?.getAttribute("aria-pressed")==="true"?"kn":"dev";
+ }
+ function syncSelector(page){
+  const select=page.querySelector("#vedini-reading-language");
+  if(!select)return;
+  const value=originalLanguage(page)==="dev"?"dev":displayMode;
+  if(select.value!==value)select.value=value;
  }
  function apply(page){
-  page.classList.toggle("vedini-roman-view",displayMode==="iast");
-  for(const selector of readingTargets){
-   page.querySelectorAll(selector).forEach(applyToNode);
+  const kn=isKannada(page);
+  page.classList.toggle("vedini-roman-view",kn&&displayMode==="iast");
+  if(kn){
+   for(const selector of readingTargets){
+    page.querySelectorAll(selector).forEach(applyToNode);
+   }
   }
-  updateControls(page);
+  syncSelector(page);
  }
  function setMode(mode){
   if(mode!=="kn"&&mode!=="iast")return;
   displayMode=mode;
   const page=readPage();
-  if(page&&isKannada(page))apply(page);
+  if(page)apply(page);
  }
- function createControl(){
-  const group=document.createElement("span");
-  group.className="vedini-kn-iast-switch";
-  group.setAttribute("role","group");
-  group.setAttribute("aria-label","Read Kannada in Kannada or romanized script");
-  for(const [mode,label,title] of [
-   ["kn","ಕನ್ನಡ","Read in Kannada script"],
-   ["iast","IAST","Read Kannada in Roman letters with diacritics"]
-  ]){
-   const button=document.createElement("button");
-   button.type="button";
-   button.dataset.script=mode;
-   button.textContent=label;
-   button.title=title;
-   button.setAttribute("aria-pressed",String(displayMode===mode));
-   button.addEventListener("click",event=>{
-    // A button inside a <summary> must not open/close its disclosure.
-    event.preventDefault();
-    event.stopPropagation();
-    setMode(mode);
-   });
-   button.addEventListener("keydown",event=>event.stopPropagation());
-   group.append(button);
-  }
-  group.addEventListener("click",event=>event.stopPropagation());
-  return group;
+ function mountSelector(page){
+  if(page.querySelector("#vedini-reading-language"))return;
+  const lalita=page.classList.contains("reader-page");
+  const target=page.querySelector(lalita?".lalita-search-actions":".vidura-toolbar");
+  const legacy=page.querySelector(lalita?".lalita-language-bar .language-toggle":".vidura-toggle");
+  const english=page.querySelector(lalita?"#dev":"#vidura-dev");
+  const kn=page.querySelector(lalita?"#kn":"#vidura-kn");
+  if(!target||!legacy||!english||!kn)return;
+  const control=document.createElement("label");
+  control.className="vedini-compact-script-picker";
+  control.innerHTML=`<svg class="vedini-compact-script-globe" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 2.8 4.5 5.8 4.5 9S15 18.2 12 21M12 3C9 5.8 7.5 8.8 7.5 12S9 18.2 12 21"/></svg>
+   <select id="vedini-reading-language" aria-label="Reading language and script" title="Choose English, Kannada or Kannada in Roman letters">
+    <option value="dev">English</option>
+    <option value="kn">ಕನ್ನಡ</option>
+    <option value="iast">IAST</option>
+   </select>`;
+  target.append(control);
+  // Keep the original language controls and event handlers as the engine;
+  // hide them only after the compact replacement is present.
+  legacy.classList.add("vedini-script-legacy");
+  if(lalita)page.querySelector(".lalita-language-bar")?.classList.add("vedini-script-legacy");
+  control.querySelector("select").addEventListener("change",event=>{
+   const value=event.target.value;
+   if(value==="dev"){
+    setMode("kn");
+    if(originalLanguage(page)!=="dev")english.click();
+   }else{
+    setMode(value==="iast"?"iast":"kn");
+    if(originalLanguage(page)!=="kn")kn.click();
+   }
+   syncSelector(page);
+  });
+  syncSelector(page);
  }
- function enhance(root){
+ function enhance(){
   const page=readPage();
-  if(!page||!isKannada(page))return;
-  for(const spec of switchSpecs){
-   page.querySelectorAll(spec.selector).forEach(section=>{
-    if(section.dataset.vediniRomanReady==="1")return;
-    const anchor=section.querySelector(spec.anchor);
-    const bodies=section.querySelectorAll(spec.body);
-    if(!anchor||![...bodies].some(el=>kannada.test(el.textContent)))return;
-    const control=createControl();
-    if(anchor.tagName==="SUMMARY"||anchor.classList.contains("section-title")){
-     anchor.append(control);
-    }else{
-     anchor.insertAdjacentElement("afterend",control);
-    }
-    section.classList.add("vedini-roman-ready");
-    section.dataset.vediniRomanReady="1";
-   });
-  }
+  if(!page)return;
+  mountSelector(page);
   apply(page);
  }
- window.VediniKannadaIAST=Object.freeze({enhance,transliterate,getMode:()=>displayMode,setMode});
+ window.VediniKannadaIAST=Object.freeze({
+  enhance,transliterate,getMode:()=>displayMode,setMode
+ });
 })();
