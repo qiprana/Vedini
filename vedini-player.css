@@ -290,3 +290,35 @@ body .reader-page #practice-dock .vedini-player-auto-next{
   background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px!important;
  }
 }
+
+
+/* Consistent compact Lalita range controls, including Dhyana selections. */
+body .reader-page #practice-dock.vedini-compact-player .vedini-player-mode{
+ padding:9px 11px 5px!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-player-field-title{
+ margin-bottom:5px!important;font-size:11px!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-mode-buttons button{
+ min-height:37px!important;padding:6px 4px!important;font-size:13px!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-player-auto-next{
+ padding:7px 11px!important;font-size:12px!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-unified-fields{
+ padding:10px 11px 11px!important;gap:8px!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-unified-fields label{
+ gap:4px!important;
+}
+body .reader-page #practice-dock.vedini-compact-player .vedini-unified-fields select{
+ min-height:38px!important;height:38px!important;
+ text-overflow:ellipsis!important;overflow:hidden!important;
+ white-space:nowrap!important;padding-left:9px!important;
+}
+@media(max-width:620px){
+ body .reader-page #practice-dock.vedini-compact-player .vedini-unified-fields select{
+  min-height:44px!important;height:44px!important;font-size:16px!important;
+ }
+}
