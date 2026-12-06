@@ -501,8 +501,8 @@ body .vidura-page .vidura-verse-navigation span{
 }
 /* Shared scripture type scale. Match Sanskrit and Kannada point sizes within
    each reading surface, while retaining separate fonts appropriate to scripts. */
-body .reader-page .verse-reading-panel .verse-script.devanagari,
-body .reader-page .verse-reading-panel .verse-script.kannada{
+body .reader-page .verse-script.devanagari,
+body .reader-page .verse-script.kannada{
  font-size:clamp(22px,2.2vw,27px)!important;
  line-height:1.86!important;font-weight:500!important;
  letter-spacing:0!important;
@@ -557,8 +557,8 @@ body .reader-page .study-main-content>.sticky-verse-navigation{
   min-height:34px!important;font-size:12px!important;
   padding:6px 2px 5px!important;
  }
- body .reader-page .verse-reading-panel .verse-script.devanagari,
- body .reader-page .verse-reading-panel .verse-script.kannada,
+ body .reader-page .verse-script.devanagari,
+ body .reader-page .verse-script.kannada,
  body .reader-page .full-script[lang="sa"],
  body .reader-page .full-script[lang="kn"],
  body .vidura-page .vidura-script[lang="sa"],
