@@ -19,9 +19,9 @@ async function ready(page,path){
   return !!page.querySelector(".verse-script,.full-verse-card,.vidura-script");
  },{timeout:65000});
  assert.equal(await page.locator("#vedini-reading-language").count(),1,path+" should expose one language dropdown");
- assert.deepEqual(await page.locator("#vedini-reading-language option").allTextContents(),["English","ಕನ್ನಡ"],path+" must not treat IAST as a separate language");
+ assert.deepEqual(await page.locator("#vedini-reading-language option").allTextContents(),["Sanskrit","ಕನ್ನಡ"],path+" must not treat IAST as a separate language");
  assert.equal(await page.locator(".vedini-roman-toggle").count(),1,path+" should have one contextual IAST switch");
- assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),false,path+" IAST must be hidden in English");
+ assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),false,path+" IAST must be hidden in Sanskrit mode");
  assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,path+" repeated per-meaning toggles should be removed");
  assert.equal(await page.locator(".vedini-script-legacy:visible").count(),0,path+" legacy large script tabs should be hidden");
 }
@@ -29,6 +29,9 @@ async function lang(page,value){
  await page.locator("#vedini-reading-language").selectOption(value);
  assert.equal(await page.locator("#vedini-reading-language").inputValue(),value);
  assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),value==="kn");
+ const select=page.locator("#vedini-reading-language");
+ assert.equal(await select.getAttribute("lang"),value==="kn"?"kn":"en",
+   "Language dropdown should use the correct typeface");
 }
 async function roman(page,on=true){
  const b=page.locator(".vedini-roman-toggle");
@@ -155,7 +158,7 @@ try{
  await names.locator("#name-range").selectOption("1");
  assert.equal(await names.locator("#name-rows tr").count(),200,"Name range filters still work");
  await lang(names,"dev");
- assert.equal(await names.locator(".vedini-roman-toggle").isVisible(),false,"IAST unavailable in English");
+ assert.equal(await names.locator(".vedini-roman-toggle").isVisible(),false,"IAST unavailable in Sanskrit");
  console.log("PASS standalone Nāmāvalī hero, 1000-name table, name filters, Kannada with optional IAST");
  await names.close();
 
