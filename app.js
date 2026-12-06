@@ -1999,7 +1999,7 @@ function initPractice(){
  a.addEventListener("change",()=>clampRange("from"));
  b.addEventListener("change",()=>clampRange("to"));
  $("#practice-play").addEventListener("click",()=>{
-  const fromValue=a.value,toValue=b.value,from=Number(fromValue.slice(2)),to=Number(toValue.slice(2));
+  const fromValue=a.value,autoNext=$("#lalita-auto-next")?.checked!==false,toValue=autoNext?b.value:fromValue,from=Number(fromValue.slice(2)),to=Number(toValue.slice(2));
   const isDhyana=fromValue.startsWith("d-"),toDhyana=toValue.startsWith("d-");
   if(!from||!to||rank(fromValue)>rank(toValue)){practiceStatus("Select a valid range.");return;}
   practiceBegin(from,to,Number($("#practice-repeat").value),isDhyana,isDhyana&&!toDhyana);
@@ -2152,7 +2152,7 @@ function guidedInit(){
  // Guided MSS uses the shared panel and Web Audio scheduling.
 
  $("#guided-play").addEventListener("click",()=>{
-  const f=+from.value,t=+to.value;
+  const f=+from.value,t=$("#lalita-auto-next")?.checked===false?f:+to.value;
   if(f<1||t>verses.length||f>t){guidedStatus("Select a valid range");return;}
   guidedStop("");
   const mode="names";
@@ -2401,9 +2401,31 @@ function initDock(){
 }
 function initLearningMode(){
  const selector=$("#learning-mode"),host=document.querySelector(".practice-dock .chanting-panels");
+ const autoNext=$("#lalita-auto-next");
+ let previousMode=selector?.value||"repeat";
  if(!selector||!host)return;
  function choose(){
   const mode=selector.value,isChant=mode!=="names";
+  // A change in the chanting style should not reset the selected śloka.
+  // Both modes share the same range and transport geometry.
+  if(previousMode!==mode){
+   if(mode==="names"){
+    const f=$("#practice-from")?.value||"";
+    const t=$("#practice-to")?.value||"";
+    if(f.startsWith("s-")&&$("#guided-from")?.options.length)$("#guided-from").value=f.slice(2);
+    if(t.startsWith("s-")&&$("#guided-to")?.options.length)$("#guided-to").value=t.slice(2);
+   }else if(previousMode==="names"){
+    const f=$("#guided-from")?.value||"1";
+    const t=$("#guided-to")?.value||f;
+    if($("#practice-from")?.options.length)$("#practice-from").value="s-"+f;
+    if($("#practice-to")?.options.length)$("#practice-to").value="s-"+t;
+   }
+  }
+  previousMode=mode;
+  document.querySelectorAll("[data-chant-mode]").forEach(button=>{
+   const selected=button.dataset.chantMode===mode;
+   button.setAttribute("aria-pressed",String(selected));
+  });
   const display=document.querySelector(".reader-display-controls");
   if(mode==="continuous"){ $("#reader-show-iast").checked=false;$("#reader-show-meaning").checked=true;$("#reader-show-deeper").checked=false;display.hidden=true;$("#practice-voice").value="KMP"; }
   else{display.hidden=true;if(mode==="repeat")$("#practice-voice").value="KMP";}
@@ -2426,6 +2448,20 @@ function initLearningMode(){
   document.querySelectorAll(".guided-name-setting").forEach(el=>el.hidden=false);
   syncDock();
  }
+ document.querySelectorAll("[data-chant-mode]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   if(selector.value===button.dataset.chantMode)return;
+   selector.value=button.dataset.chantMode;
+   selector.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+ });
+ if(autoNext)autoNext.addEventListener("change",()=>{
+  const multi=autoNext.checked;
+  if($("#practice-to"))$("#practice-to").disabled=!multi;
+  if($("#guided-to"))$("#guided-to").disabled=!multi;
+  if(practice.active)practiceStop("Playback settings changed");
+  if(guided.active)guidedStop("Playback settings changed");
+ });
  selector.addEventListener("change",choose);
   $("#guided-style").addEventListener("change",choose);
  choose();
