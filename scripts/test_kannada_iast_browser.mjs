@@ -71,7 +71,10 @@ try{
   input.checked=true;
   input.dispatchEvent(new Event("change",{bubbles:true}));
  });
- await full.waitForFunction(()=>document.querySelectorAll(".full-simple .vedini-kn-iast-switch").length===187,{timeout:30000});
+ // All 183 ślokas have Kannada summaries via expanded-verses data.
+ // The separate four Dhyāna full cards currently have no Kannada summary
+ // field; do not invent content or add nonfunctional language switches.
+ await full.waitForFunction(()=>document.querySelectorAll("#verse-cards .full-simple .vedini-kn-iast-switch").length===183,{timeout:30000});
  await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=iast]").first().click();
  const last=full.locator(".full-verse-card .full-simple p").last();
  assert(!hasKannada(await last.textContent()),"All 183 slokas and four Dhyana simple meanings must romanize");
@@ -79,7 +82,7 @@ try{
  "Original Kannada scripture remains unchanged");
  await full.locator(".full-simple .vedini-kn-iast-switch button[data-script=kn]").first().click();
  assert(hasKannada(await last.textContent()),"All full-reader meanings must restore Kannada exactly");
- console.log("PASS all 187 Lalita full-reading entries retain scripture with Kannada/IAST meaning selection");
+ console.log("PASS all 183 Lalita sloka Kannada summaries have the in-place IAST option; four Dhyana cards and scripture remain intact");
  await full.close();
 
  const vidura=await openPage("/vidura/");
