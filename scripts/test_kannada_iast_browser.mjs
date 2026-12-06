@@ -104,6 +104,26 @@ async function hero(page,title,{visibleIntro=false}={}){
     "Hero must not create horizontal overflow: "+JSON.stringify(heroFormat));
   return;
  }
+ if(title==="Viduranītiḥ"){
+  assert.equal(await h.locator(".vedini-hero-subtitle").count(),0,"Viduraniti hero should not have a separate subtitle");
+  assert.equal(await h.locator("details.about-lalita").count(),0,"Viduraniti introduction should be visible like Lalita");
+  const intro=h.locator(".vedini-vidura-intro");
+  assert.equal(await intro.count(),1,"Viduraniti meaning introduction should be visible");
+  const text=await intro.textContent();
+  assert(text.includes("Vidura's counsel to Dhṛtarāṣṭra")&&text.includes("25 selected verses"),
+    "Keep Viduraniti's existing introduction text");
+  const visuals=await h.evaluate(el=>{
+   const hero=getComputedStyle(el),headline=getComputedStyle(el.querySelector("h1"));
+   const description=getComputedStyle(el.querySelector(".vedini-vidura-intro"));
+   return {radius:parseFloat(hero.borderTopLeftRadius),titleItalic:headline.fontStyle,
+    titleAlign:headline.textAlign,descAlign:description.textAlign,descSize:parseFloat(description.fontSize),
+    introHeight:el.querySelector(".vedini-vidura-intro").getBoundingClientRect().height};
+  });
+  assert(visuals.radius===0&&visuals.titleItalic==="italic"&&visuals.titleAlign==="center"&&
+   visuals.descAlign==="center"&&visuals.descSize>=15&&visuals.introHeight>50,
+   "Viduraniti should match Lalita's readable editorial hero: "+JSON.stringify(visuals));
+  return;
+ }
  const details=h.locator("details.about-lalita");
  assert.equal(await details.count(),1,"Other collections retain their own expandable About");
  await details.locator("summary").click();
