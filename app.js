@@ -2028,7 +2028,7 @@ function initPractice(){
 const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:0,timeout:null,token:0,insideGap:false,nodes:[],ctx:null,startedAt:0,origin:null,originVerse:null,originDhyana:false};
 function guidedStatus(t){const e=$("#guided-status");if(e)e.textContent=t;}
 function guidedHighlight(number){
- document.querySelectorAll(".name-audio-card").forEach(el=>el.classList.remove("guided-current"));
+ document.querySelectorAll(".name-audio-card, .dhyana-phrase-card").forEach(el=>el.classList.remove("guided-current"));
  if(number==null)return null;
  const details=document.querySelector('[data-detail-id="name-'+number+'"]');
  const row=details?.closest(".name-audio-card");
@@ -2386,8 +2386,13 @@ function syncDock(){
  const p=document.getElementById("dock-pause");p.querySelector(".dock-button-label").textContent=paused?"Resume":"Pause";p.querySelector(".dock-button-icon").textContent=paused?"▶":"⏸";
  const src=document.getElementById(isGuided?"guided-status":"practice-status");document.getElementById("dock-status").textContent=src?.textContent||"Ready";
  const title=document.getElementById("dock-track-title"),detail=document.getElementById("dock-track-detail");
- title.textContent=isGuided&&active?"Name practice · Śloka "+(guided.units[guided.index]?.verse||1):(practice.dhyana&&active?"Dhyāna "+practice.current+" of 4":"Śloka "+(active?practice.current:selectedVerse)+" of "+verses.length);
- detail.textContent=active?(isGuided?"Name practice":$("#practice-voice").selectedOptions[0]?.textContent+" · Repeat "+Math.max(1,practice.played)+" of "+practice.reps):"Ready · "+($("#practice-voice").selectedOptions[0]?.textContent||"Vāgdhenu");
+ const guidedUnit=isGuided&&active?guided.units[guided.index]:null;
+ title.textContent=guidedUnit
+  ?(guidedUnit.dhyana?"Dhyāna "+guidedUnit.verse+" of "+dhyana.length:"Śloka "+guidedUnit.verse+" of "+verses.length)
+  :(practice.dhyana&&active?"Dhyāna "+practice.current+" of "+dhyana.length
+  :view==="dhyana"&&!active?"Dhyāna "+selectedVerse+" of "+dhyana.length
+  :"Śloka "+(active?practice.current:selectedVerse)+" of "+verses.length);
+ detail.textContent=active?(isGuided?(guidedUnit?.dhyana?"Dhyāna phrase practice":"Name-by-name practice"):$("#practice-voice").selectedOptions[0]?.textContent+" · Repeat "+Math.max(1,practice.played)+" of "+practice.reps):"Ready · "+($("#practice-voice").selectedOptions[0]?.textContent||"Vāgdhenu");
  const steps=practice.active?(rangeAudio.queue.length||1):1;
  const done=practice.active?Math.max(0,rangeAudio.queue.findIndex(x=>x.n===practice.current&&x.pass===Math.max(1,practice.played))):0;
  const percent=practice.active?Math.max(0,Math.min(100,Math.round(100*done/steps))):0;
