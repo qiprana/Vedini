@@ -253,45 +253,6 @@ body .page .vedini-context-help summary:focus-visible{outline:2px solid #548167;
 }
 
 
-/* A single collection-navigation surface for all Vedini readers. */
-body .page .vedini-reader-context{
- display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
- gap:12px 24px;margin:0 0 24px;padding:1px 0 13px;
- border-bottom:1px solid var(--ved-brand-line,#e4e2d9);
-}
-body .page .vedini-reader-context .vedini-reader-breadcrumb{margin:0;flex:0 1 auto}
-body .page .vedini-collection-switch{
- display:inline-flex;align-items:center;justify-content:flex-end;gap:13px;
- flex:0 1 auto;min-width:0;margin:0;padding:0;
- font:400 14px/1.5 Georgia,"Times New Roman",serif;color:#596b5d;
-}
-body .page .vedini-collection-switch-label{font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#7b8679}
-body .page .vedini-collection-quick{display:inline-flex;align-items:center;gap:3px;padding:4px;border:1px solid #d6e1d4;border-radius:999px;background:#f3f6ef}
-body .page .vedini-collection-chip{
- display:inline-flex;justify-content:center;align-items:center;min-height:35px;
- padding:6px 14px;border-radius:999px;color:#486553;
- background:transparent;text-decoration:none;
- font:400 14px/1.25 Georgia,"Times New Roman",serif;
- white-space:nowrap;
-}
-body .page .vedini-collection-chip.is-current{
- background:#2d5a45;color:#fff;box-shadow:0 2px 7px rgba(35,77,54,.14);
-}
-body .page a.vedini-collection-chip:hover{background:#e0ebdf;color:#244b38}
-body .page a.vedini-collection-chip:focus-visible,
-body .page .vedini-collection-select:focus-visible{outline:2px solid #3d7851;outline-offset:3px}
-body .page .vedini-collection-picker{display:none;position:relative;min-width:0;align-items:center;gap:8px;margin:0;color:#5a6c5d}
-body .page .vedini-collection-picker-label{font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;white-space:nowrap}
-body .page .vedini-collection-select{
- width:auto;max-width:100%;min-width:180px;height:41px;
- border:1px solid #cbd9ca;border-radius:11px;
- background:#fffefa;color:#2a533e;
- padding:9px 34px 9px 11px;
- font:400 15px/1.4 Georgia,"Times New Roman",serif;
- cursor:pointer;
-}
-body .page .vedini-collection-switch[data-layout="select"] .vedini-collection-quick{display:none}
-body .page .vedini-collection-switch[data-layout="select"] .vedini-collection-picker{display:inline-flex}
 /* Divine Names is part of the Lalitā collection; it receives the same site chrome. */
 body .page.names-reference{
  max-width:1320px;min-height:100vh;margin:0 auto;
@@ -299,15 +260,72 @@ body .page.names-reference{
  background:var(--ved-brand-paper,#fdfbf7);
 }
 body .page.names-reference .vedini-site-header{margin-bottom:21px}
-@media(max-width:850px){
- body .page .vedini-collection-switch-label,
- body .page .vedini-collection-quick{display:none}
- body .page .vedini-collection-picker{display:inline-flex}
+@media(max-width:650px){body .page.names-reference{padding:0 14px 28px}}
+
+
+/* Shared sticky shell, applies to home, library, information, and every reader. */
+html {scroll-padding-top:calc(var(--vedini-site-header-height, 98px) + 16px)}
+body .page .vedini-site-header {
+  position:sticky!important;top:0!important;z-index:125!important;
+  background:rgba(253,251,247,.975)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:none;
+  transition:box-shadow .2s ease;
 }
-@media(max-width:650px){
- body .page .vedini-reader-context{gap:9px;margin-bottom:17px}
- body .page .vedini-collection-switch{flex:1 1 100%;justify-content:stretch}
- body .page .vedini-collection-picker{display:flex;width:100%;justify-content:space-between}
- body .page .vedini-collection-select{flex:1 1 auto;min-width:0;max-width:255px;font-size:16px}
- body .page.names-reference{padding:0 14px 28px}
+body .page .vedini-site-header.vedini-scrolled{
+  box-shadow:0 5px 18px rgba(40,66,48,.10);
+}
+body.reader-page .study-main-content>.lalita-reader-toolbar,
+body .reader-page .study-main-content>.lalita-reader-toolbar{
+  top:var(--vedini-site-header-height,98px)!important;
+  z-index:65!important;
+}
+body .reader-page .study-main-content>.sticky-verse-navigation{
+  top:calc(var(--vedini-site-header-height,98px) + var(--lalita-toolbar-height,60px))!important;
+  z-index:64!important;
+}
+body .reader-page .study-main-content .card,
+body .reader-page .study-main-content [id^="verse-"],
+body .reader-page .study-main-content [id^="dhyana-"]{
+  scroll-margin-top:calc(var(--vedini-site-header-height,98px) + var(--lalita-reading-offset,155px))!important;
+}
+body .reader-page .practice-dock,
+body .names-reference .practice-dock,
+body .vidura-page .vidura-player {
+  top:calc(var(--vedini-site-header-height,98px) + 10px);
+  max-height:calc(100dvh - var(--vedini-site-header-height,98px) - 22px);
+}
+body .vidura-page .vidura-card,
+body .vidura-page [id^="vidura-verse-"]{
+  scroll-margin-top:calc(var(--vedini-site-header-height,98px) + 28px)!important;
+}
+@media(max-width:620px){
+  body .reader-page .practice-dock:not(.namavali-workspace .practice-dock){
+    top:auto!important;
+  }
+}
+/* Match Viduranīti's introduction to the Lalitā reader, not a separate hero. */
+body .page .vidura-intro.vedini-reader-intro{
+  padding:0!important;margin:0 0 12px!important;text-align:left!important;
+  border:0!important;background:transparent!important;border-radius:0!important;
+}
+body .page .vidura-intro.vedini-reader-intro .top{justify-content:flex-start}
+body .page .vidura-intro.vedini-reader-intro h1{
+  margin:4px 0 10px!important;
+  font-size:clamp(28px,4vw,41px)!important;
+  line-height:1.25!important;
+  color:var(--ved-brand-forest,#264d40)!important;
+}
+body .page .vidura-intro.vedini-reader-intro details.about-lalita{
+  width:100%;max-width:none!important;
+  margin:0 0 12px;padding:8px 13px;
+  background:#f8faf5;border:1px solid #d9e4d8;border-radius:11px;
+  text-align:left;
+}
+body .page .vidura-intro.vedini-reader-intro details.about-lalita summary{
+  font:500 14px/1.55 Georgia,serif;color:#3a654b;
+}
+body .page .vidura-intro.vedini-reader-intro .about-lalita-body{font:15px/1.75 Georgia,serif;color:#536356}
+@media(prefers-reduced-motion:reduce){
+  body .page .vedini-site-header{transition:none}
 }
