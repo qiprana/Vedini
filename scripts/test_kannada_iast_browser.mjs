@@ -33,6 +33,22 @@ async function lang(page,value){
  assert.equal(await select.getAttribute("lang"),value==="kn"?"kn":"en",
    "Language dropdown should use the correct typeface");
 }
+async function fontMetrics(page,selector){
+ const locator=page.locator(selector).first();
+ await locator.waitFor({state:"attached",timeout:15000});
+ return locator.evaluate(el=>({
+  size:parseFloat(getComputedStyle(el).fontSize),
+  lineHeight:parseFloat(getComputedStyle(el).lineHeight),
+  weight:parseFloat(getComputedStyle(el).fontWeight)
+ }));
+}
+function assertComparableScript(sanskrit,kannada,label){
+ assert(Math.abs(sanskrit.size-kannada.size)<=1.1,
+  label+" Sanskrit and Kannada scripture should share font sizes: "+JSON.stringify({sanskrit,kannada}));
+ assert(Math.abs(sanskrit.lineHeight-kannada.lineHeight)<=3,
+  label+" Sanskrit and Kannada should have consistent line height: "+JSON.stringify({sanskrit,kannada}));
+}
+
 async function roman(page,on=true){
  const b=page.locator(".vedini-roman-toggle");
  if((await b.getAttribute("aria-pressed"))!==(on?"true":"false"))await b.click();
@@ -100,7 +116,10 @@ try{
  await ready(page,"Lalita");
  await hero(page,"Lalitā Sahasranāma",{visibleIntro:true});
  assert.equal(await page.evaluate(()=>VediniKannadaIAST.transliterate("ಕನ್ನಡ ಅರ್ಥ ಮತ್ತು ಮಹತ್ವ, ಶ್ರೀಮಾತಾ.")),"kannaḍa artha mattu mahatva, śrīmātā.");
+ const lalitaSanskrit=await fontMetrics(page,".verse-script.devanagari");
  await lang(page,"kn");
+ const lalitaKannada=await fontMetrics(page,".verse-script.kannada");
+ assertComparableScript(lalitaSanskrit,lalitaKannada,"Lalita");
  await page.locator("details.name-details").first().locator(":scope > summary").click();
  const detail=page.locator(".reader-page .name-significance").first();
  await detail.locator(":scope > summary").click();
@@ -145,7 +164,10 @@ try{
  assert.equal(await names.locator("#name-rows tr").count(),1000,"Nāmāvalī must keep 1000 names");
  assert.equal(await names.locator('.lalita-view-switcher a').count(),3,"Keep all three original Lalita views");
  assert.equal(await names.locator("#practice-dock").count(),1,"Keep Nāmāvalī's existing player");
+ const namesSanskrit=await fontMetrics(names,".namavali-dev[lang=sa]");
  await lang(names,"kn");
+ const namesKannada=await fontMetrics(names,".namavali-dev[lang=kn]");
+ assertComparableScript(namesSanskrit,namesKannada,"Namavali");
  const meaning=names.locator("#name-rows tr:first-child td:nth-child(3)");
  const original=await meaning.textContent();
  assert(hasKannada(original),"Nāmāvalī meaning should be Kannada");
@@ -165,7 +187,14 @@ try{
  const vidura=await open("/vidura/");
  await ready(vidura,"Viduraniti");
  await hero(vidura,"Viduranītiḥ");
+ const viduraSanskrit=await fontMetrics(vidura,'.vidura-script[lang="sa"]');
  await lang(vidura,"kn");
+ const viduraKannada=await fontMetrics(vidura,'.vidura-script[lang="kn"]');
+ assertComparableScript(viduraSanskrit,viduraKannada,"Viduraniti");
+ const prev=await vidura.locator(".vidura-verse-navigation button").first().evaluate(e=>{
+  const s=getComputedStyle(e);return {font:s.fontFamily,radius:parseFloat(s.borderTopLeftRadius)};
+ });
+ assert(prev.font.includes("Georgia")&&prev.radius===0,"Viduraniti verse menu should match top underline style");
  const prayer=vidura.locator(".vidura-meaning").first();
  const orig=await prayer.textContent();
  assert(hasKannada(orig),"Viduraniti meaning must exist in Kannada");
