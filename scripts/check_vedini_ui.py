@@ -13,7 +13,6 @@ PAGES = (
     "acknowledgements.html",
     "contact.html",
     "lalita/index.html",
-    "lalita/names.html",
     "vidura/index.html",
 )
 READERS = {
@@ -26,6 +25,9 @@ READERS = {
             "learning-mode", "practice-from", "practice-to", "practice-repeat",
             "practice-voice", "guided-from", "guided-to", "guided-name-repeat",
             "guided-voice", "chant-speed", "practice-audio",
+            "lalita-player-from", "lalita-player-to",
+            "lalita-player-repeat", "lalita-player-recording",
+            "divine-names-panel", "divine-names-rows",
         ),
     },
     "vidura/index.html": {
@@ -101,8 +103,17 @@ for path in PAGES:
         for control in want["controls"]:
             assert control in p.ids, f"{path}: required playback control {control} missing"
         assert any("vedini-player.css" in x for x in p.links), f"{path}: shared player styles missing"
+        if path == "lalita/index.html":
+            assert "vedini-engine-controls" in p.classes, "Missing hidden audio-engine wrapper"
+            assert "vedini-unified-fields" in p.classes, "Missing single mode-independent field grid"
+            assert "reader-print" not in p.ids, "Print Reading must be removed"
+            assert any("divine-names-view.css" in x for x in p.links), "Integrated Divine Names styles missing"
     print(f"PASS {path}")
 
+legacy_names=(ROOT / "lalita/names.html").read_text(encoding="utf-8")
+assert 'index.html#divine-names' in legacy_names, "Legacy Divine Names link must lead into the reader"
+assert 'Audio coming soon' not in legacy_names, "Disconnected audio placeholder must be removed"
+print("PASS integrated Divine Names redirect")
 styles = (ROOT / "vedini-identity.css").read_text(encoding="utf-8")
 assert re.search(r"\.vedini-site-header[\s\S]*?position:sticky", styles), "Global sticky header missing"
 for script in ("vedini-shell.js", "vedini-player.css"):
