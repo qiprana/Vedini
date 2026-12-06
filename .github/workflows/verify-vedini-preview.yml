@@ -10,6 +10,7 @@ on:
       - 'vedini-player.css'
       - 'vedini-identity.css'
       - 'scripts/check_vedini_ui.py'
+      - 'scripts/smoke_vedini_browser.mjs'
       - 'lalita/index.html'
       - 'lalita/names.html'
       - 'vidura/index.html'
@@ -33,3 +34,23 @@ jobs:
         run: python3 scripts/check_vedini_ui.py
       - name: Validate Lalita verse packs match sources
         run: python3 scripts/build_lalita_verse_packs.py --check
+
+  browser-smoke:
+    runs-on: ubuntu-latest
+    needs: check
+    steps:
+      - name: Checkout preview
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser for UX smoke tests
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Test desktop and mobile reader experience
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/vedini-http.log 2>&1 &
+          sleep 2
+          node scripts/smoke_vedini_browser.mjs
