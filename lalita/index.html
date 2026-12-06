@@ -85,6 +85,13 @@
             <label><input type="checkbox" id="reader-show-meaning"> Simple meaning</label>
             <label><input type="checkbox" id="reader-show-deeper"> Deeper meaning</label>
           </div>
+          <div class="vedini-unified-fields" id="lalita-unified-fields" aria-label="Chanting selections">
+            <label>From<select id="lalita-player-from" aria-label="Start at śloka"></select></label>
+            <label>To<select id="lalita-player-to" aria-label="End at śloka"></select></label>
+            <label>Repeat each<select id="lalita-player-repeat" aria-label="Repeat each verse or name"></select></label>
+            <label>Recording<select id="lalita-player-recording" aria-label="Choose available recording"></select></label>
+          </div>
+          <div class="vedini-engine-controls" hidden aria-hidden="true">
           <div class="chanting-panels" data-mode="chant">
             <section id="practice-player" class="practice-player" aria-label="Śloka chanting options">
               <p class="dock-help" id="practice-mode-help">Read and understand the selected śloka. Play chants just this śloka.</p>
@@ -116,6 +123,7 @@
               <p id="guided-status" class="dock-mode-status" role="status" aria-live="polite">Choose a śloka range to begin.</p>
             </section>
           </div>
+          </div>
           <details class="vedini-player-more">
             <summary>More settings &amp; help</summary>
             <div class="vedini-player-more-inner">
@@ -126,7 +134,6 @@
               <output id="chant-speed-value" for="chant-speed">1.00×</output>
             </div>
           </div>
-          <button type="button" id="reader-print" class="reader-print">Print reading</button>
               <details class="vedini-context-help" id="lalita-player-help">
             <summary>Help with chanting</summary>
             <div class="vedini-help-body">
