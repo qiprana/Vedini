@@ -92,7 +92,7 @@ for path in PAGES:
     labels=re.findall(r'<a class="site-tab[^"]*"[^>]*>([^<]+)</a>',nav.group(1))
     assert labels==["Home","Library","About","Contact"], f"{path}: inconsistent navigation labels {labels}"
     assert "vedini-shell.js?v=20261206-menu-close-v2" in source, f"{path}: shared menu version missing"
-    assert "vedini-identity.css?v=20261206-unified-nav-v2" in source, f"{path}: shared navigation styles missing"
+    assert "vedini-identity.css?v=20261206-unified-nav-v3" in source, f"{path}: shared navigation styles missing"
     assert not p.errors and not p.stack, f"Broken section nesting {path}: {p.errors[:4]} {p.stack[:4]}"
     assert "vedini-site-header" in p.classes, f"{path}: missing site header"
     assert any("vedini-shell.js" in x for x in p.scripts), f"{path}: sticky shell missing"
