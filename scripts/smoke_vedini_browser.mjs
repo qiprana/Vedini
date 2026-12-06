@@ -40,6 +40,20 @@ async function checkLibraryMenu(page,path){
  await page.mouse.move(1,1);
  assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,
   path+" Library must close when a pointer leaves a focused menu");
+ await page.evaluate(()=>document.activeElement?.blur());
+ await toggle.evaluate(button=>{
+  button.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerType:"touch"}));
+  button.focus();
+  button.dispatchEvent(new PointerEvent("pointerup",{bubbles:true,pointerType:"touch"}));
+  button.click();
+ });
+ assert.equal(await toggle.getAttribute("aria-expanded"),"true",
+  path+" first mobile tap must open Library, not immediately close it");
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),true,
+  path+" mobile tap must show collection menu");
+ await toggle.evaluate(button=>button.click());
+ assert.equal(await holder.locator(".vedini-library-menu").isVisible(),false,
+  path+" second mobile tap must close Library");
  console.log("PASS Library hover, click, keyboard and navigation consistency "+path);
 }
 async function checkDhyanaGuidedRange(page){
