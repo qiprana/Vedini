@@ -49,6 +49,12 @@
   all.textContent="Browse all collections";
   panel.append(all);
   holder.append(button,panel);
+  // Ignore the incidental focus event caused by a touch/mouse press.
+  // Otherwise focusin opens the panel before click, and click closes it.
+  let pointerFocusing=false;
+  holder.addEventListener("pointerdown",()=>{pointerFocusing=true;});
+  holder.addEventListener("pointerup",()=>{pointerFocusing=false;});
+  holder.addEventListener("pointercancel",()=>{pointerFocusing=false;});
   function setOpen(open){
    holder.classList.toggle("is-open",open);
    button.setAttribute("aria-expanded",String(open));
@@ -61,7 +67,7 @@
    // regardless, otherwise the dropdown can get stuck open over page controls.
    if(event.pointerType==="mouse")setOpen(false);
   });
-  holder.addEventListener("focusin",()=>setOpen(true));
+  holder.addEventListener("focusin",()=>{if(!pointerFocusing)setOpen(true);});
   holder.addEventListener("focusout",event=>{
    if(!holder.contains(event.relatedTarget))setOpen(false);
   });
