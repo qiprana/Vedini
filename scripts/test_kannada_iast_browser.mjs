@@ -15,8 +15,9 @@ async function awaitLalita(page){
  await page.waitForFunction(()=>document.querySelector("#verse-cards .card, #dhyana-cards .card, .full-verse-card")&&window.VediniKannadaIAST,{timeout:65000});
 }
 async function confirmControl(page,selector){
- await page.locator(selector+" .vedini-kn-iast-switch button[data-script=iast]").waitFor({timeout:20000});
- assert.equal(await page.locator(selector+" .vedini-kn-iast-switch button").count(),2,"Both Kannada and IAST must be present");
+ const first=page.locator(selector).first();
+ await first.locator(".vedini-kn-iast-switch button[data-script=iast]").waitFor({timeout:20000});
+ assert.equal(await first.locator(".vedini-kn-iast-switch button").count(),2,"Both Kannada and IAST must be present");
 }
 try{
  const page=await openPage("/lalita/");
