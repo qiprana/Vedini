@@ -52,7 +52,7 @@ try{
  assert.equal(await page.locator("#vedini-reading-language").inputValue(),"iast","Choice persists when moving to next sloka");
  await page.locator("#verse-selector").selectOption("d-1");
  const phrase=page.locator(".dhyana-phrase-section .phrase-simple-meaning").first();
- await phrase.waitFor();
+ await phrase.waitFor({state:"attached"});
  assert(!hasKannada(await phrase.textContent()),"Dhyana phrase meaning should use IAST");
  await selectScript(page,"kn");
  assert(hasKannada(await phrase.textContent()),"Dhyana phrase meaning restores Kannada");
