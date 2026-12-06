@@ -99,7 +99,8 @@ async function checkReadingMenuStyle(page,path){
    t=document.querySelector(".study-main-content > .lalita-reader-toolbar"),
    n=document.querySelector(".study-main-content > .sticky-verse-navigation");
   if(!h||!t)return null;
-  const H=h.getBoundingClientRect(),T=t.getBoundingClientRect(),N=n?.getBoundingClientRect();
+  const H=h.getBoundingClientRect(),T=t.getBoundingClientRect();
+  const N=n&&getComputedStyle(n).display!=="none"?n.getBoundingClientRect():null;
   return {headerBottom:H.bottom,toolbarTop:T.top,toolbarBottom:T.bottom,railTop:N?.top,scrollY:scrollY};
  });
  if(overlap&&overlap.scrollY>100){
