@@ -410,3 +410,163 @@ body .page .vedini-site-header .vedini-library-menu a.vedini-library-menu-all{
  body .page .vedini-site-header .vedini-library-nav .site-tab{min-height:42px!important}
  body .page .vedini-site-header .vedini-library-toggle{min-height:38px}
 }
+
+
+/* Consistent reading menus: use the same quiet underline treatment
+   as Vedini's main navigation, including after changing reader modes.
+   Never alter tab links, audio buttons or scripture content. */
+body .page .lalita-view-switcher{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex-wrap:wrap!important;gap:clamp(12px,2.3vw,28px)!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-bottom:1px solid #e2e8df!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;min-width:0!important;
+}
+body .page .lalita-view-switcher a{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;min-height:44px!important;
+ width:auto!important;margin:0!important;padding:10px 2px 8px!important;
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#526b5c!important;
+ font:500 16px/1.4 Georgia,"Times New Roman",serif!important;
+ text-decoration:none!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+body .page .lalita-view-switcher a:hover:not([aria-current="page"]),
+body .page .lalita-view-switcher a:focus-visible{
+ color:#274e3c!important;background:transparent!important;
+ border-bottom-color:#cbb69a!important;
+}
+body .page .lalita-view-switcher a[aria-current="page"]{
+ color:#264d40!important;font-weight:650!important;
+ background:transparent!important;border-bottom-color:#b18c5a!important;
+}
+body .page .lalita-view-switcher a:focus-visible{
+ outline:2px solid #51785f!important;outline-offset:2px!important;
+}
+/* Dhyana/Sloka are reader tabs, not large competing buttons. */
+body .reader-page .verse-type-tabs{
+ display:inline-flex!important;align-items:center!important;
+ gap:clamp(9px,1.5vw,17px)!important;margin:0!important;
+ border:0!important;background:transparent!important;
+}
+body .reader-page .verse-type-tabs button{
+ display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:36px!important;
+ margin:0!important;padding:7px 2px 5px!important;
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#516a5a!important;
+ font:500 13px/1.4 Georgia,"Times New Roman",serif!important;
+ white-space:nowrap!important;cursor:pointer;
+}
+body .reader-page .verse-type-tabs button[aria-pressed="true"]{
+ border-bottom-color:#b18c5a!important;
+ background:transparent!important;color:#264d40!important;
+ font-weight:650!important;
+}
+body .reader-page .verse-type-tabs button:hover,
+body .reader-page .verse-type-tabs button:focus-visible{
+ border-bottom-color:#cbb69a!important;
+ background:transparent!important;color:#264d40!important;
+}
+body .reader-page .verse-type-tabs button:focus-visible{
+ outline:2px solid #51785f!important;outline-offset:2px!important;
+}
+/* Viduraniti's previous/next navigation uses matching editorial type
+   while keeping its original actions and verse-position indicator. */
+body .vidura-page .vidura-verse-navigation{
+ display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;
+ border-top:1px solid #e2e8df!important;
+ padding-top:7px!important;
+}
+body .vidura-page .vidura-verse-navigation button{
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#526b5c!important;
+ padding:9px 4px 7px!important;
+ min-height:40px!important;
+ font:500 15px/1.4 Georgia,"Times New Roman",serif!important;
+}
+body .vidura-page .vidura-verse-navigation button:hover:not(:disabled),
+body .vidura-page .vidura-verse-navigation button:focus-visible{
+ background:transparent!important;color:#264d40!important;
+ border-bottom-color:#b18c5a!important;
+}
+body .vidura-page .vidura-verse-navigation span{
+ font:500 13px/1.5 Georgia,"Times New Roman",serif!important;
+ color:#617564!important;
+}
+/* Shared scripture type scale. Match Sanskrit and Kannada point sizes within
+   each reading surface, while retaining separate fonts appropriate to scripts. */
+body .reader-page .verse-reading-panel .verse-script.devanagari,
+body .reader-page .verse-reading-panel .verse-script.kannada{
+ font-size:clamp(22px,2.2vw,27px)!important;
+ line-height:1.86!important;font-weight:500!important;
+ letter-spacing:0!important;
+}
+body .reader-page .full-script[lang="sa"],
+body .reader-page .full-script[lang="kn"],
+body .vidura-page .vidura-script[lang="sa"],
+body .vidura-page .vidura-script[lang="kn"]{
+ font-size:clamp(21px,2.15vw,26px)!important;
+ line-height:1.85!important;font-weight:500!important;
+ letter-spacing:0!important;
+}
+body .page.names-reference .namavali-dev[lang="sa"],
+body .page.names-reference .namavali-dev[lang="kn"]{
+ font-size:clamp(18px,1.75vw,21px)!important;
+ line-height:1.7!important;font-weight:550!important;
+ letter-spacing:0!important;
+}
+body .reader-page .verse-script.devanagari,
+body .reader-page .full-script[lang="sa"],
+body .vidura-page .vidura-script[lang="sa"],
+body .page.names-reference .namavali-dev[lang="sa"]{
+ font-family:"Noto Serif Devanagari","Kohinoor Devanagari",serif!important;
+}
+body .reader-page .verse-script.kannada,
+body .reader-page .full-script[lang="kn"],
+body .vidura-page .vidura-script[lang="kn"],
+body .page.names-reference .namavali-dev[lang="kn"]{
+ font-family:"Noto Serif Kannada","Kannada Sangam MN","Kannada MN",serif!important;
+}
+/* Scroll offsets must account for the actual measured sticky header.
+   Secondary bars stay below it even if the header gains a second row. */
+body .reader-page .study-main-content>.lalita-reader-toolbar{
+ top:calc(var(--vedini-site-header-height,98px) + 1px)!important;
+ z-index:65!important;
+}
+body .reader-page .study-main-content>.sticky-verse-navigation{
+ top:calc(var(--vedini-site-header-height,98px) + var(--lalita-toolbar-height,60px) + 1px)!important;
+ z-index:64!important;
+}
+/* Avoid menu overlap on narrow viewports, but retain the same typography. */
+@media(max-width:700px){
+ body .page .lalita-view-switcher{
+  gap:clamp(8px,2.6vw,17px)!important;
+ }
+ body .page .lalita-view-switcher a{
+  flex:0 1 auto!important;min-height:42px!important;
+  padding:9px 1px 7px!important;font-size:clamp(13px,3.8vw,15px)!important;
+ }
+ body .reader-page .verse-type-tabs{gap:9px!important}
+ body .reader-page .verse-type-tabs button{
+  min-height:34px!important;font-size:12px!important;
+  padding:6px 2px 5px!important;
+ }
+ body .reader-page .verse-reading-panel .verse-script.devanagari,
+ body .reader-page .verse-reading-panel .verse-script.kannada,
+ body .reader-page .full-script[lang="sa"],
+ body .reader-page .full-script[lang="kn"],
+ body .vidura-page .vidura-script[lang="sa"],
+ body .vidura-page .vidura-script[lang="kn"]{
+  font-size:22px!important;line-height:1.8!important;
+ }
+ body .page.names-reference .namavali-dev[lang="sa"],
+ body .page.names-reference .namavali-dev[lang="kn"]{
+  font-size:19px!important;
+ }
+}
