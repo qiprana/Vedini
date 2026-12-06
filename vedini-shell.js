@@ -65,7 +65,7 @@
   });
   button.addEventListener("click",()=>setOpen(!holder.classList.contains("is-open")));
   holder.addEventListener("keydown",event=>{
-   if(event.key==="Escape"){setOpen(false);button.focus();event.preventDefault();}
+   if(event.key==="Escape"){button.focus();setOpen(false);event.preventDefault();}
   });
   document.addEventListener("pointerdown",event=>{
    if(!holder.contains(event.target))setOpen(false);
