@@ -1554,6 +1554,71 @@ function queueVerseScrollUpdate(){
   updateVerseIndexFromScroll();
  });
 }
+// Divine Names is a view inside this reader, not a separate player/page.
+function renderNamesDirectory(){
+ const tbody=$("#divine-names-rows"),status=$("#divine-names-count");
+ if(!tbody||!status)return;
+ const names=verses.flatMap(verse=>(verse.names||[]).map(name=>({name,verse})));
+ if(!names.length){status.textContent=langText("Loading divine names…","ದೇವಿಯ ನಾಮಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…");return;}
+ const query=norm($("#divine-name-search")?.value.trim()||"");
+ const group=Number($("#divine-name-range")?.value||1);
+ const results=names.filter(({name})=>{
+  const number=Number(name.studyNumber);
+  if(group&&Math.ceil(number/200)!==group)return false;
+  if(!query)return true;
+  const mantra=namaMantras[number]||{},info=nameData[number]||{},benefit=nameBenefits[number]||{};
+  return norm([number,name.iast,name.sanskrit,name.english,name.kannada,
+    info.essential_meaning?.en,info.essential_meaning?.kn,mantra.dev,mantra.iast,
+    benefit.en].filter(Boolean).join(" ")).includes(query);
+ });
+ const frag=document.createDocumentFragment(),kn=language==="kn";
+ for(const {name,verse} of results){
+  const number=Number(name.studyNumber),mantra=namaMantras[number]||{};
+  const info=nameData[number]||{},benefit=nameBenefits[number]||{};
+  const meaning=kn?(name.kannada||info.essential_meaning?.kn||"ಕನ್ನಡ ಅರ್ಥ ಪರಿಶೀಲನೆಯಲ್ಲಿದೆ"):
+    (info.essential_meaning?.en||name.english||"");
+  const tr=document.createElement("tr");
+  const no=document.createElement("td");no.className="number";no.textContent=String(number);
+  const nameCell=document.createElement("td");nameCell.className="mantra";
+  const written=document.createElement("strong");
+  written.className="mantra-script";
+  written.lang=kn?"kn":"sa";
+  written.textContent=kn?kannadaFromDevanagari(mantra.dev||name.sanskrit||""):(mantra.dev||name.sanskrit||"");
+  const roman=document.createElement("small");roman.className="mantra-iast";roman.textContent=mantra.iast||name.iast||"";
+  const jumpButton=document.createElement("button");
+  jumpButton.type="button";jumpButton.className="vedini-name-study-link";
+  jumpButton.dataset.studyVerse=String(verse.verse_number);
+  jumpButton.textContent=langText("Study śloka "+verse.verse_number,"ಶ್ಲೋಕ "+verse.verse_number+" ಅಧ್ಯಯನ");
+  nameCell.append(written,roman,jumpButton);
+  const meaningCell=document.createElement("td");
+  meaningCell.className="meaning";meaningCell.textContent=meaning;
+  const benefitCell=document.createElement("td");benefitCell.className="benefit-only";
+  if(!kn)benefitCell.textContent=benefit.en||"";
+  tr.append(no,nameCell,meaningCell,benefitCell);
+  frag.append(tr);
+ }
+ tbody.replaceChildren(frag);
+ status.textContent=langText(results.length+" names shown · 1,000 in the collection",
+  results.length+" ನಾಮಗಳು · ಒಟ್ಟು ೧,೦೦೦");
+ if(!results.length){
+  const row=document.createElement("tr"),cell=document.createElement("td");
+  cell.colSpan=kn?3:4;cell.textContent=langText("No matching names. Try a different search or range.","ನಾಮಗಳು ಸಿಗಲಿಲ್ಲ. ಬೇರೆ ಪದ ಅಥವಾ ವ್ಯಾಪ್ತಿ ಆಯ್ಕೆಮಾಡಿ.");
+  row.append(cell);tbody.append(row);
+ }
+}
+function applyLalitaPanel(){
+ const panel=$("#divine-names-panel"),main=$(".study-main-content");
+ if(!panel||!main)return;
+ const namesOpen=window.location.hash==="#divine-names";
+ main.classList.toggle("lalita-names-open",namesOpen);
+ panel.hidden=!namesOpen;
+ document.querySelectorAll("[data-lalita-panel]").forEach(button=>{
+  const selected=button.dataset.lalitaPanel===(namesOpen?"names":"study");
+  button.setAttribute("aria-pressed",String(selected));
+ });
+ if(namesOpen)renderNamesDirectory();
+}
+
 function render(){
  // Keep the visible script toggle and all rendered content in the same language.
  const kn=language==="kn";
@@ -1567,6 +1632,7 @@ function render(){
  stopAllDhyanaAudio(null);
  const opened=savedDetails();
  const q=norm(searchTerm.trim());
+ applyLalitaPanel();
  applyReaderOptions();
  updateNavigation();
  updateQuickIndex();
@@ -2319,7 +2385,26 @@ $("#verse-rail").onclick=e=>{const b=e.target.closest("[data-rail]");if(b)choose
 $("#reader-mode").onchange=e=>{$("#learning-mode").value="repeat";$("#learning-mode").dispatchEvent(new Event("change"));};
 for(const id of ["reader-show-iast","reader-show-meaning","reader-show-deeper"])$("#"+id).onchange=applyReaderOptions;
 
-$(".lalita-view-switcher").addEventListener("click",e=>{const a=e.target.closest("[data-reader-mode]");if(a){e.preventDefault();setReaderMode(a.dataset.readerMode);}});
+$(".lalita-view-switcher").addEventListener("click",event=>{
+ const button=event.target.closest("[data-lalita-panel]");
+ if(!button)return;
+ const url=new URL(location.href);
+ url.hash=button.dataset.lalitaPanel==="names"?"divine-names":"study";
+ window.history.pushState({},"",url.pathname+url.search+url.hash);
+ applyLalitaPanel();
+ requestAnimationFrame(()=>$(".lalita-reader-toolbar")?.scrollIntoView({behavior:"instant",block:"start"}));
+});
+$("#divine-name-search").addEventListener("input",renderNamesDirectory);
+$("#divine-name-range").addEventListener("change",renderNamesDirectory);
+$("#divine-names-rows").addEventListener("click",event=>{
+ const button=event.target.closest("[data-study-verse]");
+ if(!button)return;
+ const url=new URL(location.href);url.hash="study";
+ window.history.replaceState({},"",url.pathname+url.search+url.hash);
+ applyLalitaPanel();
+ jump(Number(button.dataset.studyVerse));
+});
+window.addEventListener("hashchange",applyLalitaPanel);
 for(const id of ["verse-cards","dhyana-cards"])$("#"+id).addEventListener("click",e=>{const b=e.target.closest("[data-full-start]");if(!b)return;const n=Number(b.dataset.fullStart.slice(2));$("#learning-mode").value="continuous";$("#learning-mode").dispatchEvent(new Event("change"));$("#practice-from").value=(b.dataset.fullStart[0]==="d"?"d-":"s-")+n;$("#practice-to").value="s-"+verses.length;if(b.dataset.fullStart[0]==="d")practiceBegin(n,verses.length,1,true,true);else practiceBegin(n,verses.length,1,false,true);});
 window.addEventListener("scroll",queueVerseScrollUpdate,{passive:true});
 window.addEventListener("resize",()=>{
@@ -2327,7 +2412,7 @@ window.addEventListener("resize",()=>{
  queueVerseScrollUpdate();
 });
 if(document.fonts?.ready)document.fonts.ready.then(()=>requestAnimationFrame(fitVerseLines));
-window.addEventListener("popstate",()=>{searchTerm="";$("#search").value="";const target=loadInitialLocation();render();if(target)scrollToElement(target);});
+window.addEventListener("popstate",()=>{searchTerm="";$("#search").value="";const target=loadInitialLocation();render();if(target&&location.hash!=="#divine-names")scrollToElement(target);});
 
 function syncDock(){
  const root=document.getElementById("practice-dock");if(!root)return;
