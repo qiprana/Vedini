@@ -43,7 +43,7 @@
       </div>
     </div>
     <div class="study-workspace" id="study-workspace">
-      <aside class="practice-dock" id="practice-dock" aria-label="Chanting practice controls">
+      <aside class="practice-dock vedini-compact-player" id="practice-dock" aria-label="Chanting practice controls">
         <div class="practice-dock-head">
           <button type="button" id="practice-dock-toggle" aria-controls="practice-dock-body" aria-expanded="true" title="Collapse or expand the practice sidebar">
             <span aria-hidden="true" class="dock-arrow">◂</span><span class="dock-toggle-label">Collapse</span>
@@ -60,22 +60,23 @@
           <button id="dock-next" type="button" disabled title="Next śloka when idle; skip ahead when chanting" aria-label="Next śloka"><span class="dock-button-icon" aria-hidden="true">↦</span><span class="dock-button-label">Next</span></button>
           <button id="dock-stop" type="button" disabled title="Stop chanting"><span class="dock-button-icon" aria-hidden="true">■</span><span class="dock-button-label">Stop</span></button>
         </div>
-        <details class="vedini-context-help" id="lalita-player-help">
-            <summary>Help with chanting</summary>
-            <div class="vedini-help-body">
-              <p><strong>Choose a mode.</strong> Full śloka plays complete verses; Name-by-name supports guided repetition; Continuous plays through a selected sequence.</p>
-              <p><strong>Select your practice.</strong> Use From and To to choose the range, then set the repeat count and recording options available in that mode.</p>
-              <p><strong>Control playback.</strong> Use Play, Pause, Next and Stop above. You can adjust chanting speed where the player provides that option.</p>
-              <p><strong>Explore the meaning.</strong> Switch between Devanagari and Kannada above the reader, and expand names or phrases for word-by-word explanations.</p>
-            </div>
-          </details>
+        
     <div id="practice-dock-body" class="practice-dock-body">
-          <label class="unified-learning-mode">Mode
-            <select id="learning-mode" aria-label="Reading and chanting mode">
-              <option value="repeat">Full śloka chanting</option>
-              <option value="names">Name-by-name chanting</option>
-              <option value="continuous">Continuous śloka chanting</option>
+          <div class="vedini-player-mode" aria-label="Chanting mode">
+            <span class="vedini-player-field-title">What to chant</span>
+            <div class="vedini-mode-buttons" role="group" aria-label="Chanting mode">
+              <button type="button" data-chant-mode="repeat" aria-pressed="true">Full śloka</button>
+              <button type="button" data-chant-mode="names" aria-pressed="false">Name by name</button>
+            </div>
+            <select id="learning-mode" hidden aria-label="Chanting mode">
+              <option value="repeat">Full śloka</option>
+              <option value="names">Name by name</option>
+              <option value="continuous">Continuous śloka chanting (legacy reading mode)</option>
             </select>
+          </div>
+          <label class="vedini-player-auto-next">
+            <input type="checkbox" id="lalita-auto-next" checked>
+            <span>Continue to the next śloka automatically</span>
           </label>
           <select id="reader-mode" hidden aria-label="Internal reading mode"><option value="study">Śloka Study</option><option value="full">Full Chanting</option></select>
           <div class="reader-display-controls" aria-label="Internal display preferences" hidden style="display:none">
@@ -83,14 +84,6 @@
             <label><input type="checkbox" id="reader-show-meaning"> Simple meaning</label>
             <label><input type="checkbox" id="reader-show-deeper"> Deeper meaning</label>
           </div>
-          <div class="chant-speed-control" aria-label="Chanting playback speed">
-            <label for="chant-speed">Chanting speed</label>
-            <div class="chant-speed-row">
-              <input id="chant-speed" type="range" min="0.70" max="1.30" step="0.05" value="1.00" aria-label="Chanting speed">
-              <output id="chant-speed-value" for="chant-speed">1.00×</output>
-            </div>
-          </div>
-          <button type="button" id="reader-print" class="reader-print">Print reading</button>
           <div class="chanting-panels" data-mode="chant">
             <section id="practice-player" class="practice-player" aria-label="Śloka chanting options">
               <p class="dock-help" id="practice-mode-help">Read and understand the selected śloka. Play chants just this śloka.</p>
@@ -122,6 +115,28 @@
               <p id="guided-status" class="dock-mode-status" role="status" aria-live="polite">Choose a śloka range to begin.</p>
             </section>
           </div>
+          <details class="vedini-player-more">
+            <summary>More settings &amp; help</summary>
+            <div class="vedini-player-more-inner">
+              <div class="chant-speed-control" aria-label="Chanting playback speed">
+            <label for="chant-speed">Chanting speed</label>
+            <div class="chant-speed-row">
+              <input id="chant-speed" type="range" min="0.70" max="1.30" step="0.05" value="1.00" aria-label="Chanting speed">
+              <output id="chant-speed-value" for="chant-speed">1.00×</output>
+            </div>
+          </div>
+          <button type="button" id="reader-print" class="reader-print">Print reading</button>
+              <details class="vedini-context-help" id="lalita-player-help">
+            <summary>Help with chanting</summary>
+            <div class="vedini-help-body">
+              <p><strong>Choose a mode.</strong> Full śloka plays complete verses; Name-by-name supports guided repetition; Continuous plays through a selected sequence.</p>
+              <p><strong>Select your practice.</strong> Use From and To to choose the range, then set the repeat count and recording options available in that mode.</p>
+              <p><strong>Control playback.</strong> Use Play, Pause, Next and Stop above. You can adjust chanting speed where the player provides that option.</p>
+              <p><strong>Explore the meaning.</strong> Switch between Devanagari and Kannada above the reader, and expand names or phrases for word-by-word explanations.</p>
+            </div>
+          </details>
+            </div>
+          </details>
         </div>
         <p id="dock-status" class="dock-status" role="status" aria-live="polite">Ready</p>
         <audio id="practice-audio" preload="none" aria-label="Shared chanting practice audio"></audio>
