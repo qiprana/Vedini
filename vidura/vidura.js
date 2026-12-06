@@ -2,6 +2,7 @@
 const root=document.getElementById('vidura-verses'),audio=document.getElementById('vidura-audio');
 const verseSelect=document.getElementById('vidura-verse'),modeSelect=document.getElementById('vidura-mode');
 const rangeFrom=document.getElementById('vidura-range-from'),rangeTo=document.getElementById('vidura-range-to');
+const autoNext=document.getElementById('vidura-auto-next');
 let rangePlaying=false;
 const repeats=document.getElementById('vidura-repeats'),partPicker=document.getElementById('vidura-part-picker');
 const speed=document.getElementById('vidura-speed'),speedLabel=document.getElementById('vidura-speed-value');
@@ -111,7 +112,7 @@ function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlight
 async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
 async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
 document.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{state.script=b.dataset.script;document.querySelectorAll('[data-script]').forEach(x=>{x.classList.toggle('chosen',x===b);x.setAttribute('aria-pressed',String(x===b));});render();renderParts();}));
-async function beginRange(){const start=Number(rangeFrom.value),end=Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,true);}
+async function beginRange(){const start=Number(rangeFrom.value),end=autoNext?.checked===false?start:Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,Boolean(autoNext?.checked!==false&&end>start));}
 async function advanceRange(){if(!rangePlaying)return;const current=Number(verseSelect.value),end=Number(rangeTo.value);if(current>=end){rangePlaying=false;stateLabel.textContent='Chanting range complete · ślokas '+rangeFrom.value+'–'+rangeTo.value;return;}rangePlaying=false;const target=state.verses.find(v=>v.verse_number>current&&v.verse_number<=end);if(!target)return;verseSelect.value=String(target.verse_number);render();await selectRecording();scrollToNewVerse();if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(target)+' · range paused';return;}await startAudio(undefined,true);}
 play.addEventListener('click',beginRange);
 rangeFrom.addEventListener('change',()=>{if(Number(rangeFrom.value)>Number(rangeTo.value))rangeTo.value=rangeFrom.value;stopAudio();});
@@ -127,7 +128,17 @@ dockToggle.addEventListener('click',()=>setDockCollapsed(!dock.classList.contain
 if(window.matchMedia('(max-width:620px)').matches)setDockCollapsed(true);
 audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
 verseSelect.addEventListener('change',()=>{stopAudio();render();selectRecording();scrollToNewVerse();});
-modeSelect.addEventListener('change',()=>{stopAudio();repeats.disabled=false;play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;});
+function syncModeButtons(){
+ dock.querySelectorAll('[data-vidura-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.viduraMode===modeSelect.value)));
+}
+dock.querySelectorAll('[data-vidura-mode]').forEach(button=>button.addEventListener('click',()=>{
+ if(modeSelect.value===button.dataset.viduraMode)return;
+ modeSelect.value=button.dataset.viduraMode;
+ modeSelect.dispatchEvent(new Event('change',{bubbles:true}));
+}));
+modeSelect.addEventListener('change',()=>{stopAudio();repeats.disabled=false;play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;syncModeButtons();});
+if(autoNext)autoNext.addEventListener('change',()=>{rangeTo.disabled=!autoNext.checked;stopAudio();});
+syncModeButtons();
 repeats.addEventListener('change',()=>{stateLabel.textContent='Repeat '+repeatCount()+'× · '+(modeSelect.value==='full'?'whole śloka':'each part');});
 window.ViduraChantActive=()=>!audio.paused&&!audio.ended;
 speed.addEventListener('input',applyChantSpeed);
