@@ -55,6 +55,34 @@ async function hero(page,title,{visibleIntro=false}={}){
   });
   assert(format.visible&&format.fontSize>=15&&format.lineHeight>=24&&format.width<=855,
     "Introduction needs legible editorial typography: "+JSON.stringify(format));
+  const heroFormat=await h.evaluate(el=>{
+    const heroStyle=getComputedStyle(el);
+    const heading=getComputedStyle(el.querySelector("h1"));
+    const intro=getComputedStyle(el.querySelector(".vedini-lalita-intro"));
+    const rect=el.getBoundingClientRect();
+    return {
+      cornerRadius:parseFloat(heroStyle.borderTopLeftRadius),
+      topBorder:parseFloat(heroStyle.borderTopWidth),
+      background:heroStyle.backgroundImage,
+      italic:heading.fontStyle,
+      titleAlign:heading.textAlign,
+      introAlign:intro.textAlign,
+      introWidth:el.querySelector(".vedini-lalita-intro").getBoundingClientRect().width,
+      heroWidth:rect.width,
+      viewport:innerWidth,
+      pageScrollWidth:document.documentElement.scrollWidth
+    };
+  });
+  assert(heroFormat.cornerRadius===0&&heroFormat.topBorder===0,
+    "InnerDivine-style hero must be a full-width band, not a rounded card: "+JSON.stringify(heroFormat));
+  assert(heroFormat.background.includes("gradient")&&heroFormat.italic==="italic",
+    "Hero needs its soft gradient and italic editorial title: "+JSON.stringify(heroFormat));
+  assert(heroFormat.titleAlign==="center"&&heroFormat.introAlign==="center",
+    "Title and introduction should both be centered: "+JSON.stringify(heroFormat));
+  assert(heroFormat.introWidth<=805&&heroFormat.heroWidth>=heroFormat.viewport*.78,
+    "Hero must be wide, with constrained readable text: "+JSON.stringify(heroFormat));
+  assert(heroFormat.pageScrollWidth<=heroFormat.viewport+3,
+    "Hero must not create horizontal overflow: "+JSON.stringify(heroFormat));
   return;
  }
  const details=h.locator("details.about-lalita");
