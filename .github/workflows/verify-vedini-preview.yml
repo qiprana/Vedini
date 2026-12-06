@@ -9,6 +9,10 @@ on:
       - 'vedini-shell.js'
       - 'vedini-player.css'
       - 'vedini-identity.css'
+      - 'vedini-kannada-iast.js'
+      - 'vedini-kannada-iast.css'
+      - 'scripts/test_kannada_iast_browser.mjs'
+      - 'vidura/vidura.js'
       - 'scripts/check_vedini_ui.py'
       - 'scripts/smoke_vedini_browser.mjs'
       - 'lalita/index.html'
@@ -30,6 +34,8 @@ jobs:
           node --check lalita-source-review.js
           node --check vidura/vidura.js
           node --check vedini-shell.js
+          node --check vedini-kannada-iast.js
+          node --check scripts/test_kannada_iast_browser.mjs
       - name: Validate shared sticky header and compact players
         run: python3 scripts/check_vedini_ui.py
       - name: Validate Lalita verse packs match sources
@@ -54,3 +60,4 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/vedini-http.log 2>&1 &
           sleep 2
           node scripts/smoke_vedini_browser.mjs
+          node scripts/test_kannada_iast_browser.mjs
