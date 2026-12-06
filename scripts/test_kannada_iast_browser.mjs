@@ -27,9 +27,9 @@ try{
  assert.equal(await page.locator(".vedini-kn-iast-switch").count(),0,"Do not add Kannada-only controls to Devanagari view");
  await page.locator("#kn").click();
  const sig=".reader-page .name-significance";
- await confirmControl(page,sig);
- // Each divine name has its own existing collapsed study disclosure.
+ // The script control is inside the user's existing collapsed name-study section.
  await page.locator("details.name-details").first().locator(":scope > summary").click();
+ await confirmControl(page,sig);
  await page.locator(sig).first().locator(":scope > summary").click();
  const panel=page.locator(sig).first();
  const original=await panel.locator(".deeper-reading").textContent();
