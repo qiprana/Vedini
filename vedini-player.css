@@ -1,0 +1,240 @@
+/* Vedini compact chanting-player system
+ * Shared visual shell across Lalitā and Viduranīti.
+ * Existing verse layouts, recording URLs, and playback engines are unchanged.
+ */
+body .reader-page #practice-dock.vedini-compact-player,
+body .vidura-page #vidura-player.vedini-compact-player{
+ --p-ink:#294b39;--p-accent:#315e48;--p-muted:#64796a;
+ --p-line:#d9e3d7;--p-paper:#fffefa;
+ margin:0!important;padding:0!important;
+ background:var(--p-paper)!important;
+ border:1px solid #d2dfd1!important;
+ border-radius:16px!important;
+ box-shadow:0 8px 20px rgba(43,71,50,.075)!important;
+ overflow-y:auto;
+ scrollbar-width:thin;
+}
+body .vedini-compact-player .practice-dock-head,
+body .vidura-page #vidura-player.vedini-compact-player .vidura-player-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ flex-wrap:nowrap!important;gap:8px!important;
+ padding:11px 12px!important;background:#fbfcf8!important;
+ border-bottom:1px solid var(--p-line,#d9e3d7)!important;
+}
+body .vedini-compact-player .dock-heading{
+ order:1;min-width:0;display:grid;gap:1px!important;
+}
+body .vedini-compact-player .dock-heading strong{
+ font:500 18px/1.25 Georgia,"Times New Roman",serif!important;
+ color:var(--p-ink,#294b39)!important;
+ white-space:nowrap;
+}
+body .vedini-compact-player .dock-heading span{display:none!important}
+body .reader-page #practice-dock #practice-dock-toggle,
+body .vidura-page #vidura-player #vidura-dock-toggle{
+ order:2;display:flex;flex:0 0 34px;justify-content:center;align-items:center;
+ width:34px;min-width:34px;min-height:34px;max-width:34px;
+ padding:5px!important;background:#f5f8f2!important;
+ border:1px solid #d3dfd3!important;border-radius:9px!important;
+ color:#365b46!important;cursor:pointer;
+}
+body .vedini-compact-player .dock-toggle-label{display:none!important}
+body .vedini-compact-player .dock-arrow{font:600 19px/1 Georgia,serif!important}
+body .vedini-compact-player .dock-live{
+ padding:8px 12px 6px!important;background:#f2f6ef!important;
+ border-bottom:0!important;
+}
+body .vedini-compact-player .dock-live-row strong{font:600 13px/1.4 Georgia,serif!important;color:var(--p-ink)!important}
+body .vedini-compact-player .dock-progressbar{margin-top:5px!important;height:4px!important}
+body .vedini-compact-player .practice-dock-transport{
+ display:flex!important;align-items:stretch!important;justify-content:space-between!important;
+ gap:6px!important;padding:7px 10px 9px!important;
+ background:#f2f6ef!important;
+}
+body .reader-page #practice-dock .practice-dock-transport #dock-pause{display:flex!important}
+body .vedini-compact-player .practice-dock-transport button{
+ display:flex!important;flex:1 1 0!important;flex-direction:column;
+ justify-content:center!important;align-items:center!important;
+ min-width:0!important;min-height:40px!important;
+ height:40px!important;max-width:none!important;
+ gap:3px!important;padding:5px 3px!important;
+ border-radius:9px!important;border:1px solid #c8d9c8!important;
+ background:#fffefa!important;color:#355b45!important;
+ box-shadow:none!important;cursor:pointer;
+}
+body .reader-page #practice-dock .practice-dock-transport #dock-play,
+body .vidura-page #vidura-player .practice-dock-transport #vidura-play{
+ background:#315e48!important;border-color:#315e48!important;color:#fff!important;
+}
+body .vedini-compact-player .practice-dock-transport button:disabled{opacity:.43!important;cursor:not-allowed}
+body .vedini-compact-player .practice-dock-transport .dock-button-icon{font:700 16px/1 system-ui,sans-serif!important}
+body .vedini-compact-player .practice-dock-transport .dock-button-label{font:600 10px/1.1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body .vedini-compact-player .practice-dock-body{padding:0!important;background:#fffefa}
+body .vedini-compact-player .vedini-player-mode{padding:11px 12px 7px}
+body .vedini-compact-player .vedini-player-field-title{
+ display:block;margin:0 0 6px;color:#57715d;
+ font:600 11px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.035em;
+}
+body .vedini-compact-player .vedini-mode-buttons{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;
+ width:100%;padding:3px;background:#eef3eb;
+ border:1px solid #d9e4d7;border-radius:11px;
+}
+body .vedini-compact-player .vedini-mode-buttons button{
+ min-width:0;min-height:39px;padding:7px 5px;
+ border:1px solid transparent;border-radius:8px;
+ background:transparent;color:#4b6b53;box-shadow:none;
+ font:500 13px/1.4 Georgia,"Times New Roman",serif;
+ cursor:pointer;
+}
+body .vedini-compact-player .vedini-mode-buttons button[aria-pressed="true"]{
+ background:#fffefa;color:#24543c;
+ border-color:#ccd9cb;box-shadow:0 1px 4px rgba(42,71,48,.09);
+ font-weight:600;
+}
+body .vedini-compact-player .vedini-mode-buttons button:hover:not([aria-pressed="true"]){background:#e0ebde}
+body .vedini-compact-player select[hidden]{display:none!important}
+body .vedini-compact-player .vedini-player-auto-next{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ width:100%!important;margin:0!important;padding:7px 12px 10px!important;
+ min-width:0!important;color:#365d46!important;
+ font:500 12.5px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ border-bottom:1px solid #e9eee6;
+ cursor:pointer;
+}
+body .vedini-compact-player .vedini-player-auto-next input[type="checkbox"]{
+ flex:0 0 17px!important;width:17px!important;height:17px!important;
+ margin:0!important;accent-color:#356c4d;cursor:pointer;
+}
+body .vedini-compact-player .vedini-player-auto-next span{min-width:0}
+body .reader-page #practice-dock .chanting-panels{
+ padding:11px 12px 10px!important;margin:0!important;min-height:0!important;
+}
+body .reader-page #practice-dock .dock-help{display:none!important}
+body .reader-page #practice-dock .chanting-panels[data-mode="chant"] #guided-panel,
+body .reader-page #practice-dock .chanting-panels[data-mode="guided"] #practice-player{display:none!important}
+body .reader-page #practice-dock #practice-player .practice-fields,
+body .reader-page #practice-dock #guided-panel .guided-fields,
+body .vidura-page #vidura-player .vidura-player-grid{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:9px!important;align-items:end;
+ padding:0!important;margin:0!important;min-width:0!important;
+}
+body .reader-page #practice-dock #guided-panel .guided-name-setting{order:3}
+body .reader-page #practice-dock #guided-panel .guided-singer-setting{order:4}
+body .reader-page #practice-dock #practice-player .practice-fields>label,
+body .reader-page #practice-dock #guided-panel .guided-fields>label,
+body .vidura-page #vidura-player .vidura-player-grid>label{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;
+ min-width:0!important;max-width:none!important;width:100%!important;
+ margin:0!important;padding:0!important;flex:none!important;
+ font:600 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ color:#516f58!important;
+}
+body .reader-page #practice-dock #practice-player .practice-fields select,
+body .reader-page #practice-dock #guided-panel .guided-fields select,
+body .vidura-page #vidura-player .vidura-player-grid select{
+ box-sizing:border-box!important;appearance:none!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:38px!important;min-height:38px!important;
+ padding:7px 25px 7px 10px!important;
+ border:1px solid #cddbcc!important;border-radius:9px!important;
+ background-color:#fffefa!important;
+ background-image:linear-gradient(45deg,transparent 50%,#62846b 50%),linear-gradient(135deg,#62846b 50%,transparent 50%)!important;
+ background-position:calc(100% - 15px) 17px,calc(100% - 10px) 17px!important;
+ background-size:5px 5px!important;background-repeat:no-repeat!important;
+ color:#315440!important;
+ font:500 13px/1.4 Georgia,"Times New Roman",serif!important;
+ box-shadow:none!important;cursor:pointer;
+}
+body .vedini-compact-player select:disabled{opacity:.52!important;cursor:not-allowed!important;background-color:#f2f5ef!important}
+body .vedini-compact-player :is(select,button,summary,input):focus-visible{outline:2px solid #427a57!important;outline-offset:2px!important}
+body .vidura-page #vidura-player .vidura-dock-body{padding:0!important;max-height:none}
+body .vidura-page #vidura-player .vidura-player-verse{
+ display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:4px 10px;margin:8px 12px 0;padding:6px 9px!important;
+ border:1px solid #e3e9dd;background:#f8faf5!important;border-radius:8px;
+}
+body .vidura-page #vidura-player .vidura-player-verse span{font:500 10px/1.35 system-ui,sans-serif!important;color:#69806e!important}
+body .vidura-page #vidura-player .vidura-player-verse strong{font:600 12px/1.35 Georgia,serif!important;color:#345840!important}
+body .vidura-page #vidura-player .vidura-player-grid{padding:11px 12px 10px!important}
+body .vidura-page #vidura-player .vidura-speed-control .vidura-speed-controls{
+ display:flex;min-width:0;align-items:center;gap:5px;margin-top:4px;
+}
+body .vidura-page #vidura-player #vidura-speed{min-width:0;flex:1;width:100%;height:18px;accent-color:#397454;cursor:pointer}
+body .vidura-page #vidura-player #vidura-speed-value{min-width:36px;text-align:right;font:650 12px/1.4 Georgia,serif;color:#315540}
+body .vedini-compact-player .vedini-player-more{
+ margin:0!important;padding:0!important;
+ border:0!important;border-top:1px solid #e3e9e0!important;border-radius:0!important;
+ background:#fbfcf8;
+}
+body .vedini-compact-player .vedini-player-more>summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ min-height:38px;padding:9px 12px!important;list-style:none;
+ color:#3a634b!important;font:500 12px/1.4 Georgia,serif!important;
+ cursor:pointer;
+}
+body .vedini-compact-player .vedini-player-more>summary::-webkit-details-marker{display:none}
+body .vedini-compact-player .vedini-player-more>summary::after{content:"⌄";color:#53725a;font:18px/1 Georgia,serif}
+body .vedini-compact-player .vedini-player-more[open]>summary::after{content:"⌃"}
+body .vedini-compact-player .vedini-player-more>summary:hover{background:#eef4eb}
+body .vedini-compact-player .vedini-player-more-inner{padding:8px 12px 13px;border-top:1px solid #e3e9e0;background:#fffefa}
+body .reader-page #practice-dock .chant-speed-control{padding:6px 0 10px!important;font-size:12px!important}
+body .reader-page #practice-dock .reader-print{
+ display:inline-flex;min-height:34px;margin:3px 0 9px;padding:7px 11px;
+ background:#f4f8f1;border:1px solid #d5e2d4;border-radius:8px;color:#446d50;
+ font:500 12px/1.4 system-ui,sans-serif;cursor:pointer;
+}
+body .vedini-compact-player .vedini-context-help{margin:8px 0 2px!important;border-radius:9px}
+body .vedini-compact-player .vedini-context-help>summary{font-size:12px!important;padding:8px 10px!important}
+body .vedini-compact-player .dock-status,
+body .vidura-page #vidura-player .vidura-audio-state{
+ margin:0!important;padding:7px 11px!important;
+ border-top:1px solid #e0e7dd!important;
+ background:#f3f7f0!important;color:#5b705e!important;
+ font:500 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+body .vidura-page #vidura-player .vidura-player-help{margin:8px 0!important;font-size:12px!important;line-height:1.6!important}
+body .vidura-page #vidura-player .vidura-shruti-controls{margin-top:4px!important}
+@media(min-width:621px){
+ body .reader-page #practice-dock.vedini-compact-player,
+ body .vidura-page #vidura-player.vedini-compact-player{
+  top:calc(var(--vedini-site-header-height,98px) + 10px)!important;
+  max-height:calc(100dvh - var(--vedini-site-header-height,98px) - 21px)!important;
+ }
+}
+@media(max-width:620px){
+ body .reader-page #practice-dock.vedini-compact-player{
+  border-radius:14px 14px 0 0!important;z-index:90!important;
+ }
+ body .vidura-page #vidura-player.vedini-compact-player{
+  position:fixed!important;top:auto!important;bottom:0!important;
+  left:0!important;right:0!important;width:100%!important;
+  max-height:88dvh!important;z-index:90!important;
+  margin:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important;
+  border-radius:14px 14px 0 0!important;overflow-y:auto!important;
+  box-shadow:0 -6px 24px rgba(35,69,47,.16)!important;
+ }
+ body .vidura-page .vidura-workspace{padding-bottom:112px}
+ body .reader-page #practice-dock .practice-dock-transport button,
+ body .vidura-page #vidura-player .practice-dock-transport button{min-height:43px!important;height:43px!important}
+ body .reader-page #practice-dock .practice-dock-body,
+ body .vidura-page #vidura-player .vidura-dock-body{max-height:min(55dvh,460px);overflow:auto}
+ body .reader-page #practice-dock .vedini-mode-buttons button,
+ body .vidura-page #vidura-player .vedini-mode-buttons button{min-height:43px}
+ body .reader-page #practice-dock #practice-player .practice-fields select,
+ body .reader-page #practice-dock #guided-panel .guided-fields select,
+ body .vidura-page #vidura-player .vidura-player-grid select{
+  min-height:44px!important;height:44px!important;
+  font-size:16px!important;
+  background-position:calc(100% - 15px) 20px,calc(100% - 10px) 20px!important;
+ }
+ body .vedini-compact-player .vedini-player-auto-next{font-size:13px!important}
+ body .reader-page #practice-dock .practice-dock-head,
+ body .vidura-page #vidura-player .vidura-player-head{padding:6px 10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body .vedini-compact-player button,body .vedini-compact-player select{transition:none!important}
+}
