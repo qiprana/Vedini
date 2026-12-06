@@ -110,6 +110,24 @@ try{
  assert.equal(await vidura.locator(".vedini-kn-iast-switch").count(),0,"No Kannada-only switches in Devanagari view");
  console.log("PASS Viduraniti all verses, Prarthana and part meanings with in-place Kannada/IAST toggle");
  await vidura.close();
+ for(const [path,selector] of [["/lalita/","#kn"],["/vidura/","#vidura-kn"]]){
+  const mobile=await browser.newPage({viewport:{width:390,height:844}});
+  mobile.on("pageerror",e=>violations.push(path+" mobile: "+e.message));
+  try{
+   await mobile.goto(origin+path,{waitUntil:"domcontentloaded",timeout:30000});
+   await mobile.waitForFunction(()=>document.querySelector(".reader-page .verse-script, .vidura-page .vidura-script"),{timeout:65000});
+   await mobile.locator(selector).click();
+   await mobile.waitForFunction(()=>document.querySelectorAll(".vedini-kn-iast-switch").length>0,{timeout:15000});
+   const dims=await mobile.evaluate(()=>({
+    viewport:innerWidth,
+    scrollWidth:document.documentElement.scrollWidth,
+    maxSwitchWidth:Math.max(...[...document.querySelectorAll(".vedini-kn-iast-switch")].map(e=>e.getBoundingClientRect().width))
+   }));
+   assert(dims.scrollWidth<=dims.viewport+3,path+" Kannada script toggle must not cause mobile horizontal overflow: "+JSON.stringify(dims));
+   assert(dims.maxSwitchWidth<150,path+" Kannada/IAST control should remain compact");
+   console.log("PASS "+path+" mobile Kannada/IAST control fit and no horizontal scrolling");
+  }finally{await mobile.close();}
+ }
  assert.equal(violations.length,0,"Unexpected page errors: "+violations.join("; "));
  console.log("All Vedini Kannada/IAST browser checks passed.");
 }catch(error){
