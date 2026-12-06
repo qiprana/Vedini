@@ -147,3 +147,10 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){
  .vedini-home .featured-collection,.vedini-home .hero-primary,.vedini-home .hero-secondary{transition:none}
 }
+
+
+/* Clear path from featured collections into the full library. */
+.vedini-home .library-view-all{max-width:1150px;margin:18px auto 0;text-align:right}
+.vedini-home .library-view-all a{display:inline-flex;align-items:center;gap:9px;padding:9px 1px;color:#315b47;text-decoration:none;font:500 16px/1.4 Georgia,"Times New Roman",serif;border-bottom:1px solid #bc9b72}
+.vedini-home .library-view-all a:hover{border-bottom-color:#284b3b;color:#254936}
+@media(max-width:700px){.vedini-home .library-view-all{text-align:center}}
