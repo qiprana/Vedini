@@ -3,6 +3,8 @@
     "id": "lalita-dhyana-01",
     "section": "dhyana",
     "verse_number": 1,
+    "title": "The Crimson Divine Mother",
+    "tags": ["Dhyāna","Divine Form","Meditation"],
     "reading": {
       "devanagari": [
         "सिन्दूरारुण-विग्रहां त्रिनयनां माणिक्य-मौलि-स्फुरत्",
@@ -39,6 +41,8 @@
     "id": "lalita-dhyana-02",
     "section": "dhyana",
     "verse_number": 2,
+    "title": "Compassionate Bhavānī and Her Sacred Emblems",
+    "tags": ["Dhyāna","Compassion","Meditation"],
     "reading": {
       "devanagari": [
         "अरुणां करुणा-तरङ्गिताक्षीं",
@@ -75,6 +79,8 @@
     "id": "lalita-dhyana-03",
     "section": "dhyana",
     "verse_number": 3,
+    "title": "Lotus-Seated Goddess of Wisdom and Peace",
+    "tags": ["Dhyāna","Wisdom","Divine Form"],
     "reading": {
       "devanagari": [
         "ध्यायेत् पद्मासनस्थां विकसित-वदनां पद्मपत्रायताक्षीं",
@@ -111,6 +117,8 @@
     "id": "lalita-dhyana-04",
     "section": "dhyana",
     "verse_number": 4,
+    "title": "The Hibiscus-Red Mother in Mantra Meditation",
+    "tags": ["Dhyāna","Mantra","Meditation"],
     "reading": {
       "devanagari": [
         "सकुङ्कुम-विलेपनाम् अलिक-चुम्बि-कस्तूरिकां",
