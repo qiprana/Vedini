@@ -204,3 +204,89 @@ body .page .vedini-collection-hero.vedini-lalita-hero .vedini-lalita-intro em {
     line-height:1.72!important;
   }
 }
+
+/* Viduraniti follows Lalita's full-width editorial hero.
+   Preserve the existing Viduraniti description; no subtitle or dropdown.
+   Scoped to Viduraniti only; Lalita and Namavali remain unchanged. */
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero {
+  position:relative!important;
+  isolation:isolate!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0 calc(0px - clamp(18px,3.4vw,48px)) 19px!important;
+  padding:clamp(29px,4vw,48px) clamp(20px,5vw,65px) clamp(30px,3.8vw,45px)!important;
+  background:
+    linear-gradient(95deg,rgba(248,246,236,.22),rgba(238,246,237,.40)),
+    linear-gradient(150deg,#e2ecdf 0%,#f7eedb 33%,#faf8ee 61%,#d7e8dd 100%)!important;
+  border:0!important;
+  border-bottom:1px solid rgba(177,140,90,.23)!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
+  text-align:center!important;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero::after {
+  content:"";
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(circle at 16% 98%,rgba(207,173,108,.20),transparent 28%),
+    radial-gradient(circle at 88% 85%,rgba(100,156,116,.13),transparent 29%);
+  pointer-events:none;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero > * {
+  position:relative;z-index:1;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero > .top {
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero h1 {
+  max-width:100%!important;
+  margin:0 auto 5px!important;
+  font-family:Georgia,"Iowan Old Style","Baskerville",serif!important;
+  font-size:clamp(39px,5vw,64px)!important;
+  font-weight:500!important;
+  font-style:italic!important;
+  line-height:1.11!important;
+  letter-spacing:-.025em!important;
+  color:#2c5542!important;
+  text-align:center!important;
+  text-wrap:balance;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero .vedini-vidura-intro {
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:800px!important;
+  margin:15px auto 0!important;
+  padding:0!important;
+  color:#405b4d!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(16px,1.27vw,18px)!important;
+  font-style:normal!important;
+  font-weight:400!important;
+  line-height:1.72!important;
+  letter-spacing:0!important;
+  text-align:center!important;
+  text-wrap:pretty;
+}
+body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero .vedini-vidura-intro em {
+  font-style:italic!important;font-weight:400!important;
+}
+@media(max-width:700px) {
+  body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero {
+    margin-bottom:13px!important;
+    padding:32px 18px 30px!important;
+  }
+  body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero h1 {
+    font-size:clamp(33px,8.1vw,43px)!important;
+    line-height:1.13!important;
+  }
+  body .page .vidura-intro.vedini-reader-intro.vedini-collection-hero.vedini-vidura-hero .vedini-vidura-intro {
+    max-width:600px!important;
+    margin-top:13px!important;
+    font-size:16px!important;
+    line-height:1.72!important;
+  }
+}
