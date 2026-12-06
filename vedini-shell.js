@@ -2,9 +2,79 @@
    No collection-specific controls or audio state are modified here. */
 (function(){
  "use strict";
+ function initLibraryMenu(header){
+  const nav=header.querySelector(".site-tabs");
+  const library=Array.from(nav?.querySelectorAll("a.site-tab")||[]).find(link=>{
+   try{return new URL(link.href).pathname.endsWith("/library.html");}catch(_){return false;}
+  });
+  if(!library||library.parentElement.classList.contains("vedini-library-nav"))return;
+  const holder=document.createElement("div");
+  holder.className="vedini-library-nav";
+  const parent=library.parentNode;
+  parent.insertBefore(holder,library);
+  holder.append(library);
+  const button=document.createElement("button");
+  button.type="button";
+  button.className="vedini-library-toggle";
+  button.textContent="⌄";
+  button.setAttribute("aria-label","Show available Vedini chantings");
+  button.setAttribute("aria-expanded","false");
+  button.setAttribute("aria-controls","vedini-library-options");
+  const panel=document.createElement("div");
+  panel.id="vedini-library-options";
+  panel.className="vedini-library-menu";
+  panel.setAttribute("aria-label","Available Vedini collections");
+  const heading=document.createElement("span");
+  heading.className="vedini-library-menu-heading";
+  heading.textContent="Available chantings";
+  panel.append(heading);
+  // Only published collections belong in this quick-access menu.
+  const collections=[
+   ["Lalitā Sahasranāma","lalita/index.html"],
+   ["Viduranītiḥ","vidura/index.html"]
+  ];
+  for(const [label,path] of collections){
+   const link=document.createElement("a");
+   link.href=new URL(path,library.href).href;
+   link.textContent=label;
+   link.className="vedini-library-menu-link";
+   if(location.pathname.includes(path.slice(0,path.indexOf("/"))+"/")){
+    link.setAttribute("aria-current","page");
+   }
+   panel.append(link);
+  }
+  const all=document.createElement("a");
+  all.href=library.href;
+  all.className="vedini-library-menu-all";
+  all.textContent="Browse all collections";
+  panel.append(all);
+  holder.append(button,panel);
+  function setOpen(open){
+   holder.classList.toggle("is-open",open);
+   button.setAttribute("aria-expanded",String(open));
+  }
+  holder.addEventListener("pointerenter",event=>{
+   if(event.pointerType==="mouse")setOpen(true);
+  });
+  holder.addEventListener("pointerleave",event=>{
+   if(event.pointerType==="mouse"&&!holder.contains(document.activeElement))setOpen(false);
+  });
+  holder.addEventListener("focusin",()=>setOpen(true));
+  holder.addEventListener("focusout",event=>{
+   if(!holder.contains(event.relatedTarget))setOpen(false);
+  });
+  button.addEventListener("click",()=>setOpen(!holder.classList.contains("is-open")));
+  holder.addEventListener("keydown",event=>{
+   if(event.key==="Escape"){setOpen(false);button.focus();event.preventDefault();}
+  });
+  document.addEventListener("pointerdown",event=>{
+   if(!holder.contains(event.target))setOpen(false);
+  });
+ }
  function init(){
   const header=document.querySelector(".page > .vedini-site-header");
   if(!header)return;
+  initLibraryMenu(header);
   const root=document.documentElement;
   let ticking=false;
   function measure(){
