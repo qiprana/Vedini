@@ -66,3 +66,30 @@
   gap:6px!important;
  }
 }
+
+
+/* Romanized Kannada is read with a Latin text face; this does not alter
+   the original Kannada script typography when the switch is off. */
+.reader-page.vedini-roman-view .name-significance .deeper-reading,
+.reader-page.vedini-roman-view .name-significance .deeper-reading p,
+.reader-page.vedini-roman-view .verse-meaning-copy,
+.reader-page.vedini-roman-view .verse-meaning-copy p,
+.reader-page.vedini-roman-view .full-simple p,
+.reader-page.vedini-roman-view .full-deep p,
+.reader-page.vedini-roman-view .dhyana-phrase-section .phrase-simple-meaning,
+.vidura-page.vedini-roman-view .vidura-meaning,
+.vidura-page.vedini-roman-view .vidura-details-body p,
+.vidura-page.vedini-roman-view .vidura-part-meaning-body .vidura-part-gloss{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(15px,1.4vw,18px)!important;
+ line-height:1.75!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+}
+.reader-page.vedini-roman-view .name-essence,
+.reader-page.vedini-roman-view .word-translation,
+.vidura-page.vedini-roman-view .vidura-part-word-grid .vidura-part-word>span:last-child{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(14px,1.3vw,17px)!important;
+ line-height:1.65!important;font-weight:400!important;
+}
