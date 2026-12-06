@@ -589,3 +589,45 @@ body main.page.reader-page #reader .verse-script.kannada{
   line-height:1.82!important;
  }
 }
+
+/* Reader headers: full-width opaque sticky surface integrated with the hero.
+   The old inset, translucent floating rectangle visibly covered the
+   introductory text during scrolling. Keep site navigation and dropdowns. */
+body main.page.reader-page,
+body main.page.vidura-page,
+body main.page.names-reference{
+ --vedini-reader-gutter:clamp(18px,3.4vw,48px);
+}
+body main.page.reader-page > .vedini-site-header,
+body main.page.vidura-page > .vedini-site-header,
+body main.page.names-reference > .vedini-site-header{
+ box-sizing:border-box!important;
+ width:calc(100% + 2 * var(--vedini-reader-gutter))!important;
+ max-width:none!important;
+ min-height:84px!important;
+ margin:0 calc(-1 * var(--vedini-reader-gutter)) 17px!important;
+ padding:12px var(--vedini-reader-gutter)!important;
+ background:#fdfbf7!important;
+ border:0!important;border-bottom:1px solid #dce5d9!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ position:sticky!important;top:0!important;z-index:125!important;
+}
+body main.page.reader-page > .vedini-site-header.vedini-scrolled,
+body main.page.vidura-page > .vedini-site-header.vedini-scrolled,
+body main.page.names-reference > .vedini-site-header.vedini-scrolled{
+ background:#fdfbf7!important;
+ box-shadow:0 3px 12px rgba(31,71,46,.065)!important;
+}
+@media(max-width:700px){
+ body main.page.reader-page,
+ body main.page.vidura-page,
+ body main.page.names-reference{--vedini-reader-gutter:14px}
+ body main.page.reader-page > .vedini-site-header,
+ body main.page.vidura-page > .vedini-site-header,
+ body main.page.names-reference > .vedini-site-header{
+  padding:10px var(--vedini-reader-gutter)!important;
+  margin-bottom:12px!important;
+ }
+}
