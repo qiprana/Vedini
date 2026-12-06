@@ -13,6 +13,7 @@ PAGES = (
     "acknowledgements.html",
     "contact.html",
     "lalita/index.html",
+    "lalita/names.html",
     "vidura/index.html",
 )
 READERS = {
@@ -27,7 +28,6 @@ READERS = {
             "guided-voice", "chant-speed", "practice-audio",
             "lalita-player-from", "lalita-player-to",
             "lalita-player-repeat", "lalita-player-recording",
-            "divine-names-panel", "divine-names-rows",
         ),
     },
     "vidura/index.html": {
@@ -107,13 +107,17 @@ for path in PAGES:
             assert "vedini-engine-controls" in p.classes, "Missing hidden audio-engine wrapper"
             assert "vedini-unified-fields" in p.classes, "Missing single mode-independent field grid"
             assert "reader-print" not in p.ids, "Print Reading must be removed"
-            assert any("divine-names-view.css" in x for x in p.links), "Integrated Divine Names styles missing"
+            assert "divine-names-panel" not in p.ids, "Separate Divine Names must not be embedded in study"
+            assert {"./index.html?mode=study", "./chant.html", "./names.html"}.issubset(set(p.links)), "All three reading views must be linked"
     print(f"PASS {path}")
 
 legacy_names=(ROOT / "lalita/names.html").read_text(encoding="utf-8")
-assert 'index.html#divine-names' in legacy_names, "Legacy Divine Names link must lead into the reader"
-assert 'Audio coming soon' not in legacy_names, "Disconnected audio placeholder must be removed"
-print("PASS integrated Divine Names redirect")
+assert 'id="name-rows"' in legacy_names, "Original 1000-name Divine Names table must be restored"
+assert 'href="./chant.html"' in legacy_names, "Divine Names must link to Full Chanting"
+assert 'http-equiv="refresh"' not in legacy_names, "Divine Names must not redirect"
+chant=(ROOT / "lalita/chant.html").read_text(encoding="utf-8")
+assert 'index.html?mode=full' in chant, "Full Chanting URL must still open the full reader mode"
+print("PASS separate Divine Names and Full Chanting routes")
 styles = (ROOT / "vedini-identity.css").read_text(encoding="utf-8")
 assert re.search(r"\.vedini-site-header[\s\S]*?position:sticky", styles), "Global sticky header missing"
 for script in ("vedini-shell.js", "vedini-player.css"):
