@@ -9,6 +9,7 @@
 
 <link rel="icon" href="../assets/vedini-emblem.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../vedini-identity.css?v=20261206-unified-nav-v4">
+<link rel="stylesheet" href="../vedini-verse-navigation.css?v=20261206-titled-nav-v1">
 <link rel="stylesheet" href="../vedini-collection-hero.css?v=20261206-innerdivine-hero-v3">
 <link rel="stylesheet" href="../vedini-kannada-iast.css?v=20261206-sanskrit-v2">
 <link rel="stylesheet" href="../vedini-player.css?v=20261206-dhyana-v1">
@@ -161,10 +162,10 @@
       </div>
       <div class="verse-swipe-strip">
         <button type="button" id="verse-previous" class="verse-step" aria-label="Previous śloka">‹</button>
-        <div id="verse-rail" class="verse-rail" role="group" aria-label="Select a śloka to read"></div>
+        <label class="vedini-verse-dropdown"><span class="visually-hidden">Choose a Dhyāna or śloka by its title</span><select id="verse-selector" aria-label="Go to Dhyāna or śloka by number and title"></select></label>
+        <div id="verse-rail" class="verse-rail" role="group" aria-label="Select a śloka to read" hidden></div>
         <button type="button" id="verse-next" class="verse-step" aria-label="Next śloka">›</button>
       </div>
-      <label class="visually-hidden">Choose a Dhyāna or śloka<select id="verse-selector" aria-label="Choose a Dhyāna or śloka"></select></label>
       <span id="verse-position" class="visually-hidden" aria-live="polite">Śloka 1 of 183</span>
     </nav>
     <div class="notice" id="result-note" role="status" aria-live="polite"></div>
@@ -204,5 +205,5 @@
 <script src="./sticky-reader-nav.js?v=20261028-sticky-player-v2"></script>
 <script src="./practice-dock-controls.js?v=20261028-sticky-player-v2"></script>
 <script src="./language-preference.js?v=1"></script>
-<script src="../app.js?v=20261206-dhyana-v1"></script>
+<script src="../app.js?v=20261206-titled-nav-v1"></script>
 </body></html>
