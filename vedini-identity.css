@@ -362,9 +362,7 @@ body .page .vedini-site-header .vedini-library-menu{
  background:#fffefa;box-shadow:0 14px 36px rgba(35,66,48,.15);
  text-align:left;z-index:250;
 }
-body .page .vedini-site-header .vedini-library-nav.is-open .vedini-library-menu,
-body .page .vedini-site-header .vedini-library-nav:hover .vedini-library-menu,
-body .page .vedini-site-header .vedini-library-nav:focus-within .vedini-library-menu{
+body .page .vedini-site-header .vedini-library-nav.is-open .vedini-library-menu{
  display:grid;gap:3px;
 }
 body .page .vedini-site-header .vedini-library-menu-heading{
