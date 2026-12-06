@@ -125,3 +125,63 @@
  font-size:clamp(14px,1.3vw,17px)!important;
  line-height:1.65!important;font-weight:400!important;
 }
+
+
+/* Kannada has an optional Roman-reading switch; English does not.
+   The IAST button is deliberately nested beside the language dropdown. */
+.reader-page .vedini-reading-controls,
+.vidura-page .vedini-reading-controls{
+ display:inline-flex!important;flex:none!important;
+ gap:6px!important;align-items:center!important;
+ min-width:0!important;max-width:100%!important;
+}
+.reader-page .vedini-reading-controls .vedini-compact-script-picker,
+.vidura-page .vedini-reading-controls .vedini-compact-script-picker{
+ flex:0 0 auto!important;
+}
+.reader-page .vedini-reading-controls .vedini-roman-toggle,
+.vidura-page .vedini-reading-controls .vedini-roman-toggle{
+ display:inline-flex!important;flex:0 0 auto!important;
+ align-items:center!important;justify-content:center!important;
+ min-width:45px!important;min-height:32px!important;
+ padding:6px 9px!important;margin:0!important;
+ border:1px solid #cfdece!important;border-radius:9px!important;
+ background:#f7faf4!important;color:#4d6b55!important;
+ font:600 12px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ letter-spacing:0!important;box-shadow:none!important;cursor:pointer!important;
+}
+.reader-page .vedini-reading-controls .vedini-roman-toggle[hidden],
+.vidura-page .vedini-reading-controls .vedini-roman-toggle[hidden]{
+ display:none!important;
+}
+.reader-page .vedini-reading-controls .vedini-roman-toggle[aria-pressed="true"],
+.vidura-page .vedini-reading-controls .vedini-roman-toggle[aria-pressed="true"]{
+ background:#315d47!important;border-color:#315d47!important;color:#fff!important;
+}
+.reader-page .vedini-reading-controls .vedini-roman-toggle:focus-visible,
+.vidura-page .vedini-reading-controls .vedini-roman-toggle:focus-visible{
+ outline:2px solid #467b59!important;outline-offset:2px!important;
+}
+.vidura-page .vidura-toolbar .vedini-reading-controls{order:1!important;}
+.names-reference.vedini-roman-view .name-ref-table .namavali-dev{display:none!important}
+.names-reference.vedini-roman-view .name-ref-table .namavali-iast{
+ display:block!important;font:600 17px/1.55 Georgia,"Times New Roman",serif!important;
+ color:#2c5842!important;margin:0!important;
+}
+.names-reference .name-ref-table .namavali-iast{overflow-wrap:anywhere}
+.names-reference .name-ref-table tbody td:nth-child(3){
+ overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+ .reader-page .vedini-reading-controls,
+ .vidura-page .vedini-reading-controls{gap:3px!important}
+ .reader-page .vedini-reading-controls .vedini-roman-toggle,
+ .vidura-page .vedini-reading-controls .vedini-roman-toggle{
+  min-width:41px!important;min-height:31px!important;
+  padding:6px 6px!important;font-size:11px!important;
+ }
+ .reader-page .vedini-reading-controls .vedini-compact-script-picker,
+ .vidura-page .vedini-reading-controls .vedini-compact-script-picker{
+  min-width:106px!important;max-width:126px!important;
+ }
+}
