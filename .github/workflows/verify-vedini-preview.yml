@@ -6,6 +6,11 @@ on:
   pull_request:
     paths:
       - 'app.js'
+      - 'vedini-collection-switch.js'
+      - 'scripts/check_vedini_collection_nav.py'
+      - 'lalita/index.html'
+      - 'lalita/names.html'
+      - 'vidura/index.html'
       - 'lalita-source-review.js'
       - 'data/lalita/verses/**'
       - 'data/lalita/packs/**'
@@ -20,5 +25,8 @@ jobs:
         run: |
           node --check app.js
           node --check lalita-source-review.js
+          node --check vedini-collection-switch.js
+      - name: Verify shared collection navigation
+        run: python3 scripts/check_vedini_collection_nav.py
       - name: Validate Lalita verse packs match sources
         run: python3 scripts/build_lalita_verse_packs.py --check
