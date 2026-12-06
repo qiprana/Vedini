@@ -1,0 +1,24 @@
+name: Verify Vedini preview
+on:
+  push:
+    branches:
+      - design/vedini-refresh-preview
+  pull_request:
+    paths:
+      - 'app.js'
+      - 'lalita-source-review.js'
+      - 'data/lalita/verses/**'
+      - 'data/lalita/packs/**'
+      - 'scripts/build_lalita_verse_packs.py'
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check lalita-source-review.js
+      - name: Validate Lalita verse packs match sources
+        run: python3 scripts/build_lalita_verse_packs.py --check
