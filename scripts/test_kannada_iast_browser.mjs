@@ -27,7 +27,9 @@ try{
  await page.locator("#kn").click();
  const sig=".reader-page .name-significance";
  await confirmControl(page,sig);
- await page.locator(sig).first().locator("summary").click();
+ // Each divine name has its own existing collapsed study disclosure.
+ await page.locator("details.name-details").first().locator(":scope > summary").click();
+ await page.locator(sig).first().locator(":scope > summary").click();
  const panel=page.locator(sig).first();
  const original=await panel.locator(".deeper-reading").textContent();
  assert(hasKannada(original),"The meaning/significance source should be Kannada script");
