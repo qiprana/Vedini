@@ -329,3 +329,86 @@ body .page .vidura-intro.vedini-reader-intro .about-lalita-body{font:15px/1.75 G
 @media(prefers-reduced-motion:reduce){
   body .page .vedini-site-header{transition:none}
 }
+
+
+/* Shared Library hover/focus/touch dropdown. All pages use the same shell. */
+body .page .vedini-site-header{overflow:visible!important}
+body .page .vedini-site-header .site-tabs{overflow:visible!important;align-items:center}
+body .page .vedini-site-header .vedini-library-nav{
+ position:relative;display:inline-flex;align-items:center;gap:1px;
+ flex:none;min-width:0;z-index:180;
+}
+body .page .vedini-site-header .vedini-library-nav .site-tab{
+ flex:none!important;min-height:46px;
+}
+body .page .vedini-site-header .vedini-library-toggle{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:2px 4px 6px;min-height:40px;min-width:24px;
+ border:0;border-radius:8px;background:transparent;
+ color:#566f5d;box-shadow:none;
+ font:500 20px/1 Georgia,serif;cursor:pointer;
+}
+body .page .vedini-site-header .vedini-library-toggle:hover,
+body .page .vedini-site-header .vedini-library-toggle[aria-expanded="true"]{
+ background:#ebf2ea;color:#285a41;
+}
+body .page .vedini-site-header .vedini-library-toggle:focus-visible{
+ outline:2px solid #3b7754;outline-offset:2px;
+}
+body .page .vedini-site-header .vedini-library-menu{
+ display:none;position:absolute;
+ top:calc(100% + 2px);right:-12px;width:min(310px,calc(100vw - 28px));
+ padding:10px;border:1px solid #d5e1d3;border-radius:15px;
+ background:#fffefa;box-shadow:0 14px 36px rgba(35,66,48,.15);
+ text-align:left;z-index:250;
+}
+body .page .vedini-site-header .vedini-library-nav.is-open .vedini-library-menu,
+body .page .vedini-site-header .vedini-library-nav:hover .vedini-library-menu,
+body .page .vedini-site-header .vedini-library-nav:focus-within .vedini-library-menu{
+ display:grid;gap:3px;
+}
+body .page .vedini-site-header .vedini-library-menu-heading{
+ display:block;padding:8px 10px 6px;color:#8c765b;
+ font:650 10px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.13em;text-transform:uppercase;
+}
+body .page .vedini-site-header .vedini-library-menu a{
+ display:block;min-height:42px;padding:11px 12px;
+ border:0;border-radius:9px;background:transparent;
+ color:#355741;text-decoration:none;
+ font:400 16px/1.35 Georgia,"Times New Roman",serif;
+ white-space:normal;
+}
+body .page .vedini-site-header .vedini-library-menu a:hover,
+body .page .vedini-site-header .vedini-library-menu a:focus-visible{
+ background:#edf4eb;color:#24523b;
+}
+body .page .vedini-site-header .vedini-library-menu a[aria-current="page"]{font-weight:650}
+body .page .vedini-site-header .vedini-library-menu a.vedini-library-menu-all{
+ margin-top:5px;border-top:1px solid #e4ebe2;border-radius:0;
+ color:#677d69;font:550 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media(max-width:1000px){
+ body .page .vedini-site-header .site-tabs{
+  flex:1 1 100%!important;
+  width:100%!important;max-width:100%!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:8px clamp(13px,3vw,25px)!important;
+  overflow:visible!important;
+  padding:0!important;
+ }
+ body .page .vedini-site-header .vedini-library-menu{
+  left:0;right:auto;
+ }
+}
+@media(max-width:700px){
+ body .page .vedini-site-header .site-tabs{
+  gap:5px clamp(10px,2.3vw,16px)!important;
+ }
+ body .page .vedini-site-header .site-tab{
+  font-size:15.5px!important;min-height:42px!important;
+ }
+ body .page .vedini-site-header .vedini-library-nav .site-tab{min-height:42px!important}
+ body .page .vedini-site-header .vedini-library-toggle{min-height:38px}
+}
