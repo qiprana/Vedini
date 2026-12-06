@@ -104,7 +104,7 @@ for path in PAGES:
     print(f"PASS {path}")
 
 styles = (ROOT / "vedini-identity.css").read_text(encoding="utf-8")
-assert re.search(r"\\.vedini-site-header[\\s\\S]*?position:sticky", styles), "Global sticky header missing"
+assert re.search(r"\.vedini-site-header[\s\S]*?position:sticky", styles), "Global sticky header missing"
 for script in ("vedini-shell.js", "vedini-player.css"):
     assert (ROOT / script).exists(), f"Missing {script}"
 assert not (ROOT / "vedini-collection-switch.js").exists(), "Rejected switcher still tracked"
