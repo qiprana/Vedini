@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="../vedini-kannada-iast.css?v=20261206-sanskrit-v2&amp;vidura-layout=2">
 <link rel="stylesheet" href="../vedini-player.css?v=20261205-compact-v1">
 <link rel="stylesheet" href="../vedini-verse-navigation.css?v=20261206-vidura-unified-v2">
+<link rel="stylesheet" href="../vedini-vidura-study.css?v=20261206-view-modes-v1">
   <script defer src="../vedini-shell.js?v=20261206-menu-tap-v3"></script>
 <script defer src="../vedini-kannada-iast.js?v=20261206-sanskrit-v2"></script>
 </head>
@@ -97,7 +98,7 @@
     <audio id="vidura-audio" preload="none"></audio>
   </aside>
   <div class="vidura-study-main study-main-content">
-    <div class="vidura-toolbar vidura-reader-toolbar"><div class="vidura-toggle" aria-label="Reading script"><button type="button" class="chosen" id="vidura-dev" data-script="dev" aria-pressed="true">देवनागरी</button><button type="button" id="vidura-kn" data-script="kn" aria-pressed="false">ಕನ್ನಡ</button></div><label class="vidura-search">Search<input type="search" id="vidura-search" placeholder="Search verse or meaning…"></label></div>
+    <div class="vidura-toolbar vidura-reader-toolbar"><nav class="lalita-view-switcher vidura-view-switcher" aria-label="Viduranīti reading modes"><a href="./index.html?mode=study" data-vidura-view="study" aria-current="page">Study ślokas</a><a href="./chant.html" data-vidura-view="full">Full Chanting</a></nav><div class="vidura-toggle" aria-label="Reading script"><button type="button" class="chosen" id="vidura-dev" data-script="dev" aria-pressed="true">देवनागरी</button><button type="button" id="vidura-kn" data-script="kn" aria-pressed="false">ಕನ್ನಡ</button></div><label class="vidura-search">Search<input type="search" id="vidura-search" placeholder="Search verse or meaning…"></label></div>
     <!-- The single interactive portion player is moved beside the selected śloka by vidura.js.
          Keeping one element prevents duplicate audio players and repeat controls. -->
     <div class="vidura-practice-parking" hidden>
@@ -109,6 +110,7 @@
       <button type="button" id="vidura-next-verse" class="verse-step" aria-label="Next śloka">›</button>
       <span id="vidura-verse-position" class="visually-hidden" aria-live="polite">Prārthanā 1 · 1 of 27</span>
     </nav>
+    <p id="vidura-full-note" class="vidura-full-note" hidden>All 27 passages are available to read in sequence. Choose a range in the Chanting Player to listen continuously; unavailable recordings will be skipped.</p>
     <div id="vidura-verses" aria-live="polite"><p>Loading ślokas…</p></div>
   </div>
 </section>
@@ -119,4 +121,4 @@
   <a href="../acknowledgements.html">Acknowledgements</a> &nbsp;·&nbsp;
   <a href="../contact.html">Contact</a>
   <p>Vedini · Aatmik Joy · Exploring the Joy of Being</p>
-</footer></main><script src="./shruti.js" defer></script><script src="./vidura.js?v=20261205-compact-v1" defer></script></body></html>
+</footer></main><script src="./shruti.js" defer></script><script src="./vidura.js?v=20261206-vidura-reading-v1" defer></script></body></html>

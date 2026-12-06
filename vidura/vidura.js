@@ -10,35 +10,79 @@ const play=document.getElementById('vidura-play'),pause=document.getElementById(
 const dock=document.getElementById('vidura-player'),workspace=document.getElementById('vidura-workspace'),dockToggle=document.getElementById('vidura-dock-toggle');
 const stateLabel=document.getElementById('vidura-audio-state'),search=document.getElementById('vidura-search');
 const verseIndex=document.getElementById('vidura-verse-index');
+const readerToolbar=document.querySelector(".vidura-reader-toolbar");
+let readerView=new URLSearchParams(location.search).get("mode")==="full"?"full":"study";
 const state={partSequenceActive:false,scrollTarget:null,lastHighlightedPart:-1,verses:[],script:'dev',audioReady:false,fullReady:false,raf:0,objectId:0,token:0,part:0,playParts:[],sequence:[],queueIndex:0,fullRepeatsLeft:0};
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function highlight(text,term){const s=String(text??'');if(!term)return escapeHtml(s);const i=s.toLocaleLowerCase().indexOf(term.toLocaleLowerCase());if(i<0)return escapeHtml(s);return escapeHtml(s.slice(0,i))+'<mark>'+escapeHtml(s.slice(i,i+term.length))+'</mark>'+escapeHtml(s.slice(i+term.length));}
-function render(){const term=search.value.trim();root.innerHTML='';updateIndexSelection();
-for(const v of state.verses){if(String(v.verse_number)!==verseSelect.value)continue;const searchable=[v.theme,...Object.values(v.reading).flat(),...Object.values(v.meaning),...Object.values(v.deeper_meaning),...v.word_by_word.flatMap(w=>Object.values(w)),...v.practice.flatMap(p=>Object.values(p))].join(' ').toLocaleLowerCase();/* Search selects its matching verse; the view always shows one śloka. */
-const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
-const language=state.script==='kn'?'kn':'en';
-const selected=String(v.verse_number)===verseSelect.value;const label=verseLabel(v);
-const inlineRows=v.practice.map((p,i)=>'<div class="vidura-inline-preview-row" data-verse="'+v.verse_number+'" data-preview-part="'+i+'"><span class="vidura-inline-number">'+(i+1)+'</span><span class="vidura-inline-preview-copy"><b>'+highlight(p[state.script],term)+'</b><small>'+highlight(p.iast,term)+'</small></span><button type="button" data-select-part="'+i+'" aria-label="Play śloka '+v.verse_number+' part '+(i+1)+'" '+(v.verse_number===19?'disabled':'')+'>▶</button></div>').join('');
-const card=document.createElement('article');card.className='vidura-card';card.id='vidura-verse-'+v.verse_number;card.innerHTML=(v.isPrayer&&v.prayerNumber===1?'<div class="vidura-section-invocation"><div lang="sa">॥ प्रार्थना ॥</div><div class="vidura-invocation-iast">|| prārthanā ||</div></div>':v.verse_number===1?'<div class="vidura-section-invocation"><div lang="sa">॥ अथ विदुरनीतिः ॥</div><div class="vidura-invocation-iast">|| atha viduranītiḥ ||</div></div>':'')+'<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2><div class="vidura-card-actions"><button type="button" data-play-verse="'+v.verse_number+'">♫ Chanting</button><button type="button" data-play-all-parts="'+v.verse_number+'">▶ Play all parts</button><button type="button" data-stop-verse="'+v.verse_number+'" disabled>■ Stop</button></div></div>'+
-'<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p></div>'+
-'<div class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>Chanting portions</strong><span>'+v.practice.length+' parts</span></div><p class="vidura-inline-chant-help">Play each phrase; the player’s Repeat setting applies.</p><div class="vidura-inline-chant-placeholder">'+(selected?'':inlineRows)+'</div></div></div><div class="vidura-inline-meaning"><h3>'+(state.script==='kn'?'ಸರಳ ಅರ್ಥ':'Overall meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p>'+
-'<details class="vidura-details"><summary>'+(state.script==='kn'?'ವಿಸ್ತೃತ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></div>'+
 
-'';
-card.querySelector('[data-play-verse]').addEventListener('click',async()=>{verseSelect.value=String(v.verse_number);await selectRecording();await startAudio();});
-card.querySelector('[data-play-all-parts]').addEventListener('click',async()=>{if(state.partSequenceActive){stopAudio();return;}verseSelect.value=String(v.verse_number);await selectRecording();await startAudio(undefined,false,true);});
-card.querySelector('[data-stop-verse]').addEventListener('click',stopAudio);
-card.querySelectorAll('[data-select-part]').forEach(b=>b.addEventListener('click',async()=>{const i=Number(b.dataset.selectPart);verseSelect.value=String(v.verse_number);render();await selectRecording();await startAudio(i);}));
-card.querySelector('[data-chant-slot]').addEventListener('click',e=>{if(e.target.closest('button,input,label'))return;if(String(v.verse_number)===verseSelect.value)return;verseSelect.value=String(v.verse_number);render();selectRecording();});
-root.appendChild(card);}
-mountPartPicker();
-if(!root.children.length)root.innerHTML='<p class="vidura-foot">No matching ślokas.</p>';
-window.VediniKannadaIAST?.enhance();
+function invocation(v){
+ if(v.isPrayer&&v.prayerNumber===1)return '<div class="vidura-section-invocation"><div lang="sa">॥ प्रार्थना ॥</div><div class="vidura-invocation-iast">|| prārthanā ||</div></div>';
+ if(v.verse_number===1)return '<div class="vidura-section-invocation"><div lang="sa">॥ अथ विदुरनीतिः ॥</div><div class="vidura-invocation-iast">|| atha viduranītiḥ ||</div></div>';
+ return '';
+}
+function fullCard(v,term){
+ const language=state.script==='kn'?'kn':'en';
+ const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');
+ const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
+ const label=verseLabel(v);
+ return '<article class="vidura-card vidura-full-card" id="vidura-verse-'+v.verse_number+'">'+invocation(v)+
+ '<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2><button type="button" class="vidura-start-here" data-vidura-start="'+v.verse_number+'" aria-label="Start chanting at '+escapeHtml(label)+'">Start here</button></div>'+
+ '<div class="vidura-full-reading"><div class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</div><div class="vidura-iast">'+iast+'</div></div>'+
+ '<section class="vidura-full-meaning"><h3>'+(language==='kn'?'ಸರಳ ಅರ್ಥ':'Simple meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p></section>'+
+ '<details class="vidura-details vidura-full-deeper" data-detail-id="vidura-deep-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ':'Deeper meaning')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></article>';
+}
+function render(){
+ const term=search.value.trim();
+ const opened=new Set(Array.from(root.querySelectorAll('details[data-detail-id][open]')).map(d=>d.dataset.detailId));
+ root.innerHTML='';
+ updateIndexSelection();
+ const full=readerView==='full';
+ root.classList.toggle('vidura-full-list',full);
+ root.setAttribute('aria-live',full?'off':'polite');
+ workspace.classList.toggle('vidura-reading-full',full);
+ const note=document.getElementById('vidura-full-note');
+ if(note)note.hidden=!full;
+ document.querySelectorAll('[data-vidura-view]').forEach(link=>{
+  if(link.dataset.viduraView===readerView)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ if(full){
+  root.innerHTML=state.verses.map(v=>fullCard(v,term)).join('');
+  root.querySelectorAll('[data-vidura-start]').forEach(button=>button.addEventListener('click',()=>{
+   const chosen=button.dataset.viduraStart;
+   rangeFrom.value=chosen;
+   if(Number(rangeTo.value)<Number(chosen))rangeTo.value=chosen;
+   beginRange();
+  }));
+ }else{
+  const v=verse();
+  if(v){
+   const language=state.script==='kn'?'kn':'en';
+   const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');
+   const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
+   const label=verseLabel(v);
+   const card=document.createElement('article');
+   card.className='vidura-card vidura-study-card';
+   card.id='vidura-verse-'+v.verse_number;
+   card.innerHTML=invocation(v)+
+    '<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2></div>'+
+    '<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p></div>'+
+    '<section class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>'+(language==='kn'?'ಪದಗುಚ್ಛದ ಅರ್ಥ':'Phrase-by-phrase')+'</strong><span>'+v.practice.length+' '+(language==='kn'?'ಭಾಗಗಳು':'phrases')+'</span></div></section></div>'+
+    '<section class="vidura-inline-meaning"><h3>'+(language==='kn'?'ಸರಳ ಅರ್ಥ':'Overall meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p>'+
+    '<details class="vidura-details" data-detail-id="vidura-meaning-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></section>';
+   root.appendChild(card);
+   mountPartPicker();
+  }
+ }
+ root.querySelectorAll('details[data-detail-id]').forEach(d=>{if(opened.has(d.dataset.detailId))d.open=true;});
+ if(!root.children.length)root.innerHTML='<p class="vidura-foot">No matching ślokas.</p>';
+ window.VediniKannadaIAST?.enhance();
 }
 function verseLabel(v){return v.isPrayer?'Prārthanā '+v.prayerNumber:'Śloka '+v.verse_number;}
 function updateIndexSelection(){const v=verse();const n=state.verses.findIndex(x=>String(x.verse_number)===verseSelect.value);const prev=document.getElementById('vidura-prev-verse'),forward=document.getElementById('vidura-next-verse'),count=document.getElementById('vidura-verse-position');if(prev)prev.disabled=n<=0;if(forward)forward.disabled=n>=state.verses.length-1;if(count)count.textContent=(v?verseLabel(v):'')+' · '+(n+1)+' of '+state.verses.length;const title=document.getElementById('vidura-player-selection');if(title&&v)title.textContent=verseLabel(v)+' · '+v.theme;}
 function highlightCurrentVerse(active){document.querySelectorAll('.vidura-card.chanting-active').forEach(el=>{el.classList.remove('chanting-active');el.removeAttribute('data-chanting');});if(!active)return;const card=document.getElementById('vidura-verse-'+verseSelect.value);if(card){card.classList.add('chanting-active');card.setAttribute('data-chanting','true');}}
-function scrollToNewVerse(){const el=document.getElementById('vidura-verse-index');if(el)el.scrollIntoView({block:'start',behavior:'auto'});}
+function scrollToNewVerse(){const el=readerView==="full"?document.getElementById("vidura-verse-"+verseSelect.value):verseIndex;if(el)el.scrollIntoView({block:"start",behavior:"auto"});}
 function verse(){return state.verses.find(v=>String(v.verse_number)===verseSelect.value);}
 function publishedAudioRoot(){return Number(verseSelect.value)<=2?'../audio/vidura/':'../audio/vidura/candidates/';}
 function fullPath(){const v=verse();if(v?.isPrayer)return '../audio/vidura/candidates/prarthana-'+v.prayerNumber+'-full.mp3';return publishedAudioRoot()+'sloka-'+String(verseSelect.value).padStart(3,'0')+'-full.mp3';}
@@ -89,17 +133,26 @@ function partWordGrid(words,language){
  if(!words.length)return '<p class="vidura-part-gloss">Word analysis is being reviewed.</p>';
  return '<div class="vidura-part-word-grid" role="list">'+words.map(w=>'<div class="vidura-part-word" role="listitem"><span><b>'+escapeHtml(w[state.script]||w.dev)+'</b><small>'+escapeHtml(w.iast)+'</small></span><span>'+escapeHtml(w[language])+'</span></div>').join('')+'</div>';
 }
+
 function renderParts(){
  const v=verse();if(!v)return;
  mountPartPicker();
- const current=null,count=null;
- if(current)current.textContent='· Śloka '+v.verse_number;
- if(count)count.textContent=v.practice.length+' parts';
+ const opened=new Set(Array.from(partPicker.querySelectorAll('details[data-detail-id][open]')).map(d=>d.dataset.detailId));
  const language=state.script==='kn'?'kn':'en',groups=wordGroupsForParts(v);
+ const term=search.value.trim();
  partPicker.innerHTML=v.practice.map((p,i)=>{
   const meaning=p.meaning?.[language]||partGloss(groups[i],language);
-  return '<div class="vidura-part" data-verse="'+v.verse_number+'"><div class="vidura-part-title">Part '+(i+1)+'</div><div class="vidura-part-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+escapeHtml(p[state.script])+'</div><div class="vidura-part-iast">'+escapeHtml(p.iast)+'</div><div class="vidura-part-controls"><button type="button" data-part="'+i+'" '+(state.playParts[i]?'':'disabled')+' aria-label="Play part '+(i+1)+' of '+verseLabel(v)+'">▶ Play</button></div><details class="vidura-part-meaning"><summary><span>'+(language==='kn'?'ಅರ್ಥ · ಪದಪದಾರ್ಥ':'Meaning · Word by word')+'</span><span class="vidura-part-summary-chevron" aria-hidden="true">⌄</span></summary><div class="vidura-part-meaning-body"><p class="vidura-part-gloss">'+escapeHtml(meaning)+'</p>'+partWordGrid(groups[i],language)+'</div></details></div>';
+  const detailId='vidura-phrase-'+v.verse_number+'-'+i;
+  return '<div class="vidura-part vidura-study-phrase" data-verse="'+v.verse_number+'">'+
+   '<button type="button" class="vidura-phrase-audio" data-part="'+i+'" '+(state.playParts[i]?'':'disabled')+' aria-label="Listen to '+verseLabel(v)+', phrase '+(i+1)+'" title="Listen to phrase">♪</button>'+
+   '<details class="name-details compact-name-row vidura-part-meaning" data-detail-id="'+detailId+'"><summary>'+
+    '<span class="vidura-phrase-summary-grid name-summary-grid"><span class="vidura-phrase-identity name-identity-inline">'+
+    '<span class="name-number">'+(i+1)+'.</span><span class="name-written" lang="'+(state.script==='kn'?'kn':'sa')+'">'+highlight(p[state.script],term)+'</span>'+
+    '<span class="name-roman">'+highlight(p.iast,term)+'</span></span>'+
+    '<span class="name-essence">'+highlight(meaning,term)+'</span></span></summary>'+
+   '<div class="study-inner vidura-part-meaning-body"><h4>'+(language==='kn'?'ಪದ ಪದದ ಅರ್ಥ':'Word by word')+'</h4>'+partWordGrid(groups[i],language)+'</div></details></div>';
  }).join('');
+ partPicker.querySelectorAll('details[data-detail-id]').forEach(d=>{if(opened.has(d.dataset.detailId))d.open=true;});
  partPicker.querySelectorAll('[data-part]').forEach(b=>b.addEventListener('click',()=>startAudio(Number(b.dataset.part))));
  window.VediniKannadaIAST?.enhance();
 }
@@ -114,7 +167,28 @@ async function nextClip(token){if(token!==state.token)return;if(state.queueIndex
 async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
 document.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{state.script=b.dataset.script;document.querySelectorAll('[data-script]').forEach(x=>{x.classList.toggle('chosen',x===b);x.setAttribute('aria-pressed',String(x===b));});render();renderParts();}));
 async function beginRange(){const start=Number(rangeFrom.value),end=autoNext?.checked===false?start:Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,Boolean(autoNext?.checked!==false&&end>start));}
-async function advanceRange(){if(!rangePlaying)return;const current=Number(verseSelect.value),end=Number(rangeTo.value);if(current>=end){rangePlaying=false;stateLabel.textContent='Chanting range complete · ślokas '+rangeFrom.value+'–'+rangeTo.value;return;}rangePlaying=false;const target=state.verses.find(v=>v.verse_number>current&&v.verse_number<=end);if(!target)return;verseSelect.value=String(target.verse_number);render();await selectRecording();scrollToNewVerse();if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(target)+' · range paused';return;}await startAudio(undefined,true);}
+async function advanceRange(){
+ if(!rangePlaying)return;
+ const end=Number(rangeTo.value),skipped=[];
+ let cursor=Number(verseSelect.value);
+ while(cursor<end){
+  const target=state.verses.find(v=>v.verse_number>cursor&&v.verse_number<=end);
+  if(!target)break;
+  cursor=target.verse_number;
+  verseSelect.value=String(cursor);
+  render();
+  await selectRecording();
+  scrollToNewVerse();
+  if(modeSelect.value==='full'?state.fullReady:state.audioReady){
+   await startAudio(undefined,true);
+   if(skipped.length)stateLabel.textContent+=' · Skipped unavailable: '+skipped.join(', ');
+   return;
+  }
+  skipped.push(verseLabel(target));
+ }
+ rangePlaying=false;
+ stateLabel.textContent='Chanting range complete'+(skipped.length?' · Unavailable: '+skipped.join(', '):'');
+}
 play.addEventListener('click',beginRange);
 rangeFrom.addEventListener('change',()=>{if(Number(rangeFrom.value)>Number(rangeTo.value))rangeTo.value=rangeFrom.value;stopAudio();});
 rangeTo.addEventListener('change',()=>{if(Number(rangeTo.value)<Number(rangeFrom.value))rangeFrom.value=rangeTo.value;stopAudio();});
@@ -124,6 +198,40 @@ async function navigateVerse(delta,autoplay=false){const index=state.verses.find
 next.addEventListener('click',()=>navigateVerse(1,false));
 document.getElementById('vidura-prev-verse').addEventListener('click',()=>navigateVerse(-1,false));
 document.getElementById('vidura-next-verse').addEventListener('click',()=>navigateVerse(1,false));
+
+function setReaderView(mode,updateUrl=true){
+ const nextView=mode==='full'?'full':'study';
+ const changed=readerView!==nextView;
+ if(changed)stopAudio();
+ readerView=nextView;
+ if(nextView==='full'&&modeSelect.value!=='full'){
+  modeSelect.value='full';
+  syncModeButtons();
+  play.disabled=!state.fullReady;
+ }
+ if(updateUrl){
+  const url=new URL(location.href);
+  url.searchParams.set('mode',nextView);
+  history.pushState({mode:nextView},'',url.pathname+url.search+url.hash);
+ }
+ render();
+ renderParts();
+}
+document.querySelectorAll('[data-vidura-view]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ setReaderView(link.dataset.viduraView);
+}));
+window.addEventListener('popstate',()=>setReaderView(new URLSearchParams(location.search).get('mode'),false));
+function measureReaderToolbar(){
+ if(readerToolbar)workspace.style.setProperty('--vidura-toolbar-height',Math.ceil(readerToolbar.getBoundingClientRect().height)+'px');
+}
+if(readerToolbar){
+ measureReaderToolbar();
+ if('ResizeObserver' in window)new ResizeObserver(measureReaderToolbar).observe(readerToolbar);
+ window.addEventListener('resize',measureReaderToolbar,{passive:true});
+}
+
 function setDockCollapsed(collapsed){dock.classList.toggle('is-collapsed',collapsed);workspace.classList.toggle('dock-collapsed',collapsed);dockToggle.setAttribute('aria-expanded',String(!collapsed));dockToggle.querySelector('.dock-arrow').textContent=collapsed?'▸':'◂';dockToggle.querySelector('.dock-toggle-label').textContent=collapsed?'Settings':window.matchMedia('(max-width:620px)').matches?'Close settings':'Collapse';}
 dockToggle.addEventListener('click',()=>setDockCollapsed(!dock.classList.contains('is-collapsed')));
 if(window.matchMedia('(max-width:620px)').matches)setDockCollapsed(true);
@@ -202,5 +310,5 @@ word_by_word:prayerWordComponents[i],
 practice:parts[i].map(([dev,iast],j)=>({id:String(j+1),order:j+1,dev,iast,kn:prayerKannada[i].parts[j],component_indices:prayerWordGroups[i][j],meaning:prayerMeanings[i][j]}))
 }));
 state.verses=[...prayers,...bundles.flat()];verseSelect.innerHTML=state.verses.map(v=>'<option value="'+v.verse_number+'">'+escapeHtml(verseLabel(v))+' · '+escapeHtml(v.theme)+'</option>').join('');
-rangeFrom.innerHTML=verseSelect.innerHTML;rangeTo.innerHTML=verseSelect.innerHTML;verseSelect.value='-1';rangeFrom.value='-1';rangeTo.value='25';render();renderParts();selectRecording();}).catch(e=>{root.textContent='Unable to load Viduranīti content: '+e.message;stateLabel.textContent='Content unavailable';});
+rangeFrom.innerHTML=verseSelect.innerHTML;rangeTo.innerHTML=verseSelect.innerHTML;verseSelect.value='-1';rangeFrom.value='-1';rangeTo.value='25';setReaderView(readerView,false);selectRecording();}).catch(e=>{root.textContent='Unable to load Viduranīti content: '+e.message;stateLabel.textContent='Content unavailable';});
 })();

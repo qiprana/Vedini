@@ -186,3 +186,15 @@ assert 'class="vedini-vidura-intro"' in vidura_html and '<details class="about-l
 for cssfile in ("vedini-verse-navigation.css","vedini-collection-hero.css"):
     assert (ROOT/cssfile).is_file(), f"Missing {cssfile}"
 print("PASS 183 Lalita titles, tags, Dhyana headings, native dropdown and Viduraniti hero")
+
+# Viduranīti now shares Lalitā's two reading destinations without
+# duplicating the chanting player or changing the verse JSON/audio catalog.
+vidura_reader=(ROOT/"vidura/index.html").read_text(encoding="utf-8")
+vidura_js=(ROOT/"vidura/vidura.js").read_text(encoding="utf-8")
+assert 'data-vidura-view="study"' in vidura_reader and 'data-vidura-view="full"' in vidura_reader
+assert (ROOT/"vidura/chant.html").is_file() and "index.html?mode=full" in (ROOT/"vidura/chant.html").read_text(encoding="utf-8")
+assert (ROOT/"vedini-vidura-study.css").is_file()
+assert "function fullCard(" in vidura_js and "function setReaderView(" in vidura_js
+assert "data-vidura-start" in vidura_js and "vidura-part-meaning" in vidura_js
+assert "vidura-phrase-audio" in vidura_js and "data-play-all-parts" not in vidura_js, "Avoid redundant play buttons for the same audio"
+print("PASS Viduranīti study/full reading modes and compact single-player phrase meanings")

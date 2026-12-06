@@ -92,6 +92,39 @@ async function checkTitledLalitaDropdown(page){
  console.log("PASS Lalita all 183 titled options, four Dhyana entries, native dropdown, unchanged card layout and searchable tags");
 }
 
+
+async function checkViduraReadingModes(page,view){
+ await page.waitForFunction(()=>document.querySelector('#vidura-verse')?.options.length===27,{timeout:20000});
+ assert.deepEqual(await page.locator('.vidura-view-switcher a').allTextContents(),
+  ['Study ślokas','Full Chanting'],view+' same two reading destinations as Lalita');
+ assert.equal(await page.locator('.vidura-study-card').count(),1,
+  view+' Study shows one selected verse');
+ assert.equal(await page.locator('.vidura-card-actions button').count(),0,
+  view+' no repeated verse-level playback buttons');
+ assert.equal(await page.locator('.vidura-part-meaning').count(),4,
+  view+' four compact phrase-meaning disclosures');
+ assert.equal(await page.locator('.vidura-phrase-audio').count(),4,
+  view+' individual listening uses an unobtrusive music icon');
+ assert.equal(await page.locator('[data-part="0"]').count(),1,'First phrase must retain audio action');
+ await page.locator('.vidura-part-meaning').first().locator('summary').click();
+ assert.equal(await page.locator('.vidura-part-meaning[open] .vidura-part-word-grid').count(),1,
+  view+' word-by-word remains in the expanded phrase row');
+ await page.locator('.vidura-view-switcher [data-vidura-view="full"]').click();
+ await page.waitForFunction(()=>document.querySelectorAll('#vidura-verses .vidura-full-card').length===27,{timeout:10000});
+ assert.equal(await page.locator('#vidura-verses .vidura-study-phrase').count(),0,
+  view+' Full Chanting should not duplicate the study parts');
+ assert.equal(await page.locator('#vidura-verses .vidura-full-card .vidura-full-meaning').count(),27,
+  view+' keep all 27 readable meanings');
+ assert.equal(await page.locator('#vidura-verse').inputValue(),'-1',
+  view+' selected verse survives mode switch');
+ assert.equal(await page.locator('.vidura-view-switcher [data-vidura-view="full"]').getAttribute('aria-current'),
+  'page',view+' Full Chanting tab selected');
+ await page.locator('.vidura-view-switcher [data-vidura-view="study"]').click();
+ assert.equal(await page.locator('.vidura-study-card').count(),1,
+  view+' returning to Study restores one verse');
+ console.log('PASS Vidura '+view+' Study ślokas, Full Chanting, compact phrase disclosures, single player');
+}
+
 async function checkViduraUnifiedNavigation(page,view){
  await page.waitForFunction(()=>document.querySelector("#vidura-verse")?.options.length===27,{timeout:20000});
  assert.equal(await page.locator(".vidura-study-main > .vidura-reader-toolbar #vidura-search").count(),1,
@@ -239,6 +272,7 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
   if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
+  if(path.includes("vidura"))await checkViduraReadingModes(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
   await checkSticky(page,path);
@@ -330,6 +364,7 @@ try{
    if(path.includes("vidura")){
     await page.evaluate(()=>window.scrollTo(0,0));
     await checkViduraUnifiedNavigation(page,"mobile");
+    await checkViduraReadingModes(page,"mobile");
    }
    await checkLibraryMenu(page,path+" mobile");
    const dims=await page.evaluate(()=>({
