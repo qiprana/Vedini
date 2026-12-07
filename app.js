@@ -914,10 +914,11 @@ function inlineWisdomInsight(number){
   :"";
  // When the source offers only an English benefit, identify its language
  // accessibly instead of inventing a Kannada translation.
- const englishFallback=language==="kn"&&!benefit?.kn&&!!benefit?.en;
- const benefitText=language==="kn"?(benefit?.kn||benefit?.en||""):(benefit?.en||"");
- const benefitLanguage=englishFallback?"en":(language==="kn"?"kn":"en");
- const benefitLabel=englishFallback?"Benefit (English)":langText("Suggested benefit","ಸೂಚಿಸಿದ ಪ್ರಯೋಜನ");
+ // Never mix untranslated English-only suggestions into Kannada reading.
+ // The benefit is omitted in Kannada until an editorial Kannada translation exists.
+ const benefitText=language==="kn"?(benefit?.kn||""):(benefit?.en||"");
+ const benefitLanguage=language==="kn"?"kn":"en";
+ const benefitLabel=langText("Suggested benefit","ಸೂಚಿಸಿದ ಪ್ರಯೋಜನ");
  const benefitLine=benefitText
   ?"<span class='name-benefit-line' role='group' aria-label='"+esc(benefitLabel)+"' title='"+esc(benefitLabel)+"' data-benefit-source='"+esc(benefit?.source||"")+"' lang='"+benefitLanguage+"'><span class='name-symbol name-benefit-symbol' aria-hidden='true'>↗</span><span class='name-benefit-text'>"+highlighted(benefitText)+"</span></span>"
   :"";
