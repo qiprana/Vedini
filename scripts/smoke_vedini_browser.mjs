@@ -475,6 +475,17 @@ async function checkSeparateLalitaViews(){
   await page.waitForFunction(()=>document.querySelectorAll("#name-rows tr").length>100,{timeout:35000});
   assert.equal(await page.locator('.lalita-view-switcher a[href="./chant.html"]').count(),1,"Divine Names must link to Full Chanting");
   assert.equal(await page.locator(".namavali-main-content").count(),1,"Original Divine Names layout should be preserved");
+  const nameBar=await page.evaluate(()=>{
+   const t=document.querySelector(".namavali-main-content>.lalita-reader-toolbar").getBoundingClientRect();
+   const tabs=document.querySelector(".namavali-main-content .lalita-view-switcher").getBoundingClientRect();
+   const search=document.querySelector("#name-q").getBoundingClientRect();
+   const script=document.querySelector(".namavali-main-content .vedini-reading-controls").getBoundingClientRect();
+   return {tabsBottom:tabs.bottom,searchTop:search.top,searchRight:search.right,
+    scriptLeft:script.left,barRight:t.right};
+  });
+  assert(nameBar.tabsBottom<=nameBar.searchTop+4&&
+   nameBar.searchRight<=nameBar.scriptLeft+4&&nameBar.scriptLeft<=nameBar.barRight,
+   "Divine Names tab/Search/script controls must not overlap: "+JSON.stringify(nameBar));
   await checkReadingMenuStyle(page,"/lalita/names.html");
   assert(errors.length===0,"Lalita separate-page navigation errors: "+errors.join("; "));
   console.log("PASS original standalone Divine Names page, 1000-name content and Full Chanting link");

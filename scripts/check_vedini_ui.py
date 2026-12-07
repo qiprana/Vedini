@@ -218,3 +218,5 @@ assert vidura_reader_markup.count('id="vidura-speed"')==1
 assert "vedini-reader-layout.css" in vidura_reader_markup and "vedini-reader-layout.css" in (ROOT/"lalita/index.html").read_text(encoding="utf-8")
 assert "audio.preservesPitch=true" in (ROOT/"vidura/vidura.js").read_text(encoding="utf-8")
 print("PASS shared no-overlap reader styles, pitch-safe speed in advanced settings, no drone")
+
+assert "vedini-reader-layout.css" in (ROOT/"lalita/names.html").read_text(encoding="utf-8"), "Standalone Divine Names needs the non-overlapping toolbar"
