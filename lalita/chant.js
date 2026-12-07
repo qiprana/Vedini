@@ -1,6 +1,10 @@
 (function(){"use strict";
 const $=s=>document.querySelector(s),root=$("#fc-page"),list=$("#fc-list");
 const state={entries:[],meanings:new Map(),playing:false,paused:false,index:0,token:0,audioMap:new Map(),dhyanaClips:new Map(),fallback:new Set(),context:null,dock:null,ticker:null,loader:null,scheduleIndex:0,nextTime:0,segments:[],buffers:new Map(),pumping:false};
+const toKannada=s=>Array.from(String(s??"")).map(c=>{if(c==="ॐ")return "ಓಂ";const n=c.codePointAt(0);return n>=0x0900&&n<=0x096f?String.fromCodePoint(n+0x380):c}).join("")
+.replace(/ಙ್(?=[ಕಖಗಘ])/g,"ಂ").replace(/ಞ್(?=[ಚಛಜಝ])/g,"ಂ")
+.replace(/ಣ್(?=[ಟಠಡಢ])/g,"ಂ").replace(/ನ್(?=[ತಥದಧ])/g,"ಂ")
+.replace(/ಮ್(?=[ಪಫಬಭ])/g,"ಂ");
 const setStatus=s=>{state.dock?.sync({playing:state.playing,paused:state.paused,status:s})},pad=n=>String(n).padStart(3,"0");
 const fetchJSON=async p=>{const r=await fetch("../data/lalita/"+p,{cache:"no-store"});if(!r.ok)throw Error("Could not load "+p);return r.json()};
 const el=(tag,cls,value)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(value!==undefined)e.textContent=value;return e};
@@ -14,7 +18,7 @@ function render(){
   if(state.playing&&key(e)===key(state.entries[state.index]))card.classList.add("fc-playing");
   const left=el("div","fc-reading"),head=el("div","fc-verse-head");head.append(el("span","fc-number",(e.kind==="dhyana"?"Dhyāna ":"Śloka ")+e.verse_number));
   const start=el("button","fc-from-here","▶ Start here");start.type="button";start.dataset.start=key(e);start.setAttribute("aria-label","Start chanting from "+(e.kind==="dhyana"?"Dhyāna ":"śloka ")+e.verse_number);head.append(start);left.append(head);
-  const lines=e.reading?.[script==="kn"?"kannada":"devanagari"]||e.sanskrit||[];
+  const lines=script==="kn"?(e.reading?.kannada?.length?e.reading.kannada:e.reading?.devanagari||e.sanskrit||[]).map(toKannada):(e.reading?.devanagari||e.sanskrit||[]);
   const dev=el("p","fc-script",lines.join("\n"));dev.lang=script==="kn"?"kn":"sa";left.append(dev);
   left.append(el("p","fc-iast",(e.reading?.iast||e.iast||[]).join("\n")));
   const right=el("div","fc-meaning");right.append(el("span","fc-meaning-title",script==="kn"?"ಸರಳ ಅರ್ಥ":"Simple meaning"));

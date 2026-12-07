@@ -1,117 +1,137 @@
 {
   "collection": "lalita-sahasranama",
   "type": "name_significance_rewrites",
-  "editorial_note": "One concise, gentle significance reading per name, with a short phrase for the name row. Original editorial synthesis grounded in each name's meaning; phrases marked traditional in wisdom-insights files keep that source status.",
+  "editorial_note": "Original English editorial interpretations remain unchanged. Names 1–10 have simpler Kannada wording as an editorial draft; English short labels and explanations are preserved verbatim. Literal name meanings remain separate from optional symbolic interpretations. Kannada versions for names 11–1000 have not yet been simplified.",
   "names": [
     {
       "number": 1,
       "short": {
         "en": "Unfailing Motherly Care",
-        "kn": "ತಪ್ಪದ ತಾಯ್ತನದ ಕಾಳಜಿ"
+        "kn": "ಎಲ್ಲರ ತಾಯಿ"
       },
       "significance": {
         "en": "Śrī Mātā, the auspicious Mother, is the first name of the hymn and the ground of all the rest. The universe arises from Her, is held by Her, and returns to Her, and Her care reaches beyond a single lifetime. Begin here when the heart feels small or alone: approach Her not as a distant power but as a Mother who already knows you and waits with patience.",
-        "kn": "ಶ್ರೀಮಾತಾ, ಮಂಗಳಮಯಿಯಾದ ತಾಯಿ — ಇದು ಸಹಸ್ರನಾಮದ ಮೊದಲ ನಾಮ, ಉಳಿದೆಲ್ಲ ನಾಮಗಳ ತಳಹದಿ. ಜಗತ್ತು ಅವಳಿಂದ ಹುಟ್ಟುತ್ತದೆ, ಅವಳಲ್ಲೇ ನೆಲೆಸುತ್ತದೆ, ಕೊನೆಗೆ ಅವಳಲ್ಲೇ ಲೀನವಾಗುತ್ತದೆ; ಅವಳ ಕರುಣೆ ಒಂದು ಜನ್ಮಕ್ಕೆ ಸೀಮಿತವಲ್ಲ. ಮನಸ್ಸು ಕುಗ್ಗಿದಾಗ ಅಥವಾ ಒಂಟಿಯೆನಿಸಿದಾಗ ಇಲ್ಲಿಂದಲೇ ಆರಂಭಿಸಿ: ಅವಳನ್ನು ದೂರದ ಶಕ್ತಿಯೆಂದಲ್ಲ, ನಿಮ್ಮನ್ನು ಮೊದಲೇ ಬಲ್ಲ, ತಾಳ್ಮೆಯಿಂದ ಕಾಯುವ ತಾಯಿಯೆಂದು ಸಮೀಪಿಸಿ."
-      }
+        "kn": "ಲಲಿತೆಯನ್ನು ಎಲ್ಲ ಜೀವಿಗಳ ತಾಯಿಯಾಗಿ ಸ್ತುತಿಸಲಾಗಿದೆ. ಈ ನಾಮವು ಅವಳ ಕರುಣೆ ಮತ್ತು ಪ್ರೀತಿಯನ್ನು ನೆನಪಿಸುತ್ತದೆ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 2,
       "short": {
         "en": "Order That Sustains All",
-        "kn": "ಎಲ್ಲವನ್ನೂ ಪೊರೆಯುವ ವ್ಯವಸ್ಥೆ"
+        "kn": "ಪರಮ ಮಹಾರಾಣಿ"
       },
       "significance": {
         "en": "As Śrī Mahārājñī, the great Empress, the Mother who brings the worlds forth also keeps them in order. Her rule is not worldly rank but the quiet authority by which seasons turn, stars hold their course and every life is upheld. On days that feel scattered, it can steady the mind to remember that nothing, including oneself, lies outside Her care.",
-        "kn": "ಶ್ರೀಮಹಾರಾಜ್ಞಿಯಾಗಿ, ಮಹಾಸಾಮ್ರಾಜ್ಞಿಯಾಗಿ, ಲೋಕಗಳನ್ನು ಸೃಷ್ಟಿಸಿದ ತಾಯಿಯೇ ಅವುಗಳನ್ನು ಸುವ್ಯವಸ್ಥೆಯಲ್ಲಿ ಕಾಪಾಡುತ್ತಾಳೆ. ಅವಳ ಆಳ್ವಿಕೆ ಲೌಕಿಕ ಪದವಿಯಲ್ಲ; ಋತುಗಳು ಬದಲಾಗುವ, ನಕ್ಷತ್ರಗಳು ತಮ್ಮ ಪಥದಲ್ಲಿ ಸಾಗುವ, ಪ್ರತಿಯೊಂದು ಜೀವವೂ ಪೋಷಿತವಾಗುವ ಮೌನ ಅಧಿಕಾರ ಅದು. ದಿನಗಳು ಚದುರಿದಂತೆ ಅನಿಸಿದಾಗ, ನಾವೂ ಸೇರಿದಂತೆ ಯಾವುದೂ ಅವಳ ಆರೈಕೆಯಿಂದ ಹೊರಗಿಲ್ಲ ಎಂಬ ನೆನಪು ಮನಸ್ಸನ್ನು ಸ್ಥಿರಗೊಳಿಸುತ್ತದೆ."
-      }
+        "kn": "ಲಲಿತೆಯನ್ನು ಜಗತ್ತಿನ ಮಹಾರಾಣಿಯಾಗಿ ಸ್ತುತಿಸಲಾಗಿದೆ. ಈ ನಾಮವು ಅವಳ ಮಹಿಮೆ ಮತ್ತು ಅಧಿಕಾರವನ್ನು ಸೂಚಿಸುತ್ತದೆ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 3,
       "short": {
         "en": "Seat of Steady Sovereignty",
-        "kn": "ಸ್ಥಿರ ಸಾರ್ವಭೌಮತ್ವದ ಪೀಠ"
+        "kn": "ವೈಭವದ ಸಿಂಹಾಸನ"
       },
       "significance": {
         "en": "Lalitā is seated upon the glorious lion-throne, sovereign over all that is created, sustained and gathered back. The commentary sees in this throne Her power to receive the worlds into Herself, an ending that is homecoming rather than loss. When something in life draws to a close, this image offers a softer view: what ends is not discarded but returns to the Mother's lap.",
-        "kn": "ಸೃಷ್ಟಿಯಾದ, ಪೋಷಿತವಾದ, ಮತ್ತೆ ತನ್ನಲ್ಲಿ ಸೇರುವ ಎಲ್ಲದರ ಮೇಲೆ ಅಧಿಪತಿಯಾಗಿ ಲಲಿತೆ ಶ್ರೇಷ್ಠ ಸಿಂಹಾಸನದ ಮೇಲೆ ವಿರಾಜಿಸುತ್ತಾಳೆ. ಲೋಕಗಳನ್ನು ತನ್ನೊಳಗೆ ಸ್ವೀಕರಿಸುವ ಅವಳ ಶಕ್ತಿಯನ್ನು ವ್ಯಾಖ್ಯಾನವು ಈ ಸಿಂಹಾಸನದಲ್ಲಿ ಕಾಣುತ್ತದೆ; ಅದು ನಷ್ಟವಲ್ಲ, ಮನೆಗೆ ಮರಳುವಿಕೆ. ಜೀವನದಲ್ಲಿ ಏನಾದರೂ ಮುಗಿಯುತ್ತಿರುವಾಗ, ಕೊನೆಗೊಳ್ಳುವುದು ಎಸೆಯಲ್ಪಡುವುದಿಲ್ಲ, ತಾಯಿಯ ಮಡಿಲಿಗೆ ಮರಳುತ್ತದೆ ಎಂಬ ಮೃದುವಾದ ನೋಟವನ್ನು ಈ ಚಿತ್ರ ನೀಡುತ್ತದೆ."
-      }
+        "kn": "ದೇವಿಯು ವೈಭವಯುತ ಸಿಂಹಾಸನದಲ್ಲಿ ಕುಳಿತಿದ್ದಾಳೆ. ಈ ಸಿಂಹಾಸನವು ಅವಳ ಪರಮ ಅಧಿಕಾರದ ಸಂಕೇತವಾಗಿದೆ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 4,
       "short": {
         "en": "Light of Inner Knowing",
-        "kn": "ಅಂತರಂಗದ ಅರಿವಿನ ಬೆಳಕು"
+        "kn": "ಚೈತನ್ಯದ ಅಗ್ನಿ"
       },
       "significance": {
         "en": "She rises from the fire-altar of consciousness, the cidagni-kuṇḍa, not through any ordinary birth. That fire is the inward light of knowing, which burns away ignorance and reveals what was always present. In quiet moments, turn attention toward the simple fact of awareness itself; the Mother is said to emerge from exactly there, in the heart of the one who looks.",
-        "kn": "ಚಿದಗ್ನಿಕುಂಡದಿಂದ, ಅಂದರೆ ಚೈತನ್ಯದ ಯಜ್ಞಕುಂಡದಿಂದ, ಅವಳು ಉದಿಸುತ್ತಾಳೆ; ಇದು ಸಾಮಾನ್ಯ ಜನನವಲ್ಲ. ಆ ಅಗ್ನಿಯೇ ಅಂತರಂಗದ ಅರಿವಿನ ಬೆಳಕು; ಅದು ಅಜ್ಞಾನವನ್ನು ಸುಟ್ಟು, ಸದಾ ಇದ್ದುದನ್ನೇ ಬೆಳಗಿಸುತ್ತದೆ. ಮೌನದ ಕ್ಷಣಗಳಲ್ಲಿ ಅರಿವು ಎಂಬ ಸರಳ ಸತ್ಯದತ್ತ ಗಮನ ಹರಿಸಿ; ನೋಡುವವನ ಹೃದಯದಲ್ಲೇ, ಅಲ್ಲಿಂದಲೇ ತಾಯಿ ಉದಿಸುತ್ತಾಳೆ."
-      }
+        "kn": "ಲಲಿತೆಯು ಚೈತನ್ಯದ ಅಗ್ನಿಯಿಂದ ಪ್ರಕಟವಾದವಳೆಂದು ಈ ನಾಮ ಹೇಳುತ್ತದೆ. ಇದು ಸಾಮಾನ್ಯ ಬೆಂಕಿಯಲ್ಲ; ಅರಿವಿನ ಸಂಕೇತ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 5,
       "short": {
         "en": "Help That Arrives in Time",
-        "kn": "ಸಕಾಲದಲ್ಲಿ ಒದಗುವ ನೆರವು"
+        "kn": "ದೇವತೆಗಳಿಗೆ ನೆರವಾಗುವವಳು"
       },
       "significance": {
         "en": "When the gods were hard pressed, the Mother arose, ready to accomplish their purpose. Read inwardly, the gods are our better powers, and Her coming is the moment knowledge is upheld and confusion gives way. If you are struggling to do something good, take heart from this name: help tends to gather around a sincere aim, and you need not carry it alone.",
-        "kn": "ದೇವತೆಗಳು ಸಂಕಟದಲ್ಲಿದ್ದಾಗ, ಅವರ ಕಾರ್ಯವನ್ನು ನೆರವೇರಿಸಲು ಸಿದ್ಧಳಾಗಿ ತಾಯಿ ಉದಿಸಿದಳು. ಅಂತರಂಗದಲ್ಲಿ ನೋಡಿದರೆ ದೇವತೆಗಳು ನಮ್ಮೊಳಗಿನ ಉತ್ತಮ ಶಕ್ತಿಗಳು; ಅವಳ ಆಗಮನವೆಂದರೆ ಜ್ಞಾನ ಬಲಗೊಂಡು ಗೊಂದಲ ಹಿಂದೆ ಸರಿಯುವ ಕ್ಷಣ. ಒಳ್ಳೆಯದನ್ನು ಮಾಡಲು ಹೆಣಗುತ್ತಿರುವಾಗ ಈ ನಾಮದಿಂದ ಧೈರ್ಯ ಪಡೆಯಿರಿ: ಪ್ರಾಮಾಣಿಕ ಗುರಿಯ ಸುತ್ತ ನೆರವು ಒಟ್ಟುಗೂಡುತ್ತದೆ, ಅದನ್ನು ನೀವೊಬ್ಬರೇ ಹೊರಬೇಕಿಲ್ಲ."
-      }
+        "kn": "ದೇವತೆಗಳ ಕಾರ್ಯವನ್ನು ನೆರವೇರಿಸಲು ದೇವಿಯು ಪ್ರಕಟವಾಗುತ್ತಾಳೆ. ಈ ನಾಮವು ಅವಳ ರಕ್ಷಣೆಯ ಶಕ್ತಿಯನ್ನು ಸೂಚಿಸುತ್ತದೆ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 6,
       "short": {
         "en": "Warmth of a Thousand Dawns",
-        "kn": "ಸಾವಿರ ಉದಯಗಳ ಬೆಚ್ಚನೆ"
+        "kn": "ಸಾವಿರ ಸೂರ್ಯರ ಕಾಂತಿ"
       },
       "significance": {
         "en": "Her radiance is that of a thousand suns rising together, a glow of dawn-red rather than harsh noon. The colour of sunrise makes the boundless Mother approachable, and the commentary links it with Her affectionate care for devotees. Try picturing that soft early light when you sit to meditate, and let it warm whatever feels cold or tired inside you.",
-        "kn": "ಒಮ್ಮೆಲೇ ಉದಯಿಸುವ ಸಾವಿರ ಸೂರ್ಯರ ಕಾಂತಿ ಅವಳದು; ಅದು ಮಧ್ಯಾಹ್ನದ ಬಿರುಬಿಸಿಲಲ್ಲ, ಉಷೆಯ ಕೆಂಬಣ್ಣದ ಹೊಳಪು. ಸೂರ್ಯೋದಯದ ಈ ಬಣ್ಣ ಅನಂತಳಾದ ತಾಯಿಯನ್ನು ಸಮೀಪಿಸುವಂತೆ ಮಾಡುತ್ತದೆ; ವ್ಯಾಖ್ಯಾನವು ಅದನ್ನು ಭಕ್ತರ ಮೇಲಿನ ಅವಳ ವಾತ್ಸಲ್ಯಕ್ಕೆ ಜೋಡಿಸುತ್ತದೆ. ಧ್ಯಾನಕ್ಕೆ ಕುಳಿತಾಗ ಆ ಮೃದುವಾದ ಮುಂಜಾನೆಯ ಬೆಳಕನ್ನು ಕಲ್ಪಿಸಿಕೊಳ್ಳಿ; ಒಳಗೆ ತಣ್ಣಗಾದ ಅಥವಾ ದಣಿದದ್ದನ್ನು ಅದು ಬೆಚ್ಚಗಾಗಿಸಲಿ."
-      }
+        "kn": "ದೇವಿಯ ಕಾಂತಿಯನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಉದಯಿಸುವ ಸಾವಿರ ಸೂರ್ಯರಿಗೆ ಹೋಲಿಸಲಾಗಿದೆ. ಈ ಬೆಳಕನ್ನು ಜ್ಞಾನ ಮತ್ತು ಚೈತನ್ಯದ ಸಂಕೇತವಾಗಿಯೂ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದು."
+      },
+      "source_context": [
+        {
+          "url": "https://manblunder.com/articlesview/lalitha-sahasranamam-6-11",
+          "note": "rising suns and dawn-red traditional context; not a quotation"
+        },
+        {
+          "url": "https://shlokam.org/shloka/lalitha-sahasranamam.htm",
+          "note": "Sanskrit reading and literal name meaning cross-check"
+        }
+      ],
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 7,
       "short": {
         "en": "Powers Held in Harmony",
-        "kn": "ಸಮನ್ವಯದಲ್ಲಿರುವ ಶಕ್ತಿಗಳು"
+        "kn": "ನಾಲ್ಕು ಭುಜಗಳು"
       },
       "significance": {
         "en": "The Goddess appears with four arms, each holding an emblem that the next names will unfold: noose, goad, bow and arrows. Together they show a power that works in many directions at once, through attendant goddesses, yet flows from a single will. It is a quiet model for a full life, where many tasks can be held without losing the one centre they serve.",
-        "kn": "ನಾಲ್ಕು ತೋಳುಗಳೊಂದಿಗೆ ದೇವಿ ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತಾಳೆ; ಪ್ರತಿಯೊಂದು ಕೈಯಲ್ಲಿಯೂ ಮುಂದಿನ ನಾಮಗಳು ವಿವರಿಸುವ ಪಾಶ, ಅಂಕುಶ, ಬಿಲ್ಲು, ಬಾಣಗಳಿವೆ. ಪರಿವಾರ ದೇವತೆಗಳ ಮೂಲಕ ಹಲವು ದಿಕ್ಕುಗಳಲ್ಲಿ ಒಮ್ಮೆಲೇ ಕೆಲಸಮಾಡಿದರೂ ಒಂದೇ ಸಂಕಲ್ಪದಿಂದ ಹರಿಯುವ ಶಕ್ತಿಯನ್ನು ಇವು ತೋರಿಸುತ್ತವೆ. ಹಲವು ಕೆಲಸಗಳನ್ನು ಹೊತ್ತರೂ ಅವು ಸೇವಿಸುವ ಒಂದೇ ಕೇಂದ್ರವನ್ನು ಕಳೆದುಕೊಳ್ಳದ ತುಂಬು ಜೀವನಕ್ಕೆ ಇದು ಶಾಂತ ಮಾದರಿ."
-      }
+        "kn": "ದೇವಿಗೆ ನಾಲ್ಕು ಭುಜಗಳಿವೆ. ಅವಳ ಕೈಗಳಲ್ಲಿರುವ ಪಾಶ, ಅಂಕುಶ, ಬಿಲ್ಲು ಮತ್ತು ಬಾಣಗಳು ಅವಳ ವಿವಿಧ ಶಕ್ತಿಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 8,
       "short": {
         "en": "Attachment Turned to Love",
-        "kn": "ಪ್ರೀತಿಯಾಗಿ ಬದಲಾದ ಆಸಕ್ತಿ"
+        "kn": "ಆಸಕ್ತಿಯ ಪಾಶ"
       },
       "significance": {
         "en": "In one hand She holds a noose whose very form is rāga, attachment and love. It belongs to Her power of will, and rather than leaving us bound by our desires, She draws them gently toward Herself. Notice where your heart clings most tightly; the same pull, offered to Her, can become the thread that leads you home.",
-        "kn": "ಅವಳ ಒಂದು ಕೈಯಲ್ಲಿ ರಾಗಸ್ವರೂಪವಾದ, ಅಂದರೆ ಆಸಕ್ತಿ-ಪ್ರೀತಿಯ ರೂಪದ ಪಾಶವಿದೆ. ಅದು ಅವಳ ಇಚ್ಛಾಶಕ್ತಿ; ನಮ್ಮ ಬಯಕೆಗಳ ಬಂಧನದಲ್ಲೇ ನಮ್ಮನ್ನು ಬಿಡದೆ, ಅವುಗಳನ್ನು ಮೃದುವಾಗಿ ತನ್ನತ್ತ ಸೆಳೆಯುತ್ತಾಳೆ. ನಿಮ್ಮ ಮನಸ್ಸು ಎಲ್ಲಿ ಹೆಚ್ಚು ಅಂಟಿಕೊಂಡಿದೆ ಎಂದು ಗಮನಿಸಿ; ಅದೇ ಸೆಳೆತವನ್ನು ಅವಳಿಗೆ ಅರ್ಪಿಸಿದರೆ ಅದು ಮನೆಗೆ ಕರೆದೊಯ್ಯುವ ದಾರವಾಗುತ್ತದೆ."
-      }
+        "kn": "ಪಾಶವು ರಾಗವನ್ನು, ಅಂದರೆ ಪ್ರೀತಿ ಮತ್ತು ಆಸಕ್ತಿಯನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಪ್ರೀತಿ ಸಂಬಂಧವನ್ನು ಬೆಳೆಸುತ್ತದೆ; ಅತಿಯಾದ ಆಸಕ್ತಿ ಬಂಧನವಾಗಬಹುದು."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 9,
       "short": {
         "en": "Anger Guided Toward Clarity",
-        "kn": "ಸ್ಪಷ್ಟತೆಯತ್ತ ತಿರುಗುವ ಕೋಪ"
+        "kn": "ಕ್ರೋಧದ ಅಂಕುಶ"
       },
       "significance": {
         "en": "Her goad shines brightly, and its form is krodha, anger. The fierceness is not turned against the devotee; it reins in our own hostility and opens the way to understanding, as an elephant is guided by a light touch. When irritation flares, picture that shining goad and let the heat become alertness instead of harm.",
-        "kn": "ಅವಳ ಅಂಕುಶ ಉಜ್ವಲವಾಗಿ ಹೊಳೆಯುತ್ತದೆ; ಅದರ ರೂಪ ಕ್ರೋಧ. ಆ ತೀವ್ರತೆ ಭಕ್ತನ ವಿರುದ್ಧವಲ್ಲ; ಆನೆಯನ್ನು ಹಗುರ ಸ್ಪರ್ಶದಿಂದ ಮುನ್ನಡೆಸುವಂತೆ, ಅದು ನಮ್ಮೊಳಗಿನ ದ್ವೇಷವನ್ನು ಹಿಡಿತಕ್ಕೆ ತಂದು ಅರಿವಿನ ದಾರಿ ತೆರೆಯುತ್ತದೆ. ಕಿರಿಕಿರಿ ಉಕ್ಕಿದಾಗ ಆ ಹೊಳೆಯುವ ಅಂಕುಶವನ್ನು ನೆನೆಯಿರಿ; ಆ ಬಿಸಿ ಹಾನಿಯಾಗದೆ ಎಚ್ಚರವಾಗಿ ಬದಲಾಗಲಿ."
-      }
+        "kn": "ಅಂಕುಶವು ಕ್ರೋಧದ ರೂಪದಲ್ಲಿದೆ. ತೀವ್ರ ಭಾವನೆಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ ಸರಿಯಾದ ದಾರಿಗೆ ತರುವ ಶಕ್ತಿಯ ಸಂಕೇತವಾಗಿಯೂ ಇದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದು."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 10,
       "short": {
         "en": "Sweetness of a Settled Mind",
-        "kn": "ನೆಲೆನಿಂತ ಮನಸ್ಸಿನ ಸಿಹಿ"
+        "kn": "ಮನಸ್ಸೆಂಬ ಬಿಲ್ಲು"
       },
       "significance": {
         "en": "The Mother's bow is made of sugarcane, and that bow is the mind itself. Held in Her hand, the restless mind becomes an instrument, and when it is mastered, its sweetness flows like juice pressed from the cane, a taste of Brahman. Rather than fighting your thoughts, imagine offering them into Her hands to be strung and steadied.",
-        "kn": "ತಾಯಿಯ ಬಿಲ್ಲು ಕಬ್ಬಿನದು; ಆ ಬಿಲ್ಲೇ ಮನಸ್ಸು. ಅವಳ ಕೈಯಲ್ಲಿ ಚಂಚಲ ಮನಸ್ಸು ಸಾಧನವಾಗುತ್ತದೆ; ಅದು ಹಿಡಿತಕ್ಕೆ ಬಂದಾಗ ಕಬ್ಬಿನಿಂದ ಹಿಂಡಿದ ರಸದಂತೆ ಬ್ರಹ್ಮಾನಂದದ ಸಿಹಿ ಹರಿಯುತ್ತದೆ. ಆಲೋಚನೆಗಳೊಡನೆ ಹೋರಾಡುವ ಬದಲು, ಅವುಗಳನ್ನು ಹೆದೆಯೇರಿಸಿ ಸ್ಥಿರಗೊಳಿಸಲು ಅವಳ ಕೈಗಳಿಗೆ ಒಪ್ಪಿಸುತ್ತಿರುವುದಾಗಿ ಕಲ್ಪಿಸಿಕೊಳ್ಳಿ."
-      }
+        "kn": "ಕಬ್ಬಿನ ಬಿಲ್ಲು ಮನಸ್ಸನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಸ್ಥಿರವಾದ ಮನಸ್ಸನ್ನು ಒಳ್ಳೆಯ ಉದ್ದೇಶದ ಕಡೆಗೆ ಕೇಂದ್ರೀಕರಿಸಬಹುದು."
+      },
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 11,
@@ -11003,5 +11023,19 @@
         "kn": "ಸಾವಿರ ನಾಮಗಳು ಅವಳನ್ನು ಲಲಿತಾಂಬಿಕೆ, ತಾಯಿ ಲಲಿತೆ ಎಂದು ಕರೆಯುವುದರೊಂದಿಗೆ ಸಮಾಪ್ತವಾಗುತ್ತವೆ. ಲಲಿತಾ ಎಂದರೆ ಸೊಗಸಿನವಳು, ಲೀಲೆಯಾಡುವವಳು; ಅಂಬಿಕಾ ಎಂದರೆ ತಾಯಿಗೆ ಮಮತೆಯ ಪದ. ಶಿವಶಕ್ತಿಯರ ಏಕತೆಯ ದರ್ಶನದ ನಂತರವೂ ಭಕ್ತನು ಆಪ್ತತೆಯನ್ನು ಬಿಡುವುದಿಲ್ಲ, ಎಲ್ಲಕ್ಕಿಂತ ಸರಳವಾದ ಸಂಬಂಧಕ್ಕೆ ಮರಳುತ್ತಾನೆ. ದೀರ್ಘ ದಿನದ ನಂತರ ಮಗು ತಾಯಿಯ ಮಡಿಲಲ್ಲಿ ವಿಶ್ರಮಿಸುವಂತೆ, ನಿಮ್ಮ ಪಾರಾಯಣವನ್ನು ಇಲ್ಲಿ ಮುಗಿಸಿ ಅವಳ ಮಡಿಲಲ್ಲಿ ವಿಶ್ರಮಿಸಿ."
       }
     }
-  ]
+  ],
+  "simplification_review": {
+    "status": "kannada_sample_first_10",
+    "language": "kn",
+    "completed_name_range": [
+      1,
+      10
+    ],
+    "remaining_range": [
+      11,
+      1000
+    ],
+    "standard": "Simplify Kannada only. Keep original English wording and labels unchanged. Use clear Kannada, usually one or two sentences, while distinguishing literal meaning from optional symbolism.",
+    "review_type": "kannada_editorial_draft_requires_human_review"
+  }
 }

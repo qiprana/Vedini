@@ -1,0 +1,633 @@
+/* Vedini unified identity | preview branch | 2026-12
+   Keep this stylesheet LAST, after each page's legacy and component CSS.
+   This only governs identity, site navigation and shared editorial surfaces. */
+:root{
+  --ved-brand-forest:#264d40;
+  --ved-brand-ink:#34483b;
+  --ved-brand-muted:#647466;
+  --ved-brand-gold:#b18c5a;
+  --ved-brand-line:#e4e2d9;
+  --ved-brand-paper:#fdfbf7;
+}
+body {background:#f0f2ed;color:var(--ved-brand-ink)}
+body .page{
+  max-width:1320px;
+  min-height:100vh;
+  margin:0 auto;
+  padding:0 clamp(18px,3.4vw,48px) 42px;
+  background:var(--ved-brand-paper);
+}
+body.vedini-home .page {max-width:1320px;padding:0 clamp(18px,3.4vw,48px) 42px}
+body .page.info-page {max-width:1320px}
+body .page.info-page > :not(.vedini-site-header) {max-width:1020px;margin-left:auto;margin-right:auto}
+body .page .vedini-site-header{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px 34px;
+  width:100%;
+  min-height:98px;
+  margin:0 0 26px;
+  padding:16px 1px 17px;
+  border:0;
+  border-bottom:1px solid var(--ved-brand-line);
+  border-radius:0;
+  box-shadow:none;
+  background:var(--ved-brand-paper);
+  text-align:left;
+}
+body.vedini-home .page .vedini-site-header {margin-bottom:0}
+body .page .vedini-site-header .vedini-brand{
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:13px;
+  min-width:0;
+  text-decoration:none;
+  color:var(--ved-brand-forest);
+}
+body .page .vedini-site-header .vedini-mark{
+  display:flex;
+  flex:0 0 60px;
+  justify-content:center;
+  align-items:center;
+  width:60px;
+  height:60px;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  border-radius:50%;
+}
+body .page .vedini-site-header .vedini-mark img{
+  display:block;
+  width:60px;
+  height:60px;
+  max-width:100%;
+  object-fit:contain;
+  border:0;
+}
+body .page .vedini-site-header .vedini-brand-copy{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+}
+body .page .vedini-site-header .vedini-wordmark{
+  font:400 clamp(30px,2.9vw,37px)/1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.05em;
+  color:var(--ved-brand-forest);
+}
+body .page .vedini-site-header .vedini-brand-tagline{
+  font:600 10.5px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.11em;
+  color:#8f775f;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+body .page .vedini-site-header .site-tabs{
+  display:flex;
+  flex:0 1 auto;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:clamp(18px,2.7vw,37px);
+  width:auto;
+  max-width:100%;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:0;
+  border-bottom:0;
+  background:transparent;
+  overflow:visible;
+}
+body .page .vedini-site-header .site-tab{
+  display:inline-flex;
+  flex:none;
+  justify-content:center;
+  align-items:center;
+  min-height:46px;
+  width:auto;
+  padding:11px 1px 9px;
+  margin:0;
+  border:0;
+  border-bottom:2px solid transparent;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#526b5c;
+  font:400 17px/1.5 Georgia,"Times New Roman",serif;
+  letter-spacing:.002em;
+  white-space:nowrap;
+  text-decoration:none;
+  transition:color .18s ease,border-color .18s ease;
+}
+body .page .vedini-site-header .site-tab:hover{
+  color:var(--ved-brand-forest);
+  background:transparent;
+  border:0;
+  border-bottom:2px solid #cbb69a;
+  box-shadow:none;
+}
+body .page .vedini-site-header .site-tab.active,
+body .page .vedini-site-header .site-tab[aria-current="page"]{
+  color:var(--ved-brand-forest);
+  background:transparent;
+  border:0;
+  border-bottom:2px solid var(--ved-brand-gold);
+  font-weight:400;
+  box-shadow:none;
+}
+body .page .vedini-site-header .site-tab:focus-visible,
+body .page .vedini-site-header .vedini-brand:focus-visible{
+  outline:2px solid #567e65;
+  outline-offset:4px;
+}
+body .page .vedini-site-header .site-tab:focus-visible{background:transparent}
+body .page .vedini-site-header .site-tab[aria-current="page"]:hover{border-bottom-color:var(--ved-brand-gold)}
+/* Reader and information pages receive a consistent editorial finish, while
+   audio, verse layout, and interactive control behavior stay unchanged. */
+body .page .info-title,
+body .page .info-hero h1,
+body .page .vidura-intro h1,
+body .page .top h1{
+  color:var(--ved-brand-forest);
+  font-family:Georgia,"Times New Roman",serif;
+  font-weight:400;
+  letter-spacing:-.035em;
+}
+body .page .info-hero,
+body .page .info-card,
+body .page .value,
+body .page .vidura-intro{
+  border-color:var(--ved-brand-line);
+}
+body .page .info-card,
+body .page .value {border-radius:17px;box-shadow:0 5px 22px rgba(41,75,56,.04)}
+body .page .info-hero{border-radius:22px}
+body .page .info-eyebrow,
+body .page .info-hero .eyebrow{letter-spacing:.16em}
+body .page .vidura-intro{max-width:100%}
+body .page .vidura-intro p{line-height:1.75}
+body .page .vedini-site-footer{
+  margin-top:66px;
+  padding:27px 0 8px;
+  border-top:1px solid var(--ved-brand-line);
+  color:#738377;
+  text-align:center;
+  font:13px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body .page .vedini-site-footer p{margin:8px 0 0}
+body .page .vedini-site-footer a{
+  color:var(--ved-brand-forest);
+  text-decoration:none;
+  font-weight:550;
+}
+body .page .vedini-site-footer a:hover{text-decoration:underline}
+body .page .vedini-reader-breadcrumb{display:flex;align-items:center;gap:8px;margin:2px 0 14px;color:#7b847a;font:13px/1.45 Georgia,serif}
+body .page .vedini-reader-breadcrumb a{color:#3c684e;text-decoration:none}
+body .page .vedini-reader-breadcrumb a:hover{text-decoration:underline;text-underline-offset:4px}
+/* In-context, keyboard-accessible help shared by both chanting players. */
+body .page .vedini-context-help{border:1px solid #d4e3d2;border-radius:13px;background:#f7faf3;margin:10px 0 15px;padding:0;overflow:hidden;box-shadow:0 2px 8px rgba(42,67,44,.035)}
+body .page .vedini-context-help>summary{display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none;padding:11px 14px;color:#295540;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body .page .vedini-context-help>summary::-webkit-details-marker{display:none}
+body .page .vedini-context-help>summary::before{content:"?";display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border:1px solid #7eab89;border-radius:50%;font:700 12px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body .page .vedini-context-help>summary::after{content:"⌄";margin-left:auto;font-size:18px;line-height:1}
+body .page .vedini-context-help[open]>summary::after{content:"⌃"}
+body .page .vedini-context-help>summary:hover{background:#eaf2e8}
+body .page .vedini-context-help .vedini-help-body{border-top:1px solid #dbe7da;padding:12px 15px 13px;background:#fffefa}
+body .page .vedini-context-help .vedini-help-body p{margin:0 0 10px;color:#49604e;font:13px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body .page .vedini-context-help .vedini-help-body p:last-child{margin-bottom:0}
+body .page .vedini-context-help .vedini-help-body strong{color:#294b3a;font-weight:650}
+body .page .vedini-context-help .vedini-help-body a{color:#286047;text-underline-offset:2px}
+body .page .vedini-context-help summary:focus-visible{outline:2px solid #548167;outline-offset:-2px;border-radius:9px}
+@media(max-width:1000px){
+  body .page .vedini-site-header{
+    flex-wrap:wrap;
+    gap:9px 20px;
+    padding:15px 0 10px;
+  }
+  body .page .vedini-site-header .site-tabs{
+    flex:1 1 100%;
+    justify-content:flex-start;
+    width:100%;
+    gap:23px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scrollbar-width:thin;
+    -webkit-overflow-scrolling:touch;
+  }
+}
+@media(max-width:700px){
+  body .page{padding:0 14px 28px}
+  body.vedini-home .page{padding:0 14px 28px}
+  body .page .vedini-site-header{min-height:0;margin-bottom:21px;padding:14px 0 6px;gap:7px}
+  body.vedini-home .page .vedini-site-header{margin-bottom:0}
+  body .page .vedini-site-header .vedini-brand{gap:10px}
+  body .page .vedini-site-header .vedini-mark{flex-basis:46px;width:46px;height:46px}
+  body .page .vedini-site-header .vedini-mark img{width:46px;height:46px}
+  body .page .vedini-site-header .vedini-wordmark{font-size:30px}
+  body .page .vedini-site-header .vedini-brand-tagline{font-size:9.5px;letter-spacing:.09em}
+  body .page .vedini-site-header .site-tabs{gap:25px;padding:0 0 3px;scroll-snap-type:x proximity}
+  body .page .vedini-site-header .site-tab{
+    min-height:45px;
+    padding:10px 1px 9px;
+    font-size:16px;
+    scroll-snap-align:start;
+  }
+  body .page .vedini-site-footer{margin-top:42px}
+}
+@media(prefers-reduced-motion:reduce){
+  body .page .vedini-site-header .site-tab{transition:none}
+}
+
+
+/* Fast-reader handoff: visible feedback while the first śloka is prepared. */
+.reader-page .vedini-reader-loading{
+  display:flex;align-items:center;justify-content:center;min-height:145px;
+  margin:13px 0 20px;padding:25px;border:1px solid #dce5d8;border-radius:16px;
+  background:linear-gradient(110deg,#f1f5ee,#fffdf8 70%);
+  color:#486a53;font:500 16px/1.6 Georgia,"Times New Roman",serif;text-align:center;
+}
+
+
+/* Divine Names is part of the Lalitā collection; it receives the same site chrome. */
+body .page.names-reference{
+ max-width:1320px;min-height:100vh;margin:0 auto;
+ padding:0 clamp(18px,3.4vw,48px) 42px;
+ background:var(--ved-brand-paper,#fdfbf7);
+}
+body .page.names-reference .vedini-site-header{margin-bottom:21px}
+@media(max-width:650px){body .page.names-reference{padding:0 14px 28px}}
+
+
+/* Shared sticky shell, applies to home, library, information, and every reader. */
+html {scroll-padding-top:calc(var(--vedini-site-header-height, 98px) + 16px)}
+body .page .vedini-site-header {
+  position:sticky!important;top:0!important;z-index:125!important;
+  background:rgba(253,251,247,.975)!important;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:none;
+  transition:box-shadow .2s ease;
+}
+body .page .vedini-site-header.vedini-scrolled{
+  box-shadow:0 5px 18px rgba(40,66,48,.10);
+}
+body.reader-page .study-main-content>.lalita-reader-toolbar,
+body .reader-page .study-main-content>.lalita-reader-toolbar{
+  top:var(--vedini-site-header-height,98px)!important;
+  z-index:65!important;
+}
+body .reader-page .study-main-content>.sticky-verse-navigation{
+  top:calc(var(--vedini-site-header-height,98px) + var(--lalita-toolbar-height,60px))!important;
+  z-index:64!important;
+}
+body .reader-page .study-main-content .card,
+body .reader-page .study-main-content [id^="verse-"],
+body .reader-page .study-main-content [id^="dhyana-"]{
+  scroll-margin-top:calc(var(--vedini-site-header-height,98px) + var(--lalita-reading-offset,155px))!important;
+}
+body .reader-page .practice-dock,
+body .names-reference .practice-dock,
+body .vidura-page .vidura-player {
+  top:calc(var(--vedini-site-header-height,98px) + 10px);
+  max-height:calc(100dvh - var(--vedini-site-header-height,98px) - 22px);
+}
+body .vidura-page .vidura-card,
+body .vidura-page [id^="vidura-verse-"]{
+  scroll-margin-top:calc(var(--vedini-site-header-height,98px) + 28px)!important;
+}
+@media(max-width:620px){
+  body .reader-page .practice-dock:not(.namavali-workspace .practice-dock){
+    top:auto!important;
+  }
+}
+/* Match Viduranīti's introduction to the Lalitā reader, not a separate hero. */
+body .page .vidura-intro.vedini-reader-intro{
+  padding:0!important;margin:0 0 12px!important;text-align:left!important;
+  border:0!important;background:transparent!important;border-radius:0!important;
+}
+body .page .vidura-intro.vedini-reader-intro .top{justify-content:flex-start}
+body .page .vidura-intro.vedini-reader-intro h1{
+  margin:4px 0 10px!important;
+  font-size:clamp(28px,4vw,41px)!important;
+  line-height:1.25!important;
+  color:var(--ved-brand-forest,#264d40)!important;
+}
+body .page .vidura-intro.vedini-reader-intro details.about-lalita{
+  width:100%;max-width:none!important;
+  margin:0 0 12px;padding:8px 13px;
+  background:#f8faf5;border:1px solid #d9e4d8;border-radius:11px;
+  text-align:left;
+}
+body .page .vidura-intro.vedini-reader-intro details.about-lalita summary{
+  font:500 14px/1.55 Georgia,serif;color:#3a654b;
+}
+body .page .vidura-intro.vedini-reader-intro .about-lalita-body{font:15px/1.75 Georgia,serif;color:#536356}
+@media(prefers-reduced-motion:reduce){
+  body .page .vedini-site-header{transition:none}
+}
+
+
+/* Shared Library hover/focus/touch dropdown. All pages use the same shell. */
+body .page .vedini-site-header{overflow:visible!important}
+body .page .vedini-site-header .site-tabs{overflow:visible!important;align-items:center}
+body .page .vedini-site-header .vedini-library-nav{
+ position:relative;display:inline-flex;align-items:center;gap:1px;
+ flex:none;min-width:0;z-index:180;
+}
+body .page .vedini-site-header .vedini-library-nav .site-tab{
+ flex:none!important;min-height:46px;
+}
+body .page .vedini-site-header .vedini-library-toggle{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:2px 4px 6px;min-height:40px;min-width:24px;
+ border:0;border-radius:8px;background:transparent;
+ color:#566f5d;box-shadow:none;
+ font:500 20px/1 Georgia,serif;cursor:pointer;
+}
+body .page .vedini-site-header .vedini-library-toggle:hover,
+body .page .vedini-site-header .vedini-library-toggle[aria-expanded="true"]{
+ background:#ebf2ea;color:#285a41;
+}
+body .page .vedini-site-header .vedini-library-toggle:focus-visible{
+ outline:2px solid #3b7754;outline-offset:2px;
+}
+body .page .vedini-site-header .vedini-library-menu{
+ display:none;position:absolute;
+ top:calc(100% + 2px);right:-12px;width:min(310px,calc(100vw - 28px));
+ padding:10px;border:1px solid #d5e1d3;border-radius:15px;
+ background:#fffefa;box-shadow:0 14px 36px rgba(35,66,48,.15);
+ text-align:left;z-index:250;
+}
+body .page .vedini-site-header .vedini-library-nav.is-open .vedini-library-menu{
+ display:grid;gap:3px;
+}
+body .page .vedini-site-header .vedini-library-menu-heading{
+ display:block;padding:8px 10px 6px;color:#8c765b;
+ font:650 10px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:.13em;text-transform:uppercase;
+}
+body .page .vedini-site-header .vedini-library-menu a{
+ display:block;min-height:42px;padding:11px 12px;
+ border:0;border-radius:9px;background:transparent;
+ color:#355741;text-decoration:none;
+ font:400 16px/1.35 Georgia,"Times New Roman",serif;
+ white-space:normal;
+}
+body .page .vedini-site-header .vedini-library-menu a:hover,
+body .page .vedini-site-header .vedini-library-menu a:focus-visible{
+ background:#edf4eb;color:#24523b;
+}
+body .page .vedini-site-header .vedini-library-menu a[aria-current="page"]{font-weight:650}
+body .page .vedini-site-header .vedini-library-menu a.vedini-library-menu-all{
+ margin-top:5px;border-top:1px solid #e4ebe2;border-radius:0;
+ color:#677d69;font:550 13px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media(max-width:1000px){
+ body .page .vedini-site-header .site-tabs{
+  flex:1 1 100%!important;
+  width:100%!important;max-width:100%!important;
+  justify-content:flex-start!important;
+  flex-wrap:wrap!important;
+  gap:8px clamp(13px,3vw,25px)!important;
+  overflow:visible!important;
+  padding:0!important;
+ }
+ body .page .vedini-site-header .vedini-library-menu{
+  left:0;right:auto;
+ }
+}
+@media(max-width:700px){
+ body .page .vedini-site-header .site-tabs{
+  gap:5px clamp(10px,2.3vw,16px)!important;
+ }
+ body .page .vedini-site-header .site-tab{
+  font-size:15.5px!important;min-height:42px!important;
+ }
+ body .page .vedini-site-header .vedini-library-nav .site-tab{min-height:42px!important}
+ body .page .vedini-site-header .vedini-library-toggle{min-height:38px}
+}
+
+
+/* Consistent reading menus: use the same quiet underline treatment
+   as Vedini's main navigation, including after changing reader modes.
+   Never alter tab links, audio buttons or scripture content. */
+body .page .lalita-view-switcher{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ flex-wrap:wrap!important;gap:clamp(12px,2.3vw,28px)!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-bottom:1px solid #e2e8df!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;min-width:0!important;
+}
+body .page .lalita-view-switcher a{
+ display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;min-height:44px!important;
+ width:auto!important;margin:0!important;padding:10px 2px 8px!important;
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#526b5c!important;
+ font:500 16px/1.4 Georgia,"Times New Roman",serif!important;
+ text-decoration:none!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+body .page .lalita-view-switcher a:hover:not([aria-current="page"]),
+body .page .lalita-view-switcher a:focus-visible{
+ color:#274e3c!important;background:transparent!important;
+ border-bottom-color:#cbb69a!important;
+}
+body .page .lalita-view-switcher a[aria-current="page"]{
+ color:#264d40!important;font-weight:650!important;
+ background:transparent!important;border-bottom-color:#b18c5a!important;
+}
+body .page .lalita-view-switcher a:focus-visible{
+ outline:2px solid #51785f!important;outline-offset:2px!important;
+}
+/* Dhyana/Sloka are reader tabs, not large competing buttons. */
+body .reader-page .verse-type-tabs{
+ display:inline-flex!important;align-items:center!important;
+ gap:clamp(9px,1.5vw,17px)!important;margin:0!important;
+ border:0!important;background:transparent!important;
+}
+body .reader-page .verse-type-tabs button{
+ display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-height:36px!important;
+ margin:0!important;padding:7px 2px 5px!important;
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#516a5a!important;
+ font:500 13px/1.4 Georgia,"Times New Roman",serif!important;
+ white-space:nowrap!important;cursor:pointer;
+}
+body .reader-page .verse-type-tabs button[aria-pressed="true"]{
+ border-bottom-color:#b18c5a!important;
+ background:transparent!important;color:#264d40!important;
+ font-weight:650!important;
+}
+body .reader-page .verse-type-tabs button:hover,
+body .reader-page .verse-type-tabs button:focus-visible{
+ border-bottom-color:#cbb69a!important;
+ background:transparent!important;color:#264d40!important;
+}
+body .reader-page .verse-type-tabs button:focus-visible{
+ outline:2px solid #51785f!important;outline-offset:2px!important;
+}
+/* Viduraniti's previous/next navigation uses matching editorial type
+   while keeping its original actions and verse-position indicator. */
+body .vidura-page .vidura-verse-navigation{
+ display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;
+ border-top:1px solid #e2e8df!important;
+ padding-top:7px!important;
+}
+body .vidura-page .vidura-verse-navigation button{
+ border:0!important;border-bottom:2px solid transparent!important;
+ border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#526b5c!important;
+ padding:9px 4px 7px!important;
+ min-height:40px!important;
+ font:500 15px/1.4 Georgia,"Times New Roman",serif!important;
+}
+body .vidura-page .vidura-verse-navigation button:hover:not(:disabled),
+body .vidura-page .vidura-verse-navigation button:focus-visible{
+ background:transparent!important;color:#264d40!important;
+ border-bottom-color:#b18c5a!important;
+}
+body .vidura-page .vidura-verse-navigation span{
+ font:500 13px/1.5 Georgia,"Times New Roman",serif!important;
+ color:#617564!important;
+}
+/* Shared scripture type scale. Match Sanskrit and Kannada point sizes within
+   each reading surface, while retaining separate fonts appropriate to scripts. */
+body .reader-page .verse-script.devanagari,
+body .reader-page .verse-script.kannada{
+ font-size:clamp(22px,2.2vw,27px)!important;
+ line-height:1.86!important;font-weight:500!important;
+ letter-spacing:0!important;
+}
+body .reader-page .full-script[lang="sa"],
+body .reader-page .full-script[lang="kn"],
+body .vidura-page .vidura-script[lang="sa"],
+body .vidura-page .vidura-script[lang="kn"]{
+ font-size:clamp(21px,2.15vw,26px)!important;
+ line-height:1.85!important;font-weight:500!important;
+ letter-spacing:0!important;
+}
+body .page.names-reference .namavali-dev[lang="sa"],
+body .page.names-reference .namavali-dev[lang="kn"]{
+ font-size:clamp(18px,1.75vw,21px)!important;
+ line-height:1.7!important;font-weight:550!important;
+ letter-spacing:0!important;
+}
+body .reader-page .verse-script.devanagari,
+body .reader-page .full-script[lang="sa"],
+body .vidura-page .vidura-script[lang="sa"],
+body .page.names-reference .namavali-dev[lang="sa"]{
+ font-family:"Noto Serif Devanagari","Kohinoor Devanagari",serif!important;
+}
+body .reader-page .verse-script.kannada,
+body .reader-page .full-script[lang="kn"],
+body .vidura-page .vidura-script[lang="kn"],
+body .page.names-reference .namavali-dev[lang="kn"]{
+ font-family:"Noto Serif Kannada","Kannada Sangam MN","Kannada MN",serif!important;
+}
+/* Scroll offsets must account for the actual measured sticky header.
+   Secondary bars stay below it even if the header gains a second row. */
+body .reader-page .study-main-content>.lalita-reader-toolbar{
+ top:calc(var(--vedini-site-header-height,98px) + 1px)!important;
+ z-index:65!important;
+}
+body .reader-page .study-main-content>.sticky-verse-navigation{
+ top:calc(var(--vedini-site-header-height,98px) + var(--lalita-toolbar-height,60px) + 1px)!important;
+ z-index:64!important;
+}
+/* Avoid menu overlap on narrow viewports, but retain the same typography. */
+@media(max-width:700px){
+ body .page .lalita-view-switcher{
+  gap:clamp(8px,2.6vw,17px)!important;
+ }
+ body .page .lalita-view-switcher a{
+  flex:0 1 auto!important;min-height:42px!important;
+  padding:9px 1px 7px!important;font-size:clamp(13px,3.8vw,15px)!important;
+ }
+ body .reader-page .verse-type-tabs{gap:9px!important}
+ body .reader-page .verse-type-tabs button{
+  min-height:34px!important;font-size:12px!important;
+  padding:6px 2px 5px!important;
+ }
+ body .reader-page .verse-script.devanagari,
+ body .reader-page .verse-script.kannada,
+ body .reader-page .full-script[lang="sa"],
+ body .reader-page .full-script[lang="kn"],
+ body .vidura-page .vidura-script[lang="sa"],
+ body .vidura-page .vidura-script[lang="kn"]{
+  font-size:22px!important;line-height:1.8!important;
+ }
+ body .page.names-reference .namavali-dev[lang="sa"],
+ body .page.names-reference .namavali-dev[lang="kn"]{
+  font-size:19px!important;
+ }
+}
+
+
+/* Reader-level parity wins over older per-card font declarations.
+   The older source stylesheet sets conflicting !important sizes on certain
+   Sanskrit and Kannada script cards; these must not vary on mode changes. */
+body main.page.reader-page #reader .verse-script.devanagari,
+body main.page.reader-page #reader .verse-script.kannada{
+ font-size:clamp(22px,2.1vw,27px)!important;
+ line-height:1.84!important;
+ font-weight:500!important;
+ letter-spacing:0!important;
+}
+@media(max-width:700px){
+ body main.page.reader-page #reader .verse-script.devanagari,
+ body main.page.reader-page #reader .verse-script.kannada{
+  font-size:22px!important;
+  line-height:1.82!important;
+ }
+}
+
+/* Reader headers: full-width opaque sticky surface integrated with the hero.
+   The old inset, translucent floating rectangle visibly covered the
+   introductory text during scrolling. Keep site navigation and dropdowns. */
+body main.page.reader-page,
+body main.page.vidura-page,
+body main.page.names-reference{
+ --vedini-reader-gutter:clamp(18px,3.4vw,48px);
+}
+body main.page.reader-page > .vedini-site-header,
+body main.page.vidura-page > .vedini-site-header,
+body main.page.names-reference > .vedini-site-header{
+ box-sizing:border-box!important;
+ width:calc(100% + 2 * var(--vedini-reader-gutter))!important;
+ max-width:none!important;
+ min-height:84px!important;
+ margin:0 calc(-1 * var(--vedini-reader-gutter)) 17px!important;
+ padding:12px var(--vedini-reader-gutter)!important;
+ background:#fdfbf7!important;
+ border:0!important;border-bottom:1px solid #dce5d9!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ position:sticky!important;top:0!important;z-index:125!important;
+}
+body main.page.reader-page > .vedini-site-header.vedini-scrolled,
+body main.page.vidura-page > .vedini-site-header.vedini-scrolled,
+body main.page.names-reference > .vedini-site-header.vedini-scrolled{
+ background:#fdfbf7!important;
+ box-shadow:0 3px 12px rgba(31,71,46,.065)!important;
+}
+@media(max-width:700px){
+ body main.page.reader-page,
+ body main.page.vidura-page,
+ body main.page.names-reference{--vedini-reader-gutter:14px}
+ body main.page.reader-page > .vedini-site-header,
+ body main.page.vidura-page > .vedini-site-header,
+ body main.page.names-reference > .vedini-site-header{
+  padding:10px var(--vedini-reader-gutter)!important;
+  margin-bottom:12px!important;
+ }
+}

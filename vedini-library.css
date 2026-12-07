@@ -1,0 +1,64 @@
+/* Vedini Library — preview only. All links and content remain static and accessible. */
+.vedini-library .library-trail{display:flex;gap:9px;align-items:center;font:13px/1.5 Georgia,serif;color:#7b847a;margin:5px 0 15px}
+.vedini-library .library-trail a{text-decoration:none;color:#416850}
+.vedini-library .library-trail a:hover{text-decoration:underline;text-underline-offset:4px}
+.vedini-library .library-hero{
+ padding:clamp(34px,6vw,69px) clamp(24px,5vw,60px);
+ margin:12px 0 34px;
+ border:1px solid #e0e4d9;border-radius:24px;
+ background:radial-gradient(circle at 90% 15%,#f8eae6,transparent 36%),linear-gradient(115deg,#eef3e9,#fffbf3 70%);
+}
+.vedini-library .library-kicker,.vedini-library .section-kicker{
+ font:700 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#9a775b;letter-spacing:.18em;text-transform:uppercase;margin:0 0 14px
+}
+.vedini-library .library-hero h1{font:400 clamp(39px,5vw,62px)/1.15 Georgia,serif;letter-spacing:-.045em;color:#284f40;margin:0 0 17px}
+.vedini-library .library-hero>p:not(.library-kicker){max-width:660px;margin:0;color:#506556;font:17px/1.8 Georgia,serif}
+.vedini-library .library-quicklinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.vedini-library .library-quicklinks a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;padding:10px 17px;background:#fffdfa;border:1px solid #d6dfd2;border-radius:999px;color:#2f5844;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:43px}
+.vedini-library .library-quicklinks a:hover{border-color:#90ad94;background:#f2f7ef}
+.vedini-library .library-section{max-width:1180px;margin:0 auto 58px;scroll-margin-top:28px}
+.vedini-library .library-section-heading{display:flex;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:22px;border-bottom:1px solid #e7e5dc;padding-bottom:17px}
+.vedini-library .library-section-heading h2{margin:0;font:400 clamp(27px,3vw,36px)/1.25 Georgia,serif;letter-spacing:-.028em;color:#2a523f}
+.vedini-library .library-section-heading p{margin:0;color:#758175;font:13px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.vedini-library .library-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.vedini-library .library-card{
+ display:flex;flex-direction:column;min-height:296px;padding:clamp(23px,3vw,35px);border:1px solid #dae3d9;border-radius:20px;
+ background:#fffdf8;box-shadow:0 8px 26px rgba(35,64,46,.045);text-decoration:none;color:#34503d;transition:transform .18s,box-shadow .18s
+}
+.vedini-library .library-card:first-child{background:linear-gradient(120deg,#eef5eb,#fffef9 70%)}
+.vedini-library .library-card:nth-child(2){background:linear-gradient(120deg,#f9f0eb,#fffefa 70%);border-color:#e5dad2}
+.vedini-library .library-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(35,64,46,.11)}
+.vedini-library .card-topline{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.vedini-library .card-category{color:#8d715c;font:700 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.085em;text-transform:uppercase}
+.vedini-library .card-ready{display:inline-flex;align-items:center;gap:6px;font:600 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#3c7654}
+.vedini-library .card-ready:before{content:"";width:6px;height:6px;border-radius:50%;background:#719974}
+.vedini-library .library-card h3{margin:30px 0 7px;font:400 clamp(25px,2.8vw,34px)/1.2 Georgia,serif;color:#2a5544;letter-spacing:-.035em}
+.vedini-library .card-dev{margin:0 0 12px;font:20px/1.65 "Noto Serif Devanagari","Kohinoor Devanagari",serif;color:#647d65}
+.vedini-library .card-description{max-width:490px;margin:0 0 19px;font:15px/1.72 Georgia,serif;color:#52685a}
+.vedini-library .card-open{margin-top:auto;font:600 13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#285941}
+.vedini-library .library-planned{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vedini-library .planned-item{padding:20px 22px;border:1px solid #e5e4da;border-radius:16px;background:#faf9f5}
+.vedini-library .planned-item h3{margin:0 0 7px;font:400 20px/1.3 Georgia,serif;color:#4d6652}
+.vedini-library .planned-item p{margin:0 0 9px;color:#7a8978;font:16px/1.6 "Noto Serif Devanagari","Kohinoor Devanagari",serif}
+.vedini-library .library-planned{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vedini-library .planned-item span{color:#8b8275;font:650 11px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.055em;text-transform:uppercase}
+.vedini-library .library-features{padding:38px clamp(22px,4vw,46px);border-radius:22px;border:1px solid #dee7da;background:#f2f5ee}
+.vedini-library .library-features h2{margin:0 0 10px;font:400 clamp(27px,3vw,36px)/1.2 Georgia,serif;color:#2c543f}
+.vedini-library .library-features .features-intro{font:16px/1.75 Georgia,serif;color:#4e6756;margin:0 0 25px}
+.vedini-library .features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.vedini-library .feature-item{padding:0 7px}
+.vedini-library .feature-index{color:#af8d66;font:700 12px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.13em}
+.vedini-library .feature-item h3{font:400 23px/1.25 Georgia,serif;color:#2c5540;margin:8px 0}
+.vedini-library .feature-item p{font:14px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#526c5d;margin:0}
+.vedini-library .feature-hint{font:14px/1.65 Georgia,serif;color:#657a69;margin:28px 0 0;padding-top:18px;border-top:1px solid #d8e3d7}
+.vedini-library a:focus-visible{outline:3px solid #6b8b73;outline-offset:3px}
+@media(max-width:760px){
+ .vedini-library .library-cards{grid-template-columns:1fr}
+ .vedini-library .library-planned{grid-template-columns:1fr}
+ .vedini-library .features-grid{grid-template-columns:1fr;gap:20px}
+ .vedini-library .library-card{min-height:260px}
+ .vedini-library .library-card h3{margin-top:18px}
+ .vedini-library .library-hero{padding:36px 23px}
+ .vedini-library .library-features{padding:28px 24px}
+}
+@media(prefers-reduced-motion:reduce){.vedini-library .library-card{transition:none}}

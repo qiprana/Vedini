@@ -1,0 +1,221 @@
+/* Viduranīti reading modes and phrase study use Lalitā's established language,
+   navigation, player, and word-meaning patterns, without replacing verse data. */
+body .vidura-page .vidura-reader-toolbar .vidura-view-switcher{
+ order:0!important;flex:0 0 auto!important;
+ display:flex!important;flex-wrap:nowrap!important;gap:16px!important;
+ align-items:center!important;min-width:0!important;
+ margin:0 auto 0 0!important;padding:0!important;
+ border:0!important;border-bottom:1px solid #e2e8df!important;
+}
+body .vidura-page .vidura-reader-toolbar .vidura-view-switcher a{
+ white-space:nowrap!important;min-height:44px!important;
+}
+body .vidura-page .vidura-reader-toolbar .vidura-search{
+ order:1!important;flex:1 1 230px!important;width:auto!important;min-width:0!important;max-width:360px!important;
+}
+body .vidura-page .vidura-reader-toolbar .vedini-reading-controls{order:2!important;flex:0 0 auto!important}
+body .vidura-page .vidura-study-main > .vidura-reader-toolbar{
+ gap:10px!important;justify-content:space-between!important;
+}
+body .vidura-page #vidura-verse-index.vedini-vidura-verse-nav{
+ top:calc(var(--vedini-site-header-height,98px) + var(--vidura-toolbar-height,70px) + 8px)!important;
+}
+body .vidura-page .vidura-study-main .vidura-card{
+ scroll-margin-top:calc(var(--vedini-site-header-height,98px) + var(--vidura-toolbar-height,70px) + 95px)!important;
+}
+body .vidura-page .vidura-study-main .vidura-card-head{align-items:baseline}
+body .vidura-page .vidura-study-main .vidura-card-head h2{
+ font:500 clamp(17px,1.65vw,21px)/1.45 Georgia,"Times New Roman",serif!important;
+ color:#305740!important;
+}
+body .vidura-page .vidura-study-main .vidura-inline-chant{
+ background:#fffdfa!important;border:1px solid #d1ddd0!important;
+ border-radius:11px!important;padding:12px 13px!important;
+}
+body .vidura-page .vidura-inline-chant-head{
+ font:600 16px/1.4 Georgia,serif!important;
+ color:#315b46!important;margin-bottom:8px!important;
+}
+body .vidura-page .vidura-inline-chant-head span{
+ font:600 12px/1.4 system-ui,sans-serif!important;
+ background:#f0f4ec!important;
+}
+body .vidura-page #vidura-part-picker{display:block!important;margin:0!important;border:1px solid #d6e1d5!important;border-radius:9px!important;overflow:hidden}
+body .vidura-page #vidura-part-picker>.vidura-part.vidura-study-phrase{
+ display:grid!important;grid-template-columns:34px minmax(0,1fr)!important;
+ grid-template-areas:"listen meaning"!important;align-items:start!important;
+ gap:6px!important;min-width:0!important;
+ padding:0 7px!important;margin:0!important;background:#fffdfa!important;
+ border:0!important;border-bottom:1px solid #e1e9e0!important;border-radius:0!important;
+ box-shadow:none!important;outline:0!important;
+}
+body .vidura-page #vidura-part-picker>.vidura-part.vidura-study-phrase:last-child{border-bottom:0!important}
+body .vidura-page #vidura-part-picker>.vidura-part.active{background:#eef7ee!important;box-shadow:inset 3px 0 #7aa188!important}
+body .vidura-page #vidura-part-picker .vidura-phrase-audio{
+ grid-area:listen!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ width:31px!important;min-width:31px!important;height:32px!important;
+ min-height:32px!important;margin:11px 0 0!important;padding:0!important;
+ background:#f2f7ef!important;color:#3c694d!important;
+ border:1px solid #c6d9c7!important;border-radius:9px!important;
+ font:600 18px/1 Georgia,serif!important;cursor:pointer!important;
+}
+body .vidura-page #vidura-part-picker .vidura-phrase-audio:disabled{opacity:.35!important;cursor:not-allowed!important}
+body .vidura-page #vidura-part-picker .vidura-phrase-audio:hover:not(:disabled){background:#e5f1e3!important}
+body .vidura-page #vidura-part-picker .vidura-part-meaning.name-details{
+ grid-area:meaning!important;display:block!important;min-width:0!important;
+ margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ overflow:hidden!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-meaning>summary{
+ position:relative!important;display:block!important;
+ padding:10px 28px 11px 3px!important;margin:0!important;
+ list-style:none!important;background:transparent!important;
+ cursor:pointer!important;color:#315b46!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-meaning>summary::-webkit-details-marker{display:none}
+body .vidura-page #vidura-part-picker .vidura-part-meaning>summary::before{display:none!important}
+body .vidura-page #vidura-part-picker .vidura-part-meaning>summary::after{
+ content:"⌄"!important;position:absolute!important;right:6px!important;top:10px!important;
+ color:#4c745b!important;font:600 18px/1.3 Georgia,serif!important;
+ transition:transform .17s ease;
+}
+body .vidura-page #vidura-part-picker .vidura-part-meaning[open]>summary::after{transform:rotate(180deg)}
+body .vidura-page #vidura-part-picker .vidura-part-meaning[open]>summary{background:#f1f7ef!important}
+body .vidura-page #vidura-part-picker .vidura-part-meaning>summary:hover{background:#f2f7ef!important}
+body .vidura-page #vidura-part-picker .vidura-phrase-summary-grid{
+ display:grid!important;grid-template-columns:minmax(0,54%) minmax(0,46%)!important;
+ align-items:start!important;gap:10px!important;min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .vidura-phrase-identity{
+ display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;
+ gap:3px 9px!important;min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .name-number{
+ font:600 12px/1.5 Georgia,serif!important;color:#63806a!important;
+}
+body .vidura-page #vidura-part-picker .name-written{
+ color:#2c4938!important;font:600 18px/1.55 "Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",Georgia,serif!important;
+ overflow-wrap:anywhere!important;
+}
+body .vidura-page #vidura-part-picker .name-roman{
+ color:#5d7966!important;font:400 14px/1.55 Georgia,serif!important;overflow-wrap:anywhere!important;
+}
+body .vidura-page #vidura-part-picker .name-essence{
+ color:#405b48!important;font:400 14px/1.6 Georgia,serif!important;
+ overflow-wrap:anywhere!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-meaning-body{
+ padding:11px 12px 13px!important;background:#fffefa!important;
+ border-top:1px solid #e1e9df!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-meaning-body h4{
+ color:#315c45!important;font:600 13px/1.5 system-ui,sans-serif!important;
+ margin:0 0 9px!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word-grid{
+ display:block!important;border:1px solid #d4ded4!important;
+ border-radius:10px!important;background:#fff!important;overflow:hidden!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word{
+ display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
+ align-items:center!important;gap:12px!important;
+ margin:0!important;padding:10px 12px!important;
+ border:0!important;border-bottom:1px solid #e5e9e1!important;
+ background:#fff!important;min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word:nth-child(odd){background:#f7f9f5!important}
+body .vidura-page #vidura-part-picker .vidura-part-word:last-child{border-bottom:0!important}
+body .vidura-page #vidura-part-picker .vidura-part-word span:first-child{
+ display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;
+ gap:4px 9px!important;min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word b{
+ font:600 17px/1.55 "Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",Georgia,serif!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word small{
+ font:400 13px/1.5 Georgia,serif!important;color:#677c6e!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word span:last-child{
+ font:400 14px/1.65 Georgia,serif!important;color:#405745!important;
+}
+/* Full Chanting: all 27 passages in the original order, with minimal controls
+   and full-language text. The one primary player handles audio. */
+body .vidura-page .vidura-full-note{
+ margin:0 0 12px;padding:8px 12px;border-left:3px solid #a7bea6;
+ background:#f7faf4;color:#5b7665;font:13px/1.65 Georgia,serif;
+}
+body .vidura-page .vidura-full-note[hidden]{display:none!important}
+body .vidura-page .vidura-full-list{display:grid;grid-template-columns:1fr;gap:14px}
+body .vidura-page .vidura-full-card{margin:0!important;padding:23px 25px!important}
+body .vidura-page .vidura-full-card .vidura-card-head{gap:12px}
+body .vidura-page .vidura-full-card .vidura-start-here{
+ flex:0 0 auto!important;min-height:36px!important;padding:7px 10px!important;
+ border:1px solid #b8cbb8!important;border-radius:8px!important;
+ color:#3b6b4a!important;background:#f7fbf6!important;
+ font:500 13px Georgia,serif!important;cursor:pointer!important;
+}
+body .vidura-page .vidura-full-card .vidura-full-reading{padding:16px 2px 11px}
+body .vidura-page .vidura-full-card .vidura-script{
+ font-size:clamp(22px,2.1vw,27px)!important;line-height:1.9!important;white-space:pre-line;
+}
+body .vidura-page .vidura-full-card .vidura-iast{
+ font-size:clamp(16px,1.5vw,18px)!important;line-height:1.7!important;white-space:pre-line;
+}
+body .vidura-page .vidura-full-card .vidura-full-meaning{
+ padding:10px 0 8px;border-top:1px solid #e1e9df;
+}
+body .vidura-page .vidura-full-card .vidura-full-meaning h3{
+ font:600 13px/1.4 system-ui,sans-serif!important;
+ color:#38614b!important;margin:0 0 6px!important;
+}
+body .vidura-page .vidura-full-card .vidura-full-deeper{
+ margin:5px 0 0!important;background:#f7faf5!important;
+ border:1px solid #d6e2d3!important;border-radius:9px!important;
+}
+body .vidura-page .vidura-full-card .vidura-full-deeper summary{
+ padding:9px 12px!important;font:600 13px system-ui,sans-serif!important;
+ color:#315c45!important;cursor:pointer!important;
+}
+body .vidura-page .vidura-full-card .vidura-full-deeper .vidura-details-body{padding:12px!important}
+@media(max-width:1020px){
+ body .vidura-page .vidura-reader-toolbar .vidura-view-switcher{
+  flex:1 1 100%!important;gap:21px!important;
+ }
+ body .vidura-page .vidura-reader-toolbar .vidura-search{
+  flex:1 1 0!important;max-width:none!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-reader-toolbar{
+  flex-wrap:wrap!important;justify-content:flex-start!important;
+ }
+}
+@media(max-width:650px){
+ body .vidura-page .vidura-reader-toolbar .vidura-view-switcher{
+  flex:1 1 100%!important;gap:16px!important;
+ }
+ body .vidura-page .vidura-reader-toolbar .vidura-view-switcher a{
+  min-height:39px!important;padding:8px 1px!important;font-size:14px!important;
+ }
+ body .vidura-page #vidura-part-picker .vidura-phrase-summary-grid{
+  grid-template-columns:1fr!important;gap:3px!important;
+ }
+ body .vidura-page .vidura-full-card{padding:14px 12px!important}
+ body .vidura-page #vidura-part-picker .vidura-part-word{
+  grid-template-columns:1fr!important;gap:3px!important;padding:9px!important;
+ }
+ body .vidura-page #vidura-part-picker .name-written{font-size:17px!important}
+}
+
+/* Mobile's historical Vidura search rule forced nowrap with high specificity.
+   Allow tabs their own row and keep Search + Sanskrit/IAST on a usable second row. */
+@media(max-width:1020px){
+ body .vidura-page .vidura-study-main > .vidura-toolbar.vidura-reader-toolbar{
+  flex-wrap:wrap!important;
+  align-items:center!important;
+ }
+ body .vidura-page .vidura-study-main > .vidura-toolbar.vidura-reader-toolbar .vidura-view-switcher{
+  flex:1 1 100%!important;
+  width:100%!important;
+ }
+}

@@ -46,33 +46,38 @@
   .name-ref-table td:nth-child(3)::before{content:"Simple meaning"}
   .name-ref-table td:nth-child(4)::before{content:"Benefit"}
 }
-</style></head>
-<body><main class="names-reference reader-page">
+</style>
+<link rel="icon" href="../assets/vedini-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vedini-identity.css?v=20261206-integrated-header-v5">
+<link rel="stylesheet" href="../vedini-collection-hero.css?v=20261206-hero1">
+<link rel="stylesheet" href="../vedini-kannada-iast.css?v=20261206-sanskrit-v2">
+<link rel="stylesheet" href="../vedini-reader-layout.css?v=20261206-symbol-insights-v6">
+  <script defer src="../vedini-shell.js?v=20261206-menu-tap-v3"></script>
+<script defer src="../vedini-kannada-iast.js?v=20261206-simple-roman-v2"></script>
+</head>
+<body><main class="page names-reference reader-page">
 <header class="reader-header vedini-site-header">
-  <a href="../index.html" class="vedini-brand" aria-label="Vedini home">
-    <span class="vedini-mark" aria-hidden="true">
-      <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#396d52" stroke-width="1.6" stroke-linejoin="round" fill="#d7e8d4">
-          <path d="M24 29C18 23 19 15 24 8c5 7 6 15 0 21Z"/>
-          <path d="M22.7 31C15 29 11 24 10 16c8 2 13 7 12.7 15Z"/>
-          <path d="M25.3 31C33 29 37 24 38 16c-8 2-13 7-12.7 15Z"/>
-          <path d="M23 34C15 37 9 36 5 29c9-3 15-1 18 5Z"/>
-          <path d="M25 34c8 3 14 2 18-5-9-3-15-1-18 5Z"/>
-        </g>
-        <path d="M13 40c6-3 16-3 22 0" fill="none" stroke="#396d52" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </span>
+  <a class="vedini-brand" href="../index.html" aria-label="Vedini home">
+    <span class="vedini-mark" aria-hidden="true"><img src="../assets/vedini-emblem.svg" alt="" width="60" height="60"></span>
     <span class="vedini-brand-copy"><span class="vedini-wordmark">Vedini</span><span class="vedini-brand-tagline">Listen · Chant · Understand</span></span>
   </a>
   <nav class="site-tabs" aria-label="Main navigation">
-    <a href="../index.html" class="site-tab">Home</a>
-    <a href="../guide.html" class="site-tab">How to Use</a>
-    <a href="../purpose.html" class="site-tab">Why Vedini</a>
-    <a href="../acknowledgements.html" class="site-tab">Acknowledgements</a>
-    <a href="../contact.html" class="site-tab">Contact</a>
+    <a class="site-tab" href="../index.html">Home</a>
+    <a class="site-tab active" href="../library.html">Library</a>
+    <a class="site-tab" href="../purpose.html">About</a>
   </nav>
 </header>
-<h1>Lalitā Sahasranāma · Nāmāvalī</h1>
+<section class="vedini-collection-hero vedini-namavali-hero" aria-labelledby="namavali-title">
+  <div class="top"><h1 id="namavali-title">Lalitā Sahasranāma</h1></div>
+  <p class="vedini-hero-subtitle">Nāmāvalī · 1,000 divine names</p>
+  <details class="about-lalita">
+    <summary>About Nāmāvalī</summary>
+    <div class="about-lalita-body">
+      <p>Explore the thousand divine names of Śrī Lalitā Tripurasundarī through their mantras, meanings, and contemplative associations.</p>
+      <p>The names are presented for recitation, study, and reflection. For the ślokas with word-by-word explanations and chanting practice, see <a href="./index.html">Study ślokas</a>.</p>
+    </div>
+  </details>
+</section>
 <div class="lalita-language-bar"><div class="language-toggle" role="group" aria-label="Sanskrit reading script"><button type="button" class="toggle chosen" data-lalita-language="dev" aria-pressed="true">देवनागरी</button><button type="button" class="toggle" data-lalita-language="kn" aria-pressed="false">ಕನ್ನಡ</button></div></div>
 <div class="study-workspace namavali-workspace" id="study-workspace">
 <aside class="practice-dock" id="practice-dock" aria-label="Nāmāvalī chanting player (coming soon)">
@@ -91,7 +96,7 @@
 </aside>
 <div class="study-main-content namavali-main-content"><div class="lalita-reader-toolbar">
 <nav class="lalita-view-switcher" aria-label="Lalitā reading modes"><a href="./index.html">Study ślokas</a><a href="./chant.html">Full Chanting</a><a href="./names.html" aria-current="page">Divine Names</a></nav>
-<label class="lalita-search-field"><span class="visually-hidden">Search</span><input id="name-q" type="search" placeholder="Search ślokas, names, or meanings…" aria-label="Search Lalitā text and meanings" autocomplete="off"></label>
+<div class="lalita-search-actions"><label class="lalita-search-field"><span class="visually-hidden">Search</span><input id="name-q" type="search" placeholder="Search ślokas, names, or meanings…" aria-label="Search Lalitā text and meanings" autocomplete="off"></label></div>
 </div>
 <div class="name-ref-tools"><label>Names<select id="name-range"><option value="0">All 1–1,000</option><option value="1">1–200</option><option value="2">201–400</option><option value="3">401–600</option><option value="4">601–800</option><option value="5">801–1,000</option></select></label>
 </div>
@@ -99,7 +104,15 @@
 <div class="name-ref-scroll"><table class="name-ref-table"><thead><tr><th>No.</th><th>Nāmāvalī (chant aloud)</th><th>Simple meaning</th><th>Benefit</th></tr></thead><tbody id="name-rows"></tbody></table></div>
 
 <p class="name-ref-note">These spiritual associations are presented for study and contemplation. They do not guarantee worldly outcomes. For detailed explanations, Sanskrit verses, and chanting, visit the <a href="./index.html">main Lalitā reader</a>.</p>
-</div></div></main>
+</div></div>
+<footer class="vedini-site-footer" aria-label="Vedini footer">
+  <a href="../index.html">Home</a> &nbsp;·&nbsp;
+  <a href="../library.html">Library</a> &nbsp;·&nbsp;
+  <a href="../purpose.html">Why Vedini</a> &nbsp;·&nbsp;
+  <a href="../acknowledgements.html">Acknowledgements</a>
+  <p>Vedini · Aatmik Joy · Exploring the Joy of Being</p>
+</footer>
+</main>
 <script src="./sticky-reader-nav.js?v=20261028-sticky-player-v2"></script>
 <script src="./practice-dock-controls.js?v=20261028-sticky-player-v2"></script>
 <script src="./language-preference.js?v=1"></script>
@@ -111,7 +124,8 @@ const norm=value=>String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,
 let names=[];
 const language=()=>window.VediniLanguage.get();
 window.VediniLanguage.bind(()=>render());
-function toKannada(value){return Array.from(String(value)).map(c=>{if(c==="ॐ")return "ಓಂ";const n=c.codePointAt(0);if(n===0x0964||n===0x0965)return c;return (n>=0x0900&&n<=0x096f)?String.fromCodePoint(n+0x380):c}).join("").replace(/ಣ್ಡ/g,"ಂಡ").replace(/ಮ್ಭ/g,"ಂಭ")}
+document.addEventListener("DOMContentLoaded",()=>window.VediniKannadaIAST?.enhance(),{once:true});
+function toKannada(value){return Array.from(String(value)).map(c=>{if(c==="ॐ")return "ಓಂ";const n=c.codePointAt(0);if(n===0x0964||n===0x0965)return c;return (n>=0x0900&&n<=0x096f)?String.fromCodePoint(n+0x380):c}).join("").replace(/ಙ್(?=[ಕಖಗಘ])/g,"ಂ").replace(/ಞ್(?=[ಚಛಜಝ])/g,"ಂ").replace(/ಣ್(?=[ಟಠಡಢ])/g,"ಂ").replace(/ನ್(?=[ತಥದಧ])/g,"ಂ").replace(/ಮ್(?=[ಪಫಬಭ])/g,"ಂ")}
 function render(){
  const query=norm($("#name-q").value.trim()),range=Number($("#name-range").value);
  const rows=names.filter(n=>(!range||Math.ceil(n.number/200)===range)&&(!query||norm([n.number,n.iast,n.sanskrit,n.mantra.dev,n.mantra.iast,n.meaning,n.meaningKn,n.benefit].join(" ")).includes(query)));
@@ -126,7 +140,7 @@ function render(){
   const devanagari=document.createElement("strong");devanagari.className="namavali-dev";devanagari.lang="sa";devanagari.textContent=language()==="kn"?toKannada(n.mantra.dev):n.mantra.dev;devanagari.lang=language()==="kn"?"kn":"sa";
   const roman=document.createElement("span");roman.className="namavali-iast";roman.textContent=n.mantra.iast;
   mantra.append(devanagari,roman);
-  cell(row,language()==="kn"?n.meaningKn:n.meaning);
+  const meaning=cell(row,language()==="kn"?n.meaningKn:n.meaning);meaning.lang=language()==="kn"?"kn":"en";
   const benefit=cell(row,n.benefit,"benefit");
   // Source classification remains in data, but omit screenshot labels from rows.
   if(n.source!=="sanskrit_channel_screenshot"){
@@ -136,6 +150,7 @@ function render(){
   }
   body.append(row);
  }
+ window.VediniKannadaIAST?.enhance();
  $("#name-count").textContent=rows.length+" of 1,000 mantras";
  if(!rows.length){
   const empty=document.createElement("tr"),message=document.createElement("td");

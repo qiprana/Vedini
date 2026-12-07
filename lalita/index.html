@@ -5,43 +5,37 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Listen, chant and explore the meanings of Lalitā Sahasranāma on Vedini.">
   <title>Lalitā Sahasranāma | Vedini</title>
-  <link rel="stylesheet" href="../styles.css?v=20261104-phrase-word-detail-v1">
+  <link rel="stylesheet" href="../styles.css?v=20261206-name-row-layout-v2">
+
+<link rel="icon" href="../assets/vedini-emblem.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../vedini-identity.css?v=20261206-integrated-header-v5">
+<link rel="stylesheet" href="../vedini-verse-navigation.css?v=20261206-titled-nav-v1">
+<link rel="stylesheet" href="../vedini-collection-hero.css?v=20261206-mobile-hero-v5">
+<link rel="stylesheet" href="../vedini-kannada-iast.css?v=20261206-sanskrit-v2">
+<link rel="stylesheet" href="../vedini-player.css?v=20261206-dhyana-v1">
+<link rel="stylesheet" href="../vedini-reading-refinement.css?v=20261206-spacing-v1">
+<link rel="stylesheet" href="../vedini-reader-layout.css?v=20261206-clean-verse-end-v1">
+  <script defer src="../vedini-shell.js?v=20261206-menu-tap-v3"></script>
+<script defer src="../vedini-kannada-iast.js?v=20261206-simple-roman-v2"></script>
 </head>
 <body>
 <main class="page reader-page">
   <header class="reader-header vedini-site-header">
-  <a href="../index.html" class="vedini-brand" aria-label="Vedini home">
-    <span class="vedini-mark" aria-hidden="true">
-      <svg viewBox="0 0 48 48" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-        <g stroke="#396d52" stroke-width="1.6" stroke-linejoin="round" fill="#d7e8d4">
-          <path d="M24 29C18 23 19 15 24 8c5 7 6 15 0 21Z"/>
-          <path d="M22.7 31C15 29 11 24 10 16c8 2 13 7 12.7 15Z"/>
-          <path d="M25.3 31C33 29 37 24 38 16c-8 2-13 7-12.7 15Z"/>
-          <path d="M23 34C15 37 9 36 5 29c9-3 15-1 18 5Z"/>
-          <path d="M25 34c8 3 14 2 18-5-9-3-15-1-18 5Z"/>
-        </g>
-        <path d="M13 40c6-3 16-3 22 0" fill="none" stroke="#396d52" stroke-width="1.7" stroke-linecap="round"/>
-      </svg>
-    </span>
+  <a class="vedini-brand" href="../index.html" aria-label="Vedini home">
+    <span class="vedini-mark" aria-hidden="true"><img src="../assets/vedini-emblem.svg" alt="" width="60" height="60"></span>
     <span class="vedini-brand-copy"><span class="vedini-wordmark">Vedini</span><span class="vedini-brand-tagline">Listen · Chant · Understand</span></span>
   </a>
   <nav class="site-tabs" aria-label="Main navigation">
-    <a href="../index.html" class="site-tab">Home</a>
-    <a href="../guide.html" class="site-tab">How to Use</a>
-    <a href="../purpose.html" class="site-tab">Why Vedini</a>
-    <a href="../acknowledgements.html" class="site-tab">Acknowledgements</a>
-    <a href="../contact.html" class="site-tab">Contact</a>
+    <a class="site-tab" href="../index.html">Home</a>
+    <a class="site-tab active" href="../library.html">Library</a>
+    <a class="site-tab" href="../purpose.html">About</a>
   </nav>
 </header>
   <section id="reader">
-    <div class="top"><h1 id="reader-title">Lalitā Sahasranāma</h1></div>
-    <details class="about-lalita">
-      <summary>About Lalitā Sahasranāma</summary>
-      <div class="about-lalita-body">
-        <p>Lalitā Sahasranāma is a sacred hymn of one thousand names of Śrī Lalitā Tripurasundarī, the Divine Mother of the Śrīvidyā tradition. Each name reveals a distinct aspect of Her—beauty, compassion, sovereignty, wisdom, power, and ultimately Her identity with supreme consciousness.</p>
-        <p>The hymn appears in the <em>Brahmāṇḍa Purāṇa</em> as part of the Lalitopākhyāna and is traditionally recited both as devotion and as contemplation. Vedini presents it śloka by śloka so you can listen, chant, read the Sanskrit, understand each divine name word by word, and gradually enter the deeper meaning of the text.</p>
-      </div>
-    </details>
+    <div class="vedini-collection-hero vedini-lalita-hero" aria-labelledby="reader-title">
+      <div class="top"><h1 id="reader-title">Lalitā Sahasranāma</h1></div>
+      <p class="vedini-lalita-intro">Lalitā Sahasranāma is a sacred hymn of one thousand names of Śrī Lalitā Tripurasundarī, the Divine Mother of the Śrīvidyā tradition. Each name reveals a distinct aspect of Her—beauty, compassion, sovereignty, wisdom, power, and ultimately Her identity with supreme consciousness. The hymn appears in the <em>Brahmāṇḍa Purāṇa</em> as part of the Lalitopākhyāna and is traditionally recited both as devotion and as contemplation.</p>
+    </div>
     <div class="lalita-language-bar">
       <div class="language-controls">
         <div class="language-toggle" role="group" aria-label="Choose Sanskrit script and translation language">
@@ -51,7 +45,7 @@
       </div>
     </div>
     <div class="study-workspace" id="study-workspace">
-      <aside class="practice-dock" id="practice-dock" aria-label="Chanting practice controls">
+      <aside class="practice-dock vedini-compact-player" id="practice-dock" aria-label="Chanting practice controls">
         <div class="practice-dock-head">
           <button type="button" id="practice-dock-toggle" aria-controls="practice-dock-body" aria-expanded="true" title="Collapse or expand the practice sidebar">
             <span aria-hidden="true" class="dock-arrow">◂</span><span class="dock-toggle-label">Collapse</span>
@@ -68,13 +62,23 @@
           <button id="dock-next" type="button" disabled title="Next śloka when idle; skip ahead when chanting" aria-label="Next śloka"><span class="dock-button-icon" aria-hidden="true">↦</span><span class="dock-button-label">Next</span></button>
           <button id="dock-stop" type="button" disabled title="Stop chanting"><span class="dock-button-icon" aria-hidden="true">■</span><span class="dock-button-label">Stop</span></button>
         </div>
-        <div id="practice-dock-body" class="practice-dock-body">
-          <label class="unified-learning-mode">Mode
-            <select id="learning-mode" aria-label="Reading and chanting mode">
-              <option value="repeat">Full śloka chanting</option>
-              <option value="names">Name-by-name chanting</option>
-              <option value="continuous">Continuous śloka chanting</option>
+        
+    <div id="practice-dock-body" class="practice-dock-body">
+          <div class="vedini-player-mode" aria-label="Chanting mode">
+            <span class="vedini-player-field-title">What to chant</span>
+            <div class="vedini-mode-buttons" role="group" aria-label="Chanting mode">
+              <button type="button" data-chant-mode="repeat" aria-pressed="true">Full śloka</button>
+              <button type="button" data-chant-mode="names" aria-pressed="false">Name by name</button>
+            </div>
+            <select id="learning-mode" hidden aria-label="Chanting mode">
+              <option value="repeat">Full śloka</option>
+              <option value="names">Name by name</option>
+              <option value="continuous">Continuous śloka chanting (legacy reading mode)</option>
             </select>
+          </div>
+          <label class="vedini-player-auto-next">
+            <input type="checkbox" id="lalita-auto-next" checked>
+            <span>Auto-play next śloka</span>
           </label>
           <select id="reader-mode" hidden aria-label="Internal reading mode"><option value="study">Śloka Study</option><option value="full">Full Chanting</option></select>
           <div class="reader-display-controls" aria-label="Internal display preferences" hidden style="display:none">
@@ -82,14 +86,13 @@
             <label><input type="checkbox" id="reader-show-meaning"> Simple meaning</label>
             <label><input type="checkbox" id="reader-show-deeper"> Deeper meaning</label>
           </div>
-          <div class="chant-speed-control" aria-label="Chanting playback speed">
-            <label for="chant-speed">Chanting speed</label>
-            <div class="chant-speed-row">
-              <input id="chant-speed" type="range" min="0.70" max="1.30" step="0.05" value="1.00" aria-label="Chanting speed">
-              <output id="chant-speed-value" for="chant-speed">1.00×</output>
-            </div>
+          <div class="vedini-unified-fields" id="lalita-unified-fields" aria-label="Chanting selections">
+            <label>From<select id="lalita-player-from" aria-label="Start at Dhyāna or śloka"></select></label>
+            <label>To<select id="lalita-player-to" aria-label="End at Dhyāna or śloka"></select></label>
+            <label>Repeat<select id="lalita-player-repeat" aria-label="Repeat each verse, Dhyāna phrase, or name"></select></label>
+            <label>Recording<select id="lalita-player-recording" aria-label="Choose available recording"></select></label>
           </div>
-          <button type="button" id="reader-print" class="reader-print">Print reading</button>
+          <div class="vedini-engine-controls" hidden aria-hidden="true">
           <div class="chanting-panels" data-mode="chant">
             <section id="practice-player" class="practice-player" aria-label="Śloka chanting options">
               <p class="dock-help" id="practice-mode-help">Read and understand the selected śloka. Play chants just this śloka.</p>
@@ -121,13 +124,35 @@
               <p id="guided-status" class="dock-mode-status" role="status" aria-live="polite">Choose a śloka range to begin.</p>
             </section>
           </div>
+          </div>
+          <details class="vedini-player-more">
+            <summary>More settings &amp; help</summary>
+            <div class="vedini-player-more-inner">
+              <div class="chant-speed-control" aria-label="Chanting playback speed">
+            <label for="chant-speed">Chanting speed</label>
+            <div class="chant-speed-row">
+              <input id="chant-speed" type="range" min="0.70" max="1.30" step="0.05" value="1.00" aria-label="Chanting speed">
+              <output id="chant-speed-value" for="chant-speed">1.00×</output>
+            </div>
+          </div>
+              <details class="vedini-context-help" id="lalita-player-help">
+            <summary>Help with chanting</summary>
+            <div class="vedini-help-body">
+              <p><strong>What to chant.</strong> Both modes include Dhyāna 1–4 and Śloka 1–183. Full śloka plays complete verses; Name by name plays the available MSS name or Dhyāna phrase recordings. The player stays in place.</p>
+              <p><strong>Continue automatically.</strong> Leave the checkbox on to chant from the selected From verse through To; turn it off to stop after the selected verse. Repeat applies to each verse or name, depending on the mode.</p>
+              <p><strong>Control playback.</strong> Use Play, Pause, Next and Stop above. You can adjust chanting speed where the player provides that option.</p>
+              <p><strong>Explore the meaning.</strong> Switch between Devanagari and Kannada above the reader, and expand names or phrases for word-by-word explanations.</p>
+            </div>
+          </details>
+            </div>
+          </details>
         </div>
         <p id="dock-status" class="dock-status" role="status" aria-live="polite">Ready</p>
         <audio id="practice-audio" preload="none" aria-label="Shared chanting practice audio"></audio>
       </aside>
       <div class="study-main-content">
     <div class="toolbar reader-top-tools lalita-reader-toolbar">
-    <nav class="lalita-view-switcher" aria-label="Lalitā reading modes"><a href="./index.html" aria-current="page">Study &amp; Chant</a><a href="./names.html">Divine Names</a></nav>
+    <nav class="lalita-view-switcher" aria-label="Lalitā reading modes"><a href="./index.html?mode=study" data-lalita-tab="study" aria-current="page">Study ślokas</a><a href="./chant.html" data-lalita-tab="full">Full Chanting</a><a href="./names.html">Divine Names</a></nav>
       <div class="lalita-search-actions"><button id="return-to-results" type="button" class="return-to-results" aria-label="Back to search results" hidden>← Results</button><label class="lalita-search-field"><span class="visually-hidden">Search</span><input id="search" type="search" placeholder="Search ślokas, names, or meanings…" aria-label="Search Lalitā text and meanings" autocomplete="off"></label></div>
     </div>
     <nav id="sticky-verse-navigation" class="sticky-verse-navigation verse-swipe-navigation" aria-label="Swipeable Dhyāna and śloka index">
@@ -138,10 +163,10 @@
       </div>
       <div class="verse-swipe-strip">
         <button type="button" id="verse-previous" class="verse-step" aria-label="Previous śloka">‹</button>
-        <div id="verse-rail" class="verse-rail" role="group" aria-label="Select a śloka to read"></div>
+        <label class="vedini-verse-dropdown"><span class="visually-hidden">Choose a Dhyāna or śloka by its title</span><select id="verse-selector" aria-label="Go to Dhyāna or śloka by number and title"></select></label>
+        <div id="verse-rail" class="verse-rail" role="group" aria-label="Select a śloka to read" hidden></div>
         <button type="button" id="verse-next" class="verse-step" aria-label="Next śloka">›</button>
       </div>
-      <label class="visually-hidden">Choose a Dhyāna or śloka<select id="verse-selector" aria-label="Choose a Dhyāna or śloka"></select></label>
       <span id="verse-position" class="visually-hidden" aria-live="polite">Śloka 1 of 183</span>
     </nav>
     <div class="notice" id="result-note" role="status" aria-live="polite"></div>
@@ -155,7 +180,7 @@
     </section>
     <section id="main-stotra">
       <h2 id="main-heading" class="visually-hidden">Śloka 1</h2>
-      <div id="verse-cards"></div>
+      <div id="verse-cards"><p class="vedini-reader-loading" role="status" aria-live="polite">Preparing your Lalitā study reader…</p></div>
     </section>
     <nav class="bottom-navigation" id="bottom-navigation" aria-label="Next and previous ślokas">
       <div class="pager">
@@ -168,10 +193,17 @@
       </div>
     </div>
   </section>
+<footer class="vedini-site-footer" aria-label="Vedini footer">
+  <a href="../index.html">Home</a> &nbsp;·&nbsp;
+  <a href="../library.html">Library</a> &nbsp;·&nbsp;
+  <a href="../purpose.html">Why Vedini</a> &nbsp;·&nbsp;
+  <a href="../acknowledgements.html">Acknowledgements</a>
+  <p>Vedini · Aatmik Joy · Exploring the Joy of Being</p>
+</footer>
 </main>
-<script src="../lalita-source-review.js?v=20261026-name-mantra-no-duplicate-v1"></script>
+<script src="../lalita-source-review.js?v=20261205-fast-load-v1"></script>
 <script src="./sticky-reader-nav.js?v=20261028-sticky-player-v2"></script>
 <script src="./practice-dock-controls.js?v=20261028-sticky-player-v2"></script>
 <script src="./language-preference.js?v=1"></script>
-<script src="../app.js?v=20261124-kannada-kunda"></script>
+<script src="../app.js?v=20261206-kannada-prose-v1"></script>
 </body></html>

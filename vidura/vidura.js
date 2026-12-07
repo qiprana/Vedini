@@ -2,6 +2,7 @@
 const root=document.getElementById('vidura-verses'),audio=document.getElementById('vidura-audio');
 const verseSelect=document.getElementById('vidura-verse'),modeSelect=document.getElementById('vidura-mode');
 const rangeFrom=document.getElementById('vidura-range-from'),rangeTo=document.getElementById('vidura-range-to');
+const autoNext=document.getElementById('vidura-auto-next');
 let rangePlaying=false;
 const repeats=document.getElementById('vidura-repeats'),partPicker=document.getElementById('vidura-part-picker');
 const speed=document.getElementById('vidura-speed'),speedLabel=document.getElementById('vidura-speed-value');
@@ -9,34 +10,79 @@ const play=document.getElementById('vidura-play'),pause=document.getElementById(
 const dock=document.getElementById('vidura-player'),workspace=document.getElementById('vidura-workspace'),dockToggle=document.getElementById('vidura-dock-toggle');
 const stateLabel=document.getElementById('vidura-audio-state'),search=document.getElementById('vidura-search');
 const verseIndex=document.getElementById('vidura-verse-index');
+const readerToolbar=document.querySelector(".vidura-reader-toolbar");
+let readerView=new URLSearchParams(location.search).get("mode")==="full"?"full":"study";
 const state={partSequenceActive:false,scrollTarget:null,lastHighlightedPart:-1,verses:[],script:'dev',audioReady:false,fullReady:false,raf:0,objectId:0,token:0,part:0,playParts:[],sequence:[],queueIndex:0,fullRepeatsLeft:0};
 function escapeHtml(t){return String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function highlight(text,term){const s=String(text??'');if(!term)return escapeHtml(s);const i=s.toLocaleLowerCase().indexOf(term.toLocaleLowerCase());if(i<0)return escapeHtml(s);return escapeHtml(s.slice(0,i))+'<mark>'+escapeHtml(s.slice(i,i+term.length))+'</mark>'+escapeHtml(s.slice(i+term.length));}
-function render(){const term=search.value.trim();root.innerHTML='';updateIndexSelection();
-for(const v of state.verses){if(String(v.verse_number)!==verseSelect.value)continue;const searchable=[v.theme,...Object.values(v.reading).flat(),...Object.values(v.meaning),...Object.values(v.deeper_meaning),...v.word_by_word.flatMap(w=>Object.values(w)),...v.practice.flatMap(p=>Object.values(p))].join(' ').toLocaleLowerCase();/* Search selects its matching verse; the view always shows one śloka. */
-const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
-const language=state.script==='kn'?'kn':'en';
-const selected=String(v.verse_number)===verseSelect.value;const label=verseLabel(v);
-const inlineRows=v.practice.map((p,i)=>'<div class="vidura-inline-preview-row" data-verse="'+v.verse_number+'" data-preview-part="'+i+'"><span class="vidura-inline-number">'+(i+1)+'</span><span class="vidura-inline-preview-copy"><b>'+highlight(p[state.script],term)+'</b><small>'+highlight(p.iast,term)+'</small></span><button type="button" data-select-part="'+i+'" aria-label="Play śloka '+v.verse_number+' part '+(i+1)+'" '+(v.verse_number===19?'disabled':'')+'>▶</button></div>').join('');
-const card=document.createElement('article');card.className='vidura-card';card.id='vidura-verse-'+v.verse_number;card.innerHTML=(v.isPrayer&&v.prayerNumber===1?'<div class="vidura-section-invocation"><div lang="sa">॥ प्रार्थना ॥</div><div class="vidura-invocation-iast">|| prārthanā ||</div></div>':v.verse_number===1?'<div class="vidura-section-invocation"><div lang="sa">॥ अथ विदुरनीतिः ॥</div><div class="vidura-invocation-iast">|| atha viduranītiḥ ||</div></div>':'')+'<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2><div class="vidura-card-actions"><button type="button" data-play-verse="'+v.verse_number+'">♫ Chanting</button><button type="button" data-play-all-parts="'+v.verse_number+'">▶ Play all parts</button><button type="button" data-stop-verse="'+v.verse_number+'" disabled>■ Stop</button></div></div>'+
-'<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p></div>'+
-'<div class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>Chanting portions</strong><span>'+v.practice.length+' parts</span></div><p class="vidura-inline-chant-help">Play each phrase; the player’s Repeat setting applies.</p><div class="vidura-inline-chant-placeholder">'+(selected?'':inlineRows)+'</div></div></div><div class="vidura-inline-meaning"><h3>'+(state.script==='kn'?'ಸರಳ ಅರ್ಥ':'Overall meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p>'+
-'<details class="vidura-details"><summary>'+(state.script==='kn'?'ವಿಸ್ತೃತ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></div>'+
 
-'';
-card.querySelector('[data-play-verse]').addEventListener('click',async()=>{verseSelect.value=String(v.verse_number);await selectRecording();await startAudio();});
-card.querySelector('[data-play-all-parts]').addEventListener('click',async()=>{if(state.partSequenceActive){stopAudio();return;}verseSelect.value=String(v.verse_number);await selectRecording();await startAudio(undefined,false,true);});
-card.querySelector('[data-stop-verse]').addEventListener('click',stopAudio);
-card.querySelectorAll('[data-select-part]').forEach(b=>b.addEventListener('click',async()=>{const i=Number(b.dataset.selectPart);verseSelect.value=String(v.verse_number);render();await selectRecording();await startAudio(i);}));
-card.querySelector('[data-chant-slot]').addEventListener('click',e=>{if(e.target.closest('button,input,label'))return;if(String(v.verse_number)===verseSelect.value)return;verseSelect.value=String(v.verse_number);render();selectRecording();});
-root.appendChild(card);}
-mountPartPicker();
-if(!root.children.length)root.innerHTML='<p class="vidura-foot">No matching ślokas.</p>';
+function invocation(v){
+ if(v.isPrayer&&v.prayerNumber===1)return '<div class="vidura-section-invocation"><div lang="sa">॥ प्रार्थना ॥</div><div class="vidura-invocation-iast">|| prārthanā ||</div></div>';
+ if(v.verse_number===1)return '<div class="vidura-section-invocation"><div lang="sa">॥ अथ विदुरनीतिः ॥</div><div class="vidura-invocation-iast">|| atha viduranītiḥ ||</div></div>';
+ return '';
+}
+function fullCard(v,term){
+ const language=state.script==='kn'?'kn':'en';
+ const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');
+ const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
+ const label=verseLabel(v);
+ return '<article class="vidura-card vidura-full-card" id="vidura-verse-'+v.verse_number+'">'+invocation(v)+
+ '<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2><button type="button" class="vidura-start-here" data-vidura-start="'+v.verse_number+'" aria-label="Start chanting at '+escapeHtml(label)+'">Start here</button></div>'+
+ '<div class="vidura-full-reading"><div class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</div><div class="vidura-iast">'+iast+'</div></div>'+
+ '<section class="vidura-full-meaning"><h3>'+(language==='kn'?'ಸರಳ ಅರ್ಥ':'Simple meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p></section>'+
+ '<details class="vidura-details vidura-full-deeper" data-detail-id="vidura-deep-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ':'Deeper meaning')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></article>';
+}
+function render(){
+ const term=search.value.trim();
+ const opened=new Set(Array.from(root.querySelectorAll('details[data-detail-id][open]')).map(d=>d.dataset.detailId));
+ root.innerHTML='';
+ updateIndexSelection();
+ const full=readerView==='full';
+ root.classList.toggle('vidura-full-list',full);
+ root.setAttribute('aria-live',full?'off':'polite');
+ workspace.classList.toggle('vidura-reading-full',full);
+ const note=document.getElementById('vidura-full-note');
+ if(note)note.hidden=!full;
+ document.querySelectorAll('[data-vidura-view]').forEach(link=>{
+  if(link.dataset.viduraView===readerView)link.setAttribute('aria-current','page');
+  else link.removeAttribute('aria-current');
+ });
+ if(full){
+  root.innerHTML=state.verses.map(v=>fullCard(v,term)).join('');
+  root.querySelectorAll('[data-vidura-start]').forEach(button=>button.addEventListener('click',()=>{
+   const chosen=button.dataset.viduraStart;
+   rangeFrom.value=chosen;
+   if(Number(rangeTo.value)<Number(chosen))rangeTo.value=chosen;
+   beginRange();
+  }));
+ }else{
+  const v=verse();
+  if(v){
+   const language=state.script==='kn'?'kn':'en';
+   const script=v.reading[state.script].map(line=>highlight(line,term)).join('\n');
+   const iast=v.reading.iast.map(line=>highlight(line,term)).join('\n');
+   const label=verseLabel(v);
+   const card=document.createElement('article');
+   card.className='vidura-card vidura-study-card';
+   card.id='vidura-verse-'+v.verse_number;
+   card.innerHTML=invocation(v)+
+    '<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2></div>'+
+    '<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p>'+
+    '<section class="vidura-inline-meaning"><h3>'+(language==='kn'?'ಸರಳ ಅರ್ಥ':'Overall meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p>'+
+    '<details class="vidura-details" data-detail-id="vidura-meaning-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></section></div>'+
+    '<section class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>'+(language==='kn'?'ಪದಗುಚ್ಛದ ಅರ್ಥ':'Phrase-by-phrase')+'</strong><span>'+v.practice.length+' '+(language==='kn'?'ಭಾಗಗಳು':'phrases')+'</span></div></section></div>';
+   root.appendChild(card);
+   mountPartPicker();
+  }
+ }
+ root.querySelectorAll('details[data-detail-id]').forEach(d=>{if(opened.has(d.dataset.detailId))d.open=true;});
+ if(!root.children.length)root.innerHTML='<p class="vidura-foot">No matching ślokas.</p>';
+ window.VediniKannadaIAST?.enhance();
 }
 function verseLabel(v){return v.isPrayer?'Prārthanā '+v.prayerNumber:'Śloka '+v.verse_number;}
 function updateIndexSelection(){const v=verse();const n=state.verses.findIndex(x=>String(x.verse_number)===verseSelect.value);const prev=document.getElementById('vidura-prev-verse'),forward=document.getElementById('vidura-next-verse'),count=document.getElementById('vidura-verse-position');if(prev)prev.disabled=n<=0;if(forward)forward.disabled=n>=state.verses.length-1;if(count)count.textContent=(v?verseLabel(v):'')+' · '+(n+1)+' of '+state.verses.length;const title=document.getElementById('vidura-player-selection');if(title&&v)title.textContent=verseLabel(v)+' · '+v.theme;}
 function highlightCurrentVerse(active){document.querySelectorAll('.vidura-card.chanting-active').forEach(el=>{el.classList.remove('chanting-active');el.removeAttribute('data-chanting');});if(!active)return;const card=document.getElementById('vidura-verse-'+verseSelect.value);if(card){card.classList.add('chanting-active');card.setAttribute('data-chanting','true');}}
-function scrollToNewVerse(){const el=document.getElementById('vidura-verse-index');if(el)el.scrollIntoView({block:'start',behavior:'auto'});}
+function scrollToNewVerse(){const el=readerView==="full"?document.getElementById("vidura-verse-"+verseSelect.value):verseIndex;if(el)el.scrollIntoView({block:"start",behavior:"auto"});}
 function verse(){return state.verses.find(v=>String(v.verse_number)===verseSelect.value);}
 function publishedAudioRoot(){return Number(verseSelect.value)<=2?'../audio/vidura/':'../audio/vidura/candidates/';}
 function fullPath(){const v=verse();if(v?.isPrayer)return '../audio/vidura/candidates/prarthana-'+v.prayerNumber+'-full.mp3';return publishedAudioRoot()+'sloka-'+String(verseSelect.value).padStart(3,'0')+'-full.mp3';}
@@ -44,11 +90,11 @@ function clipPath(i){const v=verse();if(v?.isPrayer)return '../audio/vidura/cand
 function repeatCount(){return Math.max(1,Number(repeats.value)||1);}
 function applyChantSpeed(){
  const value=Number(speed.value);
- const rate=Number.isFinite(value)?Math.max(.70,Math.min(1.20,value)):1;
- audio.defaultPlaybackRate=rate;
- audio.playbackRate=rate;
+ const rate=Number.isFinite(value)?Math.max(.90,Math.min(1.10,value)):1;
  if('preservesPitch' in audio)audio.preservesPitch=true;
  if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
+ audio.defaultPlaybackRate=rate;
+ audio.playbackRate=rate;
  speedLabel.textContent=rate.toFixed(2)+'×';
  return rate;
 }
@@ -87,50 +133,149 @@ function partWordGrid(words,language){
  if(!words.length)return '<p class="vidura-part-gloss">Word analysis is being reviewed.</p>';
  return '<div class="vidura-part-word-grid" role="list">'+words.map(w=>'<div class="vidura-part-word" role="listitem"><span><b>'+escapeHtml(w[state.script]||w.dev)+'</b><small>'+escapeHtml(w.iast)+'</small></span><span>'+escapeHtml(w[language])+'</span></div>').join('')+'</div>';
 }
+
 function renderParts(){
  const v=verse();if(!v)return;
  mountPartPicker();
- const current=null,count=null;
- if(current)current.textContent='· Śloka '+v.verse_number;
- if(count)count.textContent=v.practice.length+' parts';
+ const opened=new Set(Array.from(partPicker.querySelectorAll('details[data-detail-id][open]')).map(d=>d.dataset.detailId));
  const language=state.script==='kn'?'kn':'en',groups=wordGroupsForParts(v);
+ const term=search.value.trim();
  partPicker.innerHTML=v.practice.map((p,i)=>{
   const meaning=p.meaning?.[language]||partGloss(groups[i],language);
-  return '<div class="vidura-part" data-verse="'+v.verse_number+'"><div class="vidura-part-title">Part '+(i+1)+'</div><div class="vidura-part-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+escapeHtml(p[state.script])+'</div><div class="vidura-part-iast">'+escapeHtml(p.iast)+'</div><div class="vidura-part-controls"><button type="button" data-part="'+i+'" '+(state.playParts[i]?'':'disabled')+' aria-label="Play part '+(i+1)+' of '+verseLabel(v)+'">▶ Play</button></div><details class="vidura-part-meaning"><summary><span>'+(language==='kn'?'ಅರ್ಥ · ಪದಪದಾರ್ಥ':'Meaning · Word by word')+'</span><span class="vidura-part-summary-chevron" aria-hidden="true">⌄</span></summary><div class="vidura-part-meaning-body"><p class="vidura-part-gloss">'+escapeHtml(meaning)+'</p>'+partWordGrid(groups[i],language)+'</div></details></div>';
+  const detailId='vidura-phrase-'+v.verse_number+'-'+i;
+  return '<div class="vidura-part vidura-study-phrase" data-verse="'+v.verse_number+'">'+
+   '<button type="button" class="vidura-phrase-audio" data-part="'+i+'" '+(state.playParts[i]?'':'disabled')+' aria-label="Listen to '+verseLabel(v)+', phrase '+(i+1)+'" title="Listen to phrase">♪</button>'+
+   '<details class="name-details compact-name-row vidura-part-meaning" data-detail-id="'+detailId+'"><summary>'+
+    '<span class="vidura-phrase-summary-grid name-summary-grid"><span class="vidura-phrase-identity name-identity-inline">'+
+    '<span class="name-number">'+(i+1)+'.</span><span class="name-written" lang="'+(state.script==='kn'?'kn':'sa')+'">'+highlight(p[state.script],term)+'</span>'+
+    '<span class="name-roman">'+highlight(p.iast,term)+'</span></span>'+
+    '<span class="name-essence">'+highlight(meaning,term)+'</span></span></summary>'+
+   '<div class="study-inner vidura-part-meaning-body"><h4>'+(language==='kn'?'ಪದ ಪದದ ಅರ್ಥ':'Word by word')+'</h4>'+partWordGrid(groups[i],language)+'</div></details></div>';
  }).join('');
+ partPicker.querySelectorAll('details[data-detail-id]').forEach(d=>{if(opened.has(d.dataset.detailId))d.open=true;});
  partPicker.querySelectorAll('[data-part]').forEach(b=>b.addEventListener('click',()=>startAudio(Number(b.dataset.part))));
-
+ window.VediniKannadaIAST?.enhance();
 }
 async function selectRecording(){const id=++state.objectId;state.token++;audio.pause();audio.removeAttribute('src');audio.load();clearFocus();state.lastHighlightedPart=-1;state.audioReady=false;state.fullReady=false;state.playParts=[];state.sequence=[];state.queueIndex=0;play.disabled=true;pause.disabled=true;stop.disabled=true;next.disabled=true;stateLabel.textContent='Checking recordings…';const v=verse();if(!v)return;
 if(v.verse_number!==19&&!v.isPrayer){state.fullReady=true;state.playParts=Array(v.practice.length).fill(true);state.audioReady=true;play.disabled=false;next.disabled=false;stateLabel.textContent='Full śloka ready · Practice '+v.practice.length+'/'+v.practice.length+' clips ready';renderParts();return;}
 await Promise.all([fetch(fullPath(),{method:'HEAD',cache:'no-store'}).then(response=>{if(id===state.objectId)state.fullReady=response.ok;}).catch(()=>{}),...v.practice.map(async(p,i)=>{try{const response=await fetch(clipPath(i),{method:'HEAD',cache:'no-store'});if(response.ok&&id===state.objectId)state.playParts[i]=true;}catch(_){}})]);
 if(id!==state.objectId)return;state.audioReady=state.playParts.length>0&&state.playParts.every(Boolean);play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;next.disabled=false;syncVerseTransport();stateLabel.textContent='Full śloka '+(state.fullReady?'ready':'pending')+' · Practice '+state.playParts.filter(Boolean).length+'/'+state.playParts.length+' clips ready';renderParts();}
 function playbackQueue(single){const indices=single===undefined?Array.from({length:verse()?.practice.length||0},(_,i)=>i):[single];return indices.flatMap(i=>Array.from({length:repeatCount()},()=>i));}
-function syncVerseTransport(){const stopButton=root.querySelector('[data-stop-verse]'),partButton=root.querySelector('[data-play-all-parts]');if(stopButton)stopButton.disabled=audio.paused||audio.ended;if(partButton){partButton.textContent=state.partSequenceActive?'■ Stop parts':'▶ Play all parts';partButton.setAttribute('aria-pressed',String(state.partSequenceActive));}}
-function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlightCurrentVerse(false);window.ViduraShruti?.stop();state.token++;audio.pause();audio.removeAttribute('src');audio.load();state.sequence=[];state.queueIndex=0;state.fullRepeatsLeft=0;clearFocus();state.lastHighlightedPart=-1;pause.disabled=true;stop.disabled=true;next.disabled=!(state.fullReady||state.playParts.some(Boolean));pause.querySelector('.dock-button-label').textContent='Pause';stateLabel.textContent=(state.fullReady||state.audioReady)?'Stopped · Ready to chant':'Recording pending · Generate with Vāgdhenu';syncVerseTransport();}
-async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
-async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
+function syncPlayerProgress(){
+ const bar=document.getElementById('vidura-progressbar'),fill=document.getElementById('vidura-progress-fill');
+ const detail=document.getElementById('vidura-live-detail');
+ if(!bar||!fill||!detail)return;
+ const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
+ const fraction=duration?Math.min(1,Math.max(0,audio.currentTime/duration)):0;
+ let amount=0,caption='Ready to chant';
+ if(state.sequence.length){
+  const total=state.sequence.length;
+  amount=Math.max(0,Math.min(1,(Math.max(0,state.queueIndex-1)+fraction)/total));
+  caption='Part '+(state.part+1)+' · '+Math.min(state.queueIndex,total)+' of '+total;
+ }else if(state.fullRepeatsLeft>0){
+  const total=repeatCount();
+  amount=Math.max(0,Math.min(1,(total-state.fullRepeatsLeft+fraction)/total));
+  caption='Full śloka · '+(total-state.fullRepeatsLeft+1)+' of '+total;
+ }
+ if(!state.sequence.length&&state.fullRepeatsLeft===0&&/(Chanting complete|Full śloka complete|Chanting range complete)/.test(stateLabel.textContent)){amount=1;caption='Complete';}
+ const percentage=Math.round(amount*100);
+ bar.setAttribute('aria-valuenow',String(percentage));
+ fill.style.width=percentage+'%';
+ detail.textContent=caption;
+}
+function syncVerseTransport(){const active=!audio.paused&&!audio.ended;root.querySelectorAll('[data-vidura-start]').forEach(button=>button.classList.toggle('is-playing',active&&button.dataset.viduraStart===verseSelect.value));syncPlayerProgress();}
+function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlightCurrentVerse(false);state.token++;audio.pause();audio.removeAttribute('src');audio.load();state.sequence=[];state.queueIndex=0;state.fullRepeatsLeft=0;clearFocus();state.lastHighlightedPart=-1;pause.disabled=true;stop.disabled=true;next.disabled=!(state.fullReady||state.playParts.some(Boolean));pause.querySelector('.dock-button-label').textContent='Pause';stateLabel.textContent=(state.fullReady||state.audioReady)?'Stopped · Ready to chant':'Recording pending · Generate with Vāgdhenu';syncVerseTransport();}
+async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
+async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
 document.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{state.script=b.dataset.script;document.querySelectorAll('[data-script]').forEach(x=>{x.classList.toggle('chosen',x===b);x.setAttribute('aria-pressed',String(x===b));});render();renderParts();}));
-async function beginRange(){const start=Number(rangeFrom.value),end=Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,true);}
-async function advanceRange(){if(!rangePlaying)return;const current=Number(verseSelect.value),end=Number(rangeTo.value);if(current>=end){rangePlaying=false;stateLabel.textContent='Chanting range complete · ślokas '+rangeFrom.value+'–'+rangeTo.value;return;}rangePlaying=false;const target=state.verses.find(v=>v.verse_number>current&&v.verse_number<=end);if(!target)return;verseSelect.value=String(target.verse_number);render();await selectRecording();scrollToNewVerse();if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(target)+' · range paused';return;}await startAudio(undefined,true);}
+async function beginRange(){const start=Number(rangeFrom.value),end=autoNext?.checked===false?start:Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,Boolean(autoNext?.checked!==false&&end>start));}
+async function advanceRange(){
+ if(!rangePlaying)return;
+ const end=Number(rangeTo.value),skipped=[];
+ let cursor=Number(verseSelect.value);
+ while(cursor<end){
+  const target=state.verses.find(v=>v.verse_number>cursor&&v.verse_number<=end);
+  if(!target)break;
+  cursor=target.verse_number;
+  verseSelect.value=String(cursor);
+  render();
+  await selectRecording();
+  scrollToNewVerse();
+  if(modeSelect.value==='full'?state.fullReady:state.audioReady){
+   await startAudio(undefined,true);
+   if(skipped.length)stateLabel.textContent+=' · Skipped unavailable: '+skipped.join(', ');
+   return;
+  }
+  skipped.push(verseLabel(target));
+ }
+ rangePlaying=false;
+ stateLabel.textContent='Chanting range complete'+(skipped.length?' · Unavailable: '+skipped.join(', '):'');
+}
 play.addEventListener('click',beginRange);
 rangeFrom.addEventListener('change',()=>{if(Number(rangeFrom.value)>Number(rangeTo.value))rangeTo.value=rangeFrom.value;stopAudio();});
 rangeTo.addEventListener('change',()=>{if(Number(rangeTo.value)<Number(rangeFrom.value))rangeFrom.value=rangeTo.value;stopAudio();});
-pause.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>{window.ViduraShruti?.start();pause.querySelector('.dock-button-label').textContent='Pause';syncVerseTransport();}).catch(()=>{stateLabel.textContent='Playback unavailable';});}else{audio.pause();window.ViduraShruti?.stop();pause.querySelector('.dock-button-label').textContent='Resume';syncVerseTransport();}});
+pause.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>{pause.querySelector('.dock-button-label').textContent='Pause';syncVerseTransport();}).catch(()=>{stateLabel.textContent='Playback unavailable';});}else{audio.pause();pause.querySelector('.dock-button-label').textContent='Resume';syncVerseTransport();}});
 stop.addEventListener('click',stopAudio);
 async function navigateVerse(delta,autoplay=false){const index=state.verses.findIndex(v=>String(v.verse_number)===verseSelect.value);const target=state.verses[index+delta];if(!target)return;stopAudio();verseSelect.value=String(target.verse_number);render();await selectRecording();updateIndexSelection();scrollToNewVerse();if(autoplay&&(modeSelect.value==='full'?state.fullReady:state.audioReady))await startAudio();}
 next.addEventListener('click',()=>navigateVerse(1,false));
 document.getElementById('vidura-prev-verse').addEventListener('click',()=>navigateVerse(-1,false));
 document.getElementById('vidura-next-verse').addEventListener('click',()=>navigateVerse(1,false));
+
+function setReaderView(mode,updateUrl=true){
+ const nextView=mode==='full'?'full':'study';
+ const changed=readerView!==nextView;
+ if(changed)stopAudio();
+ readerView=nextView;
+ if(nextView==='full'&&modeSelect.value!=='full'){
+  modeSelect.value='full';
+  syncModeButtons();
+  play.disabled=!state.fullReady;
+ }
+ if(updateUrl){
+  const url=new URL(location.href);
+  url.searchParams.set('mode',nextView);
+  history.pushState({mode:nextView},'',url.pathname+url.search+url.hash);
+ }
+ render();
+ renderParts();
+}
+document.querySelectorAll('[data-vidura-view]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ setReaderView(link.dataset.viduraView);
+}));
+window.addEventListener('popstate',()=>setReaderView(new URLSearchParams(location.search).get('mode'),false));
+function measureReaderToolbar(){
+ if(readerToolbar)workspace.style.setProperty('--vidura-toolbar-height',Math.ceil(readerToolbar.getBoundingClientRect().height)+'px');
+}
+if(readerToolbar){
+ measureReaderToolbar();
+ if('ResizeObserver' in window)new ResizeObserver(measureReaderToolbar).observe(readerToolbar);
+ window.addEventListener('resize',measureReaderToolbar,{passive:true});
+}
+
 function setDockCollapsed(collapsed){dock.classList.toggle('is-collapsed',collapsed);workspace.classList.toggle('dock-collapsed',collapsed);dockToggle.setAttribute('aria-expanded',String(!collapsed));dockToggle.querySelector('.dock-arrow').textContent=collapsed?'▸':'◂';dockToggle.querySelector('.dock-toggle-label').textContent=collapsed?'Settings':window.matchMedia('(max-width:620px)').matches?'Close settings':'Collapse';}
 dockToggle.addEventListener('click',()=>setDockCollapsed(!dock.classList.contains('is-collapsed')));
 if(window.matchMedia('(max-width:620px)').matches)setDockCollapsed(true);
-audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
+audio.addEventListener('timeupdate',syncPlayerProgress);
+audio.addEventListener('loadedmetadata',syncPlayerProgress);
+audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
 verseSelect.addEventListener('change',()=>{stopAudio();render();selectRecording();scrollToNewVerse();});
-modeSelect.addEventListener('change',()=>{stopAudio();repeats.disabled=false;play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;});
+function syncModeButtons(){
+ dock.querySelectorAll('[data-vidura-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.viduraMode===modeSelect.value)));
+}
+dock.querySelectorAll('[data-vidura-mode]').forEach(button=>button.addEventListener('click',()=>{
+ if(modeSelect.value===button.dataset.viduraMode)return;
+ modeSelect.value=button.dataset.viduraMode;
+ modeSelect.dispatchEvent(new Event('change',{bubbles:true}));
+}));
+modeSelect.addEventListener('change',()=>{stopAudio();repeats.disabled=false;play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;syncModeButtons();});
+if(autoNext)autoNext.addEventListener('change',()=>{rangeTo.disabled=!autoNext.checked;stopAudio();});
+syncModeButtons();
 repeats.addEventListener('change',()=>{stateLabel.textContent='Repeat '+repeatCount()+'× · '+(modeSelect.value==='full'?'whole śloka':'each part');});
-window.ViduraChantActive=()=>!audio.paused&&!audio.ended;
-speed.addEventListener('input',applyChantSpeed);
+// No synthesized accompaniment; recitation recordings only.
+speed.addEventListener('input',()=>{speedLabel.textContent=Number(speed.value).toFixed(2)+'×';});
+speed.addEventListener('change',applyChantSpeed);
 applyChantSpeed();
 search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();if(q){const hit=state.verses.find(v=>[v.theme,...Object.values(v.reading).flat(),...Object.values(v.meaning),...Object.values(v.deeper_meaning),...v.word_by_word.flatMap(w=>Object.values(w)),...v.practice.flatMap(p=>Object.values(p))].join(' ').toLocaleLowerCase().includes(q));if(hit&&String(hit.verse_number)!==verseSelect.value){stopAudio();verseSelect.value=String(hit.verse_number);render();selectRecording();return;}}render();});
 repeats.disabled=false;
@@ -184,11 +329,11 @@ const prayerMeanings=[
 const prayers=prarthana.verses.map((p,i)=>({
 id:p.id,verse_number:i-1,prayerNumber:i+1,isPrayer:true,theme:p.title,
 reading:{dev:p.dev,iast:p.iast,kn:prayerKannada[i].lines},
-meaning:{en:i===0?'An invocation offering reverence to Vyāsa, honored in the prayer as an embodiment of Viṣṇu and a treasury of sacred knowledge.':'An invocation honoring Nārāyaṇa, Nara, Sarasvatī, and Vyāsa before beginning the sacred recitation.',kn:i===0?'ವ್ಯಾಸರಿಗೆ ನಮಸ್ಕಾರ; ಅವರನ್ನು ವಿಷ್ಣುಸ್ವರೂಪ ಮತ್ತು ಜ್ಞಾನದ ನಿಧಿ ಎಂದು ಸ್ತುತಿಸಲಾಗಿದೆ.':'ನಾರಾಯಣ, ನರ, ಸರಸ್ವತಿ ಮತ್ತು ವ್ಯಾಸರನ್ನು ನಮಸ್ಕರಿಸಿ ಪಠಣವನ್ನು ಆರಂಭಿಸುವ ಪ್ರಾರ್ಥನೆ.'},
-deeper_meaning:{en:'Opening invocation from the supplied Samskrita Bharati Viduranīti handout (page 2).',kn:'ಸಂಸ್ಕೃತಭಾರತಿ ವಿದುರನೀತಿ ಪುಸ್ತಕದ ಪ್ರಾರಂಭಿಕ ಪ್ರಾರ್ಥನೆ (ಪುಟ ೨).'},
+meaning:{en:i===0?'Salutations to Vyāsa, who bears the form of Viṣṇu, and to Viṣṇu, who bears the form of Vyāsa. Repeated salutations to the descendant of Vasiṣṭha, a treasury of sacred wisdom.':'Having bowed to Nārāyaṇa, to Nara, the noblest of people, to Goddess Sarasvatī and to Vyāsa, one should then recite Jaya, the Mahābhārata.',kn:i===0?'ವಿಷ್ಣುವಿನ ರೂಪವಾದ ವ್ಯಾಸರಿಗೆ, ವ್ಯಾಸರ ರೂಪವಾದ ವಿಷ್ಣುವಿಗೆ ನಮಸ್ಕಾರ. ಪವಿತ್ರ ಜ್ಞಾನದ ನಿಧಿಯಾದ ವಸಿಷ್ಠ ವಂಶಸ್ಥರಿಗೆ ಪುನಃ ಪುನಃ ನಮಸ್ಕಾರ.':'ನಾರಾಯಣನಿಗೂ, ನರೋತ್ತಮನಾದ ನರನಿಗೂ, ದೇವಿ ಸರಸ್ವತಿಗೂ, ವ್ಯಾಸರಿಗೂ ನಮಸ್ಕರಿಸಿ, ಅನಂತರ ಜಯವೆಂಬ ಮಹಾಭಾರತವನ್ನು ಪಠಿಸಬೇಕು.'},
+deeper_meaning:{en:i===0?'The prayer honors Vyāsa as an embodiment of Viṣṇu and a keeper of sacred knowledge. It reminds the student that wisdom comes through a lineage of teachers and calls for humility, attentive listening, and the willingness to bring what is learned into daily conduct.':'Before beginning a sacred narrative, the reciter bows to Nārāyaṇa, Nara, Sarasvatī, and Vyāsa. This is an invitation to approach learning with reverence: seek clarity in speech and thought, listen with discrimination, and reflect on the teachings before putting them into action.',kn:i===0?'ಈ ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ವ್ಯಾಸರನ್ನು ವಿಷ್ಣುವಿನ ಸ್ವರೂಪವೆಂದು, ಪವಿತ್ರ ಜ್ಞಾನದ ನಿಧಿಯೆಂದು ಗೌರವಿಸಲಾಗಿದೆ. ಜ್ಞಾನವು ಗುರುಪರಂಪರೆಯ ಮೂಲಕ ಬರುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ನೆನಪಿಸುತ್ತದೆ. ಅಧ್ಯಯನವನ್ನು ವಿನಯದಿಂದ, ಗಮನವಿಟ್ಟು ಕೇಳುವ ಮನಸ್ಸಿನಿಂದ ಆರಂಭಿಸಿ, ಕಲಿತದ್ದನ್ನು ನಿತ್ಯಜೀವನದಲ್ಲಿ ಆಚರಿಸಲು ಪ್ರೇರೇಪಿಸುತ್ತದೆ.':'ಪವಿತ್ರ ಗ್ರಂಥದ ಪಠಣಕ್ಕೆ ಮುನ್ನ ನಾರಾಯಣ, ನರ, ಸರಸ್ವತಿ ಮತ್ತು ವ್ಯಾಸರಿಗೆ ನಮಸ್ಕರಿಸುವುದು ವಿನಯ ಮತ್ತು ಶ್ರದ್ಧೆಯ ಮನೋಭಾವವನ್ನು ಬೆಳೆಸುತ್ತದೆ. ಆಲೋಚನೆ ಮತ್ತು ಮಾತಿನಲ್ಲಿ ಸ್ಪಷ್ಟತೆಯನ್ನು ಬೆಳೆಸಿ, ಬೋಧನೆಯನ್ನು ವಿವೇಕದಿಂದ ಕೇಳಿ, ಆಲೋಚಿಸಿ, ಜೀವನದಲ್ಲಿ ಅಳವಡಿಸಿಕೊಳ್ಳಲು ಈ ಪ್ರಾರ್ಥನೆ ಆಹ್ವಾನಿಸುತ್ತದೆ.'},
 word_by_word:prayerWordComponents[i],
 practice:parts[i].map(([dev,iast],j)=>({id:String(j+1),order:j+1,dev,iast,kn:prayerKannada[i].parts[j],component_indices:prayerWordGroups[i][j],meaning:prayerMeanings[i][j]}))
 }));
 state.verses=[...prayers,...bundles.flat()];verseSelect.innerHTML=state.verses.map(v=>'<option value="'+v.verse_number+'">'+escapeHtml(verseLabel(v))+' · '+escapeHtml(v.theme)+'</option>').join('');
-rangeFrom.innerHTML=verseSelect.innerHTML;rangeTo.innerHTML=verseSelect.innerHTML;verseSelect.value='-1';rangeFrom.value='-1';rangeTo.value='25';render();renderParts();selectRecording();}).catch(e=>{root.textContent='Unable to load Viduranīti content: '+e.message;stateLabel.textContent='Content unavailable';});
+rangeFrom.innerHTML=verseSelect.innerHTML;rangeTo.innerHTML=verseSelect.innerHTML;verseSelect.value='-1';rangeFrom.value='-1';rangeTo.value='25';setReaderView(readerView,false);selectRecording();}).catch(e=>{root.textContent='Unable to load Viduranīti content: '+e.message;stateLabel.textContent='Content unavailable';});
 })();
