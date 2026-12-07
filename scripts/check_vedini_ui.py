@@ -237,3 +237,6 @@ assert "ಧ್ಯಾನಕ್ಕೆ ಕುಳಿತಾಗ" not in six["significa
 assert "ಸಾವಿರ ಸೂರ್ಯರಿಗೆ" in six["significance"]["kn"]
 assert six["source_context"][0]["url"].startswith("https://manblunder.com/")
 print("PASS first ten Lalitā meanings simplified with explicit editorial/source status")
+
+assert "significance-rewrites.json?v=20261206-simple-significance-v1" in (ROOT/"app.js").read_text(encoding="utf-8"), "Load updated editorial content after revisions"
+assert "app.js?v=20261206-simple-significance-v1" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"

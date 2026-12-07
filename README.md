@@ -49,3 +49,9 @@ Then open `http://localhost:8000/lalita/`.
 GitHub Pages publishes from `main` at:
 
 `https://qiprana.github.io/Vedini/lalita/`
+
+## Sources and editorial interpretation
+
+Vedini keeps original Sanskrit, IAST, literal name meanings, and expanded reflections as separate content. Sources consulted for text and traditional context include [Shlokam.org](https://shlokam.org/shloka/lalitha-sahasranamam.htm), [Sanskrit Documents](https://sanskritdocuments.org/doc_devii/lalita1000.html), and [Manblunder's Lalitā commentaries](https://manblunder.com/articlesview/lalitha-sahasranamam-6-11).
+
+The longer **Significance** text in `data/lalita/significance-rewrites.json` is independent Vedini editorial synthesis, **not a direct quotation or a certified translation of a particular commentator**. Interpretive symbolism should be distinguished from the literal Sanskrit. Names **1–10** were simplified in Kannada and English as a first review sample; **11–1000 are not yet simplified**. The first ten remain editorial drafts pending human review of style and meaning. The exact older wording is preserved in Git history.
