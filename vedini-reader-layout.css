@@ -1060,3 +1060,18 @@ body .vidura-page .vidura-study-card .vidura-verse-actions button:disabled{
   font-size:12px!important;padding:6px 8px!important;
  }
 }
+
+
+/* Clear but calm playback highlighting for both collections. */
+body .reader-page #reader .name-audio-card.name-audio-playing{
+ background:#eaf5e9!important;
+ box-shadow:inset 3px 0 #5e8d67!important;
+ border-radius:7px!important;
+}
+body .vidura-page .vidura-study-card.chanting-reading-active .vidura-script-panel .vidura-script,
+body .vidura-page .vidura-study-card.chanting-reading-active .vidura-script-panel .vidura-iast{
+ background:linear-gradient(90deg,#eff6e8,#f7f5e7)!important;
+ box-shadow:inset 3px 0 #6d966e!important;
+ border-radius:5px!important;
+ padding:4px 8px!important;
+}
