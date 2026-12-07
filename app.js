@@ -983,6 +983,12 @@ async function mergedAudioUrl(sources){
 // Lightweight, shared player for the small divine-name buttons.
 // Short MSS clips play in their recorded order without downloading or merging every clip.
 let nameAudioPlayer=null,nameAudioActiveButton=null,nameAudioQueue=[],nameAudioIndex=0;
+function syncIndividualNameHighlight(){
+ document.querySelectorAll(".name-audio-card.name-audio-playing").forEach(row=>row.classList.remove("name-audio-playing"));
+ if(nameAudioActiveButton&&!nameAudioPlayer?.paused){
+  nameAudioActiveButton.closest(".name-audio-card")?.classList.add("name-audio-playing");
+ }
+}
 function stopNameAudio(){
  if(nameAudioPlayer){
   nameAudioPlayer.pause();
@@ -991,6 +997,7 @@ function stopNameAudio(){
  }
  if(nameAudioActiveButton){nameAudioActiveButton.classList.remove("playing");nameAudioActiveButton.setAttribute("aria-pressed","false");}
  nameAudioActiveButton=null;nameAudioQueue=[];nameAudioIndex=0;
+ syncIndividualNameHighlight();
 }
 function initNameAudio(){
  document.querySelectorAll(".name-audio-button[data-name-clips]").forEach(button=>{
@@ -1026,6 +1033,7 @@ function initNameAudio(){
     });
     nameAudioPlayer.addEventListener("pause",()=>{
      if(nameAudioActiveButton)nameAudioActiveButton.classList.remove("playing");
+     syncIndividualNameHighlight();
     });
     nameAudioPlayer.addEventListener("error",stopNameAudio);
    }
@@ -1038,6 +1046,7 @@ function initNameAudio(){
    if(started&&started.catch)started.catch(stopNameAudio);
    button.classList.add("playing");
    button.setAttribute("aria-pressed","true");
+   syncIndividualNameHighlight();
   });
  });
 }
