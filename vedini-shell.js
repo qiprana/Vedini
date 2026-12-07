@@ -30,7 +30,7 @@
   panel.append(heading);
   // Only published collections belong in this quick-access menu.
   const collections=[
-   ["Lalitā Sahasranāma","lalita/index.html"],
+   ["Lalitā Sahasranāma","lalita/?mode=study"],
    ["Viduranītiḥ","vidura/index.html"]
   ];
   for(const [label,path] of collections){
