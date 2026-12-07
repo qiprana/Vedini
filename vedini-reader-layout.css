@@ -282,6 +282,7 @@ body main.page.reader-page #reader .name-section .name-summary-grid>.name-inline
  grid-column:1/-1!important;grid-row:2!important;
  min-width:0!important;width:100%!important;
  margin:3px 0 0 19px!important;padding:0!important;
+ max-width:calc(100% - 19px)!important;box-sizing:border-box!important;
 }
 body main.page.reader-page #reader .name-section .name-identity-inline .name-written{
  font-size:clamp(19px,1.6vw,22px)!important;
@@ -408,5 +409,23 @@ body .reader-page .lalita-reader-toolbar .vedini-reading-controls{
  }
  body .reader-page .lalita-reader-toolbar .lalita-search-actions>.vedini-reading-controls{
   grid-column:1!important;grid-row:2!important;justify-self:end!important;
+ }
+}
+
+/* Inner name cards reflow according to their actual width, not viewport. */
+@container (max-width:430px){
+ body main.page.reader-page #reader .name-section .name-summary-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto!important;gap:3px!important;
+ }
+ body main.page.reader-page #reader .name-section .name-identity-inline{
+  grid-column:1!important;grid-row:1!important;
+ }
+ body main.page.reader-page #reader .name-section .name-summary-grid>.name-essence{
+  grid-column:1!important;grid-row:2!important;margin-left:20px!important;
+ }
+ body main.page.reader-page #reader .name-section .name-summary-grid>.name-inline-wisdom-slot{
+  grid-column:1!important;grid-row:3!important;
+  margin:2px 0 0 20px!important;max-width:calc(100% - 20px)!important;
  }
 }
