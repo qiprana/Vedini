@@ -69,34 +69,10 @@
 
  // Display-only transliteration targets. The stored Kannada translations,
  // Sanskrit text, existing IAST verses and audio handlers remain untouched.
- const readingTargets=[
-  ".reader-page .name-essence",
-  ".reader-page .name-section .word-translation",
-  ".reader-page .name-significance > .deeper-reading",
-  ".reader-page .verse-combined-meaning > .verse-meaning-copy",
-  ".reader-page .dhyana-phrase-section .phrase-simple-meaning",
-  ".reader-page .full-simple > p",
-  ".reader-page .full-deep > p",
-  ".vidura-page .vidura-meaning",
-  ".vidura-page .vidura-details-body > p",
-  ".vidura-page .vidura-part-meaning-body .vidura-part-gloss",
-  ".vidura-page .vidura-part-word-grid .vidura-part-word > span:last-child",
-  ".names-reference .name-ref-table tbody td:nth-child(3)"
- ];
- function applyToNode(element){
-  const walker=document.createTreeWalker(element,NodeFilter.SHOW_TEXT);
-  let node;
-  while((node=walker.nextNode())){
-   let original=textOriginal.get(node);
-   if(original===undefined){
-    if(!kannada.test(node.nodeValue))continue;
-    original=node.nodeValue;
-    textOriginal.set(node,original);
-   }
-   const wanted=displayMode==="iast"?transliterate(original):original;
-   if(node.nodeValue!==wanted)node.nodeValue=wanted;
-  }
- }
+ // Kannada prose is always rendered in Kannada script. Sanskrit IAST is
+ // already supplied by each reader and is never generated from translations.
+ // Do not change meaning text nodes when the selected language changes.
+ function applyToNode(element){ return element; }
 
  function originalLanguage(page){
   if(page?.classList.contains("names-reference")){
@@ -114,19 +90,15 @@
   select.lang=kn?"kn":"en";
   const roman=page.querySelector(".vedini-roman-toggle");
   if(roman){
-   roman.hidden=!kn;
+   roman.hidden=true;
    roman.setAttribute("aria-pressed",String(kn&&displayMode==="iast"));
   }
  }
  function apply(page){
   const kn=isKannada(page);
   page.classList.toggle("kannada-mode",kn);
-  page.classList.toggle("vedini-roman-view",kn&&displayMode==="iast");
-  if(kn){
-   for(const selector of readingTargets){
-    page.querySelectorAll(selector).forEach(applyToNode);
-   }
-  }
+  page.classList.remove("vedini-roman-view");
+  // No display-only transliteration of Kannada prose.
   syncSelector(page);
  }
  function setMode(mode){
@@ -155,7 +127,7 @@
      <option value="kn">ಕನ್ನಡ</option>
     </select>
    </label>
-   <button class="vedini-roman-toggle" type="button" title="Read Kannada meanings in Roman letters" aria-label="Read Kannada in IAST Roman letters" aria-pressed="false" hidden>IAST</button>`;
+   <button class="vedini-roman-toggle" type="button" aria-label="Kannada romanization unavailable" hidden>IAST</button>`;
   target.append(group);
   // Keep the established language buttons as the renderer's inputs.
   // They are visually hidden only after the replacement is installed.
