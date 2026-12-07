@@ -108,7 +108,7 @@ async function checkReaderTypographyAndSources(page,path){
     romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0,
     rowGap:parseFloat(s.rowGap)};
   });
-  assert.equal(metrics.columns,metrics.paneWidth>420?2:1,
+  assert.equal(metrics.columns,metrics.paneWidth>380?2:1,
    path+" name/meaning should use compact two-column layout where possible: "+JSON.stringify(metrics));
   assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=13&&metrics.rowGap<=4,
    path+" IAST should be legible without excessive gaps: "+JSON.stringify(metrics));
@@ -122,7 +122,7 @@ async function checkReaderTypographyAndSources(page,path){
     paneWidth:el.closest(".name-section").getBoundingClientRect().width,
     padding:parseFloat(s.paddingTop)};
   });
-  assert.equal(row.cols,row.paneWidth>420?2:1,
+  assert.equal(row.cols,row.paneWidth>380?2:1,
    path+" word-by-word should match Viduraniti's 43/57 columns: "+JSON.stringify(row));
   assert(row.padding<=9,path+" word rows should not waste vertical space");
  }else if(path.includes("vidura")){

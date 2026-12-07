@@ -73,16 +73,16 @@ body .reader-page .name-section .name-compact-meta .name-benefit-text{
  color:#45614f!important;overflow-wrap:anywhere!important;
 }
 /* Compact single-column fallback only when the inner study pane is narrow. */
-@container (max-width:420px){
- .reader-page .name-section .name-summary-grid{
+@container (max-width:380px){
+ body .reader-page .name-section .name-summary-grid{
   grid-template-columns:minmax(0,1fr)!important;
   grid-template-rows:auto!important;gap:3px!important;
  }
- .reader-page .name-section .name-identity-inline{
+ body .reader-page .name-section .name-identity-inline{
   grid-column:1!important;grid-row:auto!important;
  }
- .reader-page .name-section .name-summary-grid>.name-essence,
- .reader-page .name-section .name-summary-grid>.name-inline-wisdom-slot{
+ body .reader-page .name-section .name-summary-grid>.name-essence,
+ body .reader-page .name-section .name-summary-grid>.name-inline-wisdom-slot{
   grid-column:1!important;grid-row:auto!important;margin:0 0 0 21px!important;
  }
 }
@@ -120,9 +120,9 @@ body .reader-page .name-section .study-inner{padding:10px!important}
 body .reader-page .name-section .study-inner h4{
  margin:0 0 8px!important;font-size:15px!important;line-height:1.35!important;
 }
-@container (max-width:420px){
- .reader-page .name-section .word-grid.glossary .glossary-row,
- .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
+@container (max-width:380px){
+ body .reader-page .name-section .word-grid.glossary .glossary-row,
+ body .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
   grid-template-columns:minmax(0,1fr)!important;
   gap:1px!important;padding:7px 9px!important;
  }
