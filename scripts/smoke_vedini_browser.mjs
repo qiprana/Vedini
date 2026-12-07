@@ -570,7 +570,7 @@ async function checkSeparateLalitaViews(){
   await page.waitForURL(/\/lalita\/names\.html/,{timeout:15000});
   assert.equal(await page.locator("#name-rows").count(),1,"Divine Names table must be restored at its original URL");
   await page.waitForFunction(()=>document.querySelectorAll("#name-rows tr").length>100,{timeout:35000});
-  assert.equal(await page.locator('.lalita-view-switcher a[href="./chant.html"]').count(),1,"Divine Names must link to Full Chanting");
+  assert.equal(await page.locator('.lalita-view-switcher a[href="./index.html?mode=full"]').count(),1,"Divine Names must link to Full Chanting");
   assert.equal(await page.locator(".namavali-main-content").count(),1,"Original Divine Names layout should be preserved");
   const nameBar=await page.evaluate(()=>{
    const t=document.querySelector(".namavali-main-content>.lalita-reader-toolbar").getBoundingClientRect();
