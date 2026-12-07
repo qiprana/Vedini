@@ -2084,7 +2084,7 @@ function initPractice(){
  $("#practice-stop").addEventListener("click",()=>practiceStop());
  practiceSyncButtons();
 }
-const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:0,timeout:null,token:0,insideGap:false,nodes:[],ctx:null,startedAt:0,origin:null,originVerse:null,originDhyana:false};
+const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:0,timeout:null,token:0,insideGap:false,nodes:[],ctx:null,startedAt:0,origin:null,originVerse:null,originDhyana:false,continuousTicker:null};
 function guidedStatus(t){const e=$("#guided-status");if(e)e.textContent=t;}
 function guidedHighlight(number){
  document.querySelectorAll(".name-audio-card, .dhyana-phrase-card").forEach(el=>el.classList.remove("guided-current"));
@@ -2120,6 +2120,7 @@ function guidedControls(){
 function guidedStop(message="Stopped"){
  guided.token++;guided.active=false;guided.paused=false;
  if(guided.timeout!==null){clearTimeout(guided.timeout);guided.timeout=null;}
+ if(guided.continuousTicker!==null){clearInterval(guided.continuousTicker);guided.continuousTicker=null;}
  for(const node of guided.nodes){node.onended=null;try{node.stop();}catch(_){}try{node.disconnect();}catch(_){}} guided.nodes=[];
  if(guided.ctx?.state==="suspended")guided.ctx.resume().catch(()=>{});
  const a=$("#practice-audio");a.pause();a.removeAttribute("src");a.load();
@@ -2227,6 +2228,81 @@ async function guidedPlayClip(){
   };
  }catch(_){if(guided.active&&guided.token===token)guidedStop("MSS audio unavailable for śloka "+unit.verse);}
 }
+// Verse-level "Play all names" pre-decodes the selected verse and schedules
+// every phrase on one Web Audio clock. Waiting for onended between names used
+// to introduce audible pauses and a repeated start/stop sensation.
+async function guidedPlayContinuousVerse(){
+ if(!guided.active||guided.origin!=="verse-parts"||guided.paused)return;
+ const token=guided.token,ctx=guided.ctx||(guided.ctx=new (window.AudioContext||window.webkitAudioContext)());
+ const startIndex=guided.index;
+ const remaining=guided.units.slice(startIndex);
+ if(!remaining.length){guidedStop("Guided chanting complete");return;}
+ guidedStatus("Preparing continuous name chanting…");
+ try{
+  if(ctx.state==="suspended")await ctx.resume();
+  const paths=[...new Set(remaining.flatMap(unit=>unit.clips))];
+  const decoded=await loadOriginalMss(paths,ctx);
+  if(!guided.active||guided.token!==token||guided.paused)return;
+  const buffers=new Map(paths.map((path,i)=>[path,decoded[i]]));
+  const timeline=[];
+  const fade=.04;
+  let cursor=ctx.currentTime+.12,previous=null,lastNode=null;
+  const rate=selectedChantSpeed();
+  for(let i=0;i<remaining.length;i++){
+   const unit=remaining[i];
+   const beginning=cursor;
+   for(let pass=0;pass<unit.repeats;pass++){
+    for(const path of unit.clips){
+     const buffer=buffers.get(path);
+     const duration=buffer.duration/rate;
+     const overlap=previous?Math.min(fade,duration/5,previous.duration/5):0;
+     const when=cursor-overlap;
+     const source=ctx.createBufferSource(),gain=ctx.createGain();
+     source.buffer=buffer;source.playbackRate.value=rate;
+     source.connect(gain);gain.connect(ctx.destination);
+     gain.gain.setValueAtTime(overlap?0:1,when);
+     if(overlap)gain.gain.linearRampToValueAtTime(1,when+overlap);
+     if(previous&&overlap){
+      previous.gain.gain.setValueAtTime(1,when);
+      previous.gain.gain.linearRampToValueAtTime(0,when+overlap);
+     }
+     source.start(when);
+     guided.nodes.push(source);
+     previous={gain,duration};lastNode=source;
+     cursor=when+duration;
+    }
+   }
+   timeline.push({start:beginning,unit,index:startIndex+i});
+  }
+  function updateContinuousFocus(){
+   if(!guided.active||guided.token!==token||guided.paused)return;
+   const now=ctx.currentTime;
+   let current=timeline[0];
+   for(const step of timeline){if(now>=step.start)current=step;else break;}
+   if(guided.index===current.index&&guided.lastContinuousIndex===current.index)return;
+   guided.index=current.index;
+   guided.lastContinuousIndex=current.index;
+   const unit=current.unit;
+   let target;
+   if(unit.dhyana){
+    guidedHighlight(null);
+    target=document.querySelectorAll("#dhyana-"+unit.verse+" .dhyana-phrase-card")[unit.phraseIndex];
+    target?.classList.add("guided-current");
+   }else target=guidedHighlight(unit.name);
+   guidedStatus((unit.dhyana?"Dhyāna ":"Śloka ")+unit.verse+" · "+(unit.dhyana?"Phrase "+(unit.phraseIndex+1):"Name "+unit.name)+" · continuous");
+   syncChantHereButtons();
+   if(target&&current.index===startIndex)guidedFollow(target);
+  }
+  guided.lastContinuousIndex=-1;
+  updateContinuousFocus();
+  guided.continuousTicker=setInterval(updateContinuousFocus,75);
+  lastNode.onended=()=>{
+   if(guided.active&&guided.token===token)guidedStop("Guided chanting complete");
+  };
+ }catch(e){
+  if(guided.active&&guided.token===token)guidedStop("Unable to play continuous names: "+e.message);
+ }
+}
 function startVerseParts(n,isDhyana){
  const repeats=Math.max(1,Number($("#learning-mode").value==="names"?$("#guided-name-repeat").value:$("#practice-repeat").value)||1);
  let units=[];
@@ -2240,7 +2316,7 @@ function startVerseParts(n,isDhyana){
  $("#learning-mode").value="names";$("#learning-mode").dispatchEvent(new Event("change"));
  guided.units=units;guided.origin="verse-parts";guided.originVerse=n;guided.originDhyana=isDhyana;
  guided.active=true;guided.paused=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
- guidedControls();syncChantHereButtons();guidedPlayClip();
+ guidedControls();syncChantHereButtons();guidedPlayContinuousVerse();
 }
 function guidedInit(){
  const from=$("#guided-from"),to=$("#guided-to"),audio=$("#practice-audio");
@@ -2285,8 +2361,10 @@ function guidedInit(){
   guided.nodes=[];
   if(guided.timeout!==null)clearTimeout(guided.timeout);
   guided.timeout=null;guided.insideGap=false;guided.paused=false;guided.index++;
+  if(guided.continuousTicker!==null){clearInterval(guided.continuousTicker);guided.continuousTicker=null;}
   if(guided.ctx?.state==="suspended")await guided.ctx.resume();
-  guidedControls();syncDock();guidedPlayClip();
+  guidedControls();syncDock();
+  if(guided.origin==="verse-parts")guidedPlayContinuousVerse();else guidedPlayClip();
  });
  $("#guided-stop").addEventListener("click",()=>guidedStop());
  guidedControls();
