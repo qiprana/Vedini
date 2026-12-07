@@ -90,11 +90,11 @@ function clipPath(i){const v=verse();if(v?.isPrayer)return '../audio/vidura/cand
 function repeatCount(){return Math.max(1,Number(repeats.value)||1);}
 function applyChantSpeed(){
  const value=Number(speed.value);
- const rate=Number.isFinite(value)?Math.max(.70,Math.min(1.20,value)):1;
- audio.defaultPlaybackRate=rate;
- audio.playbackRate=rate;
+ const rate=Number.isFinite(value)?Math.max(.90,Math.min(1.10,value)):1;
  if('preservesPitch' in audio)audio.preservesPitch=true;
  if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
+ audio.defaultPlaybackRate=rate;
+ audio.playbackRate=rate;
  speedLabel.textContent=rate.toFixed(2)+'×';
  return rate;
 }
@@ -184,9 +184,9 @@ function syncPlayerProgress(){
  detail.textContent=caption;
 }
 function syncVerseTransport(){const active=!audio.paused&&!audio.ended;root.querySelectorAll('[data-vidura-start]').forEach(button=>button.classList.toggle('is-playing',active&&button.dataset.viduraStart===verseSelect.value));syncPlayerProgress();}
-function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlightCurrentVerse(false);window.ViduraShruti?.stop();state.token++;audio.pause();audio.removeAttribute('src');audio.load();state.sequence=[];state.queueIndex=0;state.fullRepeatsLeft=0;clearFocus();state.lastHighlightedPart=-1;pause.disabled=true;stop.disabled=true;next.disabled=!(state.fullReady||state.playParts.some(Boolean));pause.querySelector('.dock-button-label').textContent='Pause';stateLabel.textContent=(state.fullReady||state.audioReady)?'Stopped · Ready to chant':'Recording pending · Generate with Vāgdhenu';syncVerseTransport();}
-async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
-async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
+function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlightCurrentVerse(false);state.token++;audio.pause();audio.removeAttribute('src');audio.load();state.sequence=[];state.queueIndex=0;state.fullRepeatsLeft=0;clearFocus();state.lastHighlightedPart=-1;pause.disabled=true;stop.disabled=true;next.disabled=!(state.fullReady||state.playParts.some(Boolean));pause.querySelector('.dock-button-label').textContent='Pause';stateLabel.textContent=(state.fullReady||state.audioReady)?'Stopped · Ready to chant':'Recording pending · Generate with Vāgdhenu';syncVerseTransport();}
+async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
+async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
 document.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{state.script=b.dataset.script;document.querySelectorAll('[data-script]').forEach(x=>{x.classList.toggle('chosen',x===b);x.setAttribute('aria-pressed',String(x===b));});render();renderParts();}));
 async function beginRange(){const start=Number(rangeFrom.value),end=autoNext?.checked===false?start:Number(rangeTo.value);if(start>end){stateLabel.textContent='Choose an ending śloka after the starting śloka';return;}if(Number(verseSelect.value)!==start){stopAudio();verseSelect.value=String(start);render();await selectRecording();scrollToNewVerse();}if(modeSelect.value==='full'?!state.fullReady:!state.audioReady){stateLabel.textContent='Recording pending for '+verseLabel(verse());return;}await startAudio(undefined,Boolean(autoNext?.checked!==false&&end>start));}
 async function advanceRange(){
@@ -214,7 +214,7 @@ async function advanceRange(){
 play.addEventListener('click',beginRange);
 rangeFrom.addEventListener('change',()=>{if(Number(rangeFrom.value)>Number(rangeTo.value))rangeTo.value=rangeFrom.value;stopAudio();});
 rangeTo.addEventListener('change',()=>{if(Number(rangeTo.value)<Number(rangeFrom.value))rangeFrom.value=rangeTo.value;stopAudio();});
-pause.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>{window.ViduraShruti?.start();pause.querySelector('.dock-button-label').textContent='Pause';syncVerseTransport();}).catch(()=>{stateLabel.textContent='Playback unavailable';});}else{audio.pause();window.ViduraShruti?.stop();pause.querySelector('.dock-button-label').textContent='Resume';syncVerseTransport();}});
+pause.addEventListener('click',()=>{if(audio.paused){audio.play().then(()=>{pause.querySelector('.dock-button-label').textContent='Pause';syncVerseTransport();}).catch(()=>{stateLabel.textContent='Playback unavailable';});}else{audio.pause();pause.querySelector('.dock-button-label').textContent='Resume';syncVerseTransport();}});
 stop.addEventListener('click',stopAudio);
 async function navigateVerse(delta,autoplay=false){const index=state.verses.findIndex(v=>String(v.verse_number)===verseSelect.value);const target=state.verses[index+delta];if(!target)return;stopAudio();verseSelect.value=String(target.verse_number);render();await selectRecording();updateIndexSelection();scrollToNewVerse();if(autoplay&&(modeSelect.value==='full'?state.fullReady:state.audioReady))await startAudio();}
 next.addEventListener('click',()=>navigateVerse(1,false));
@@ -259,7 +259,7 @@ dockToggle.addEventListener('click',()=>setDockCollapsed(!dock.classList.contain
 if(window.matchMedia('(max-width:620px)').matches)setDockCollapsed(true);
 audio.addEventListener('timeupdate',syncPlayerProgress);
 audio.addEventListener('loadedmetadata',syncPlayerProgress);
-audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
+audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
 verseSelect.addEventListener('change',()=>{stopAudio();render();selectRecording();scrollToNewVerse();});
 function syncModeButtons(){
  dock.querySelectorAll('[data-vidura-mode]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.viduraMode===modeSelect.value)));
@@ -273,8 +273,9 @@ modeSelect.addEventListener('change',()=>{stopAudio();repeats.disabled=false;pla
 if(autoNext)autoNext.addEventListener('change',()=>{rangeTo.disabled=!autoNext.checked;stopAudio();});
 syncModeButtons();
 repeats.addEventListener('change',()=>{stateLabel.textContent='Repeat '+repeatCount()+'× · '+(modeSelect.value==='full'?'whole śloka':'each part');});
-window.ViduraChantActive=()=>!audio.paused&&!audio.ended;
-speed.addEventListener('input',applyChantSpeed);
+// No synthesized accompaniment; recitation recordings only.
+speed.addEventListener('input',()=>{speedLabel.textContent=Number(speed.value).toFixed(2)+'×';});
+speed.addEventListener('change',applyChantSpeed);
 applyChantSpeed();
 search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();if(q){const hit=state.verses.find(v=>[v.theme,...Object.values(v.reading).flat(),...Object.values(v.meaning),...Object.values(v.deeper_meaning),...v.word_by_word.flatMap(w=>Object.values(w)),...v.practice.flatMap(p=>Object.values(p))].join(' ').toLocaleLowerCase().includes(q));if(hit&&String(hit.verse_number)!==verseSelect.value){stopAudio();verseSelect.value=String(hit.verse_number);render();selectRecording();return;}}render();});
 repeats.disabled=false;

@@ -1,0 +1,195 @@
+/* Shared Vedini reader refinements: compact, no-overlap, legible. */
+
+/* The reading-mode tabs and search controls must not compete for one row.
+   This works with the dynamically mounted Kannada/IAST selector. */
+body .reader-page .study-main-content>.lalita-reader-toolbar{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;min-width:0!important;
+ gap:7px!important;align-items:center!important;padding:8px 11px!important;
+}
+body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher{
+ display:flex!important;grid-row:1!important;grid-column:1!important;
+ flex-wrap:wrap!important;align-items:center!important;gap:7px 19px!important;
+ width:100%!important;min-width:0!important;margin:0!important;padding:0 0 6px!important;
+ border-bottom:1px solid #e1e8dd!important;overflow:visible!important;
+}
+body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions{
+ display:flex!important;grid-row:2!important;grid-column:1!important;
+ flex-wrap:nowrap!important;align-items:center!important;
+ flex:none!important;min-width:0!important;width:100%!important;max-width:100%!important;
+ gap:9px!important;margin:0!important;padding:0!important;
+}
+body .reader-page .lalita-reader-toolbar .lalita-search-actions>.lalita-search-field{
+ flex:1 1 0!important;min-width:0!important;max-width:none!important;
+ width:auto!important;margin:0!important;
+}
+body .reader-page .lalita-reader-toolbar .lalita-search-actions>.lalita-search-field input{
+ display:block!important;box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+}
+body .reader-page .lalita-reader-toolbar .lalita-search-actions>.vedini-reading-controls{
+ flex:0 0 auto!important;min-width:0!important;margin:0!important;
+}
+/* Same two-row toolbar in Viduranīti. Its selector and search remain one row. */
+body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar{
+ display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;
+ grid-template-rows:auto auto!important;align-items:center!important;
+ min-width:0!important;gap:7px 10px!important;padding:8px 11px!important;
+ justify-content:stretch!important;
+}
+body .vidura-page .vidura-study-main>.vidura-reader-toolbar>.vidura-view-switcher{
+ grid-column:1/-1!important;grid-row:1!important;
+ width:100%!important;min-width:0!important;
+ margin:0!important;padding:0 0 6px!important;
+ border-bottom:1px solid #e1e8dd!important;
+ flex-wrap:wrap!important;gap:7px 19px!important;overflow:visible!important;
+}
+body .vidura-page .vidura-study-main>.vidura-reader-toolbar>.vidura-search{
+ grid-column:1!important;grid-row:2!important;flex:none!important;
+ min-width:0!important;max-width:none!important;width:100%!important;
+ margin:0!important;padding:0!important;
+}
+body .vidura-page .vidura-study-main>.vidura-reader-toolbar>.vidura-search input{
+ display:block!important;box-sizing:border-box!important;min-width:0!important;
+ max-width:100%!important;width:100%!important;
+}
+body .vidura-page .vidura-study-main>.vidura-reader-toolbar>.vedini-reading-controls{
+ grid-column:2!important;grid-row:2!important;flex:0 0 auto!important;
+ min-width:0!important;max-width:none!important;margin:0!important;
+}
+@media(max-width:440px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar,
+ body .vidura-page .vidura-study-main>.vidura-reader-toolbar{
+  padding:7px!important;gap:5px!important;
+ }
+ body .reader-page .lalita-reader-toolbar .lalita-search-actions,
+ body .vidura-page .vidura-reader-toolbar{column-gap:5px!important}
+ body .reader-page .lalita-reader-toolbar .vedini-compact-script-picker,
+ body .vidura-page .vidura-reader-toolbar .vedini-compact-script-picker{
+  min-width:103px!important;max-width:118px!important;
+ }
+ body .reader-page .lalita-reader-toolbar .vedini-reading-controls .vedini-roman-toggle,
+ body .vidura-page .vidura-reader-toolbar .vedini-reading-controls .vedini-roman-toggle{
+  min-width:38px!important;padding:5px!important;
+ }
+}
+
+/* Preserve each Sanskrit/IAST half-verse in its own aligned line whenever
+   it fits. The existing fitVerseLines() shrinks only if needed. */
+body .reader-page:not(.full-view) .verse-content-grid{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ align-items:start!important;gap:14px!important;
+}
+body .reader-page:not(.full-view) .verse-reading-panel{
+ box-sizing:border-box!important;height:auto!important;align-self:start!important;
+ padding:14px 16px!important;min-width:0!important;
+}
+body .reader-page .verse-reading-panel .verse-script.devanagari,
+body .reader-page .verse-reading-panel .verse-script.kannada{
+ font-size:clamp(19px,1.5vw,22px)!important;line-height:1.7!important;
+}
+body .reader-page .verse-reading-panel .verse-iast{
+ font:400 clamp(16px,1.35vw,19px)/1.64 Georgia,"Times New Roman",serif!important;
+ color:#456550!important;
+}
+body .reader-page .verse-reading-panel .verse-line{
+ display:block!important;max-width:100%!important;margin:0 0 5px!important;
+ text-align:left!important;white-space:normal!important;overflow-wrap:normal!important;
+}
+body .reader-page .verse-reading-panel .verse-line>.line-content{
+ display:inline-block!important;max-width:none!important;vertical-align:top!important;
+ white-space:nowrap!important;overflow-wrap:normal!important;line-height:1.66!important;
+}
+body .reader-page .verse-reading-panel .verse-line.wrapped>.line-content{
+ display:inline!important;max-width:100%!important;
+ white-space:normal!important;overflow-wrap:break-word!important;
+}
+body .reader-page .verse-reading-panel .verse-ending{
+ white-space:nowrap!important;overflow-wrap:normal!important;
+}
+body .reader-page .verse-reading-panel .iast-heading{margin-top:12px!important}
+body .reader-page .verse-reading-panel .reading-label{
+ font:650 12px/1.45 system-ui,sans-serif!important;color:#526e59!important;
+}
+@media(max-width:720px){
+ body .reader-page:not(.full-view) .verse-content-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body .reader-page .verse-reading-panel .verse-script.devanagari,
+ body .reader-page .verse-reading-panel .verse-script.kannada{
+  font-size:clamp(20px,4.7vw,23px)!important;
+ }
+ body .reader-page .verse-reading-panel .verse-iast{
+  font-size:clamp(17px,4.25vw,19px)!important;
+ }
+}
+
+/* Tight meaning columns with readable Sanskrit/IAST and English significance. */
+body .reader-page .name-section .name-summary-grid{
+ grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;
+ gap:3px 8px!important;
+}
+body .reader-page .name-section .name-identity-inline .name-written{
+ font-size:clamp(18px,1.5vw,20px)!important;line-height:1.52!important;
+ color:#263f32!important;
+}
+body .reader-page .name-section .name-identity-inline .name-roman{
+ font-size:16px!important;line-height:1.55!important;color:#405f4a!important;
+}
+body .reader-page .name-section .name-summary-grid>.name-essence{
+ font-size:15.5px!important;line-height:1.56!important;color:#273e30!important;
+}
+body .reader-page .name-section .name-summary-grid .name-inline-wisdom,
+body .reader-page .name-section .name-summary-grid .name-inline-wisdom-theme{
+ font-size:14px!important;line-height:1.5!important;color:#466450!important;
+}
+body .reader-page .name-section .name-compact-meta .name-benefit-text{
+ font-size:14px!important;line-height:1.5!important;
+}
+body .reader-page .name-section .name-study-list .compact-name-row>summary{
+ padding:9px 9px 10px 25px!important;
+}
+body .reader-page .name-section .word-grid.glossary .glossary-row,
+body .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
+ display:grid!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important;
+ align-items:start!important;gap:9px!important;padding:9px 11px!important;
+}
+body .reader-page .name-section .glossary .word-dev,
+body .reader-page .dhyana-phrase-section .glossary .word-dev{
+ font-size:18px!important;line-height:1.56!important;color:#243e30!important;
+}
+body .reader-page .name-section .glossary .word-iast,
+body .reader-page .dhyana-phrase-section .glossary .word-iast{
+ font-size:15.5px!important;line-height:1.58!important;color:#41664f!important;
+}
+body .reader-page .name-section .glossary .word-translation,
+body .reader-page .dhyana-phrase-section .glossary .word-translation{
+ font-size:16px!important;line-height:1.58!important;color:#263a30!important;
+}
+body .reader-page .name-section .study-inner{padding:11px!important}
+@container (max-width:380px){
+ body .reader-page .name-section .name-summary-grid,
+ body .reader-page .name-section .word-grid.glossary .glossary-row,
+ body .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body .reader-page .name-section .name-summary-grid>.name-essence,
+ body .reader-page .name-section .name-summary-grid>.name-inline-wisdom-slot{
+  grid-column:1!important;grid-row:auto!important;
+ }
+}
+/* Speed belongs to More Settings and doesn't cause main-field overflow. */
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-control{
+ display:grid!important;grid-column:1/-1!important;gap:7px!important;
+ margin:0 0 6px!important;min-width:0!important;
+ color:#45694e!important;font:600 12px/1.4 system-ui,sans-serif!important;
+}
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-controls{
+ display:flex!important;gap:9px!important;align-items:center!important;
+}
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-controls input{
+ flex:1 1 0!important;min-width:0!important;width:auto!important;
+}
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-note{
+ color:#667b68!important;font:400 11px/1.5 system-ui,sans-serif!important;
+}
