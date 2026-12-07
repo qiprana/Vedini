@@ -1088,3 +1088,60 @@ body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summar
 body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
  font:500 18px/1.55 Georgia,"Times New Roman",serif!important;
 }
+
+
+/* The existing legacy toolbar uses a more specific two-row grid rule.
+   Override at that exact specificity only when the full workspace is wide. */
+@media(min-width:1600px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:15px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:fit-content!important;
+  min-width:0!important;
+  padding:0!important;
+  border-bottom:none!important;
+  flex-wrap:nowrap!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  flex:1 1 0!important;
+  min-width:200px!important;
+  width:auto!important;
+  max-width:none!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:15px!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-view-switcher{
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:fit-content!important;
+  flex-wrap:nowrap!important;
+  min-width:0!important;
+ }
+}
