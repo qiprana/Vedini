@@ -429,3 +429,16 @@ body .reader-page .lalita-reader-toolbar .vedini-reading-controls{
   margin:2px 0 0 20px!important;max-width:calc(100% - 20px)!important;
  }
 }
+
+/* Match the Nāmāvalī mantra optical size in both scripts; Kannada stays bold. */
+body main.page.names-reference .name-ref-table .namavali-dev[lang="kn"],
+body main.page.names-reference .name-ref-table .namavali-dev[lang="sa"]{
+ font-size:clamp(19px,1.7vw,21px)!important;
+ line-height:1.66!important;
+}
+body main.page.names-reference .name-ref-table .namavali-dev[lang="kn"]{
+ font-weight:700!important;
+}
+body main.page.names-reference .name-ref-table .namavali-dev[lang="sa"]{
+ font-weight:600!important;
+}
