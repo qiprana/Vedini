@@ -12,7 +12,6 @@ PAGES = (
     "library.html",
     "purpose.html",
     "acknowledgements.html",
-    "contact.html",
     "lalita/index.html",
     "lalita/names.html",
     "vidura/index.html",
@@ -89,7 +88,7 @@ for path in PAGES:
     nav=re.search(r'<nav class="site-tabs"[^>]*>(.*?)</nav>',source,re.S)
     assert nav, f"{path}: missing standard site navigation"
     labels=re.findall(r'<a class="site-tab[^"]*"[^>]*>([^<]+)</a>',nav.group(1))
-    assert labels==["Home","Library","About","Contact"], f"{path}: inconsistent navigation labels {labels}"
+    assert labels==["Home","Library","About"], f"{path}: inconsistent navigation labels {labels}"
     assert "vedini-shell.js?v=20261206-menu-tap-v3" in source, f"{path}: shared menu version missing"
     expected_style=("20261206-integrated-header-v5" if path in
       {"lalita/index.html","lalita/names.html","vidura/index.html"}
