@@ -577,10 +577,12 @@ async function checkSeparateLalitaViews(){
    const tabs=document.querySelector(".namavali-main-content .lalita-view-switcher").getBoundingClientRect();
    const search=document.querySelector("#name-q").getBoundingClientRect();
    const script=document.querySelector(".namavali-main-content .vedini-reading-controls").getBoundingClientRect();
-   return {tabsBottom:tabs.bottom,searchTop:search.top,searchRight:search.right,
+   return {tabsBottom:tabs.bottom,tabsRight:tabs.right,tabsTop:tabs.top,
+    searchTop:search.top,searchLeft:search.left,searchRight:search.right,
     scriptLeft:script.left,barRight:t.right};
   });
-  assert(nameBar.tabsBottom<=nameBar.searchTop+4&&
+  const namesOnSameRow=Math.abs(nameBar.tabsTop-nameBar.searchTop)<35;
+  assert((namesOnSameRow?nameBar.tabsRight<=nameBar.searchLeft+4:nameBar.tabsBottom<=nameBar.searchTop+4)&&
    nameBar.searchRight<=nameBar.scriptLeft+4&&nameBar.scriptLeft<=nameBar.barRight,
    "Divine Names tab/Search/script controls must not overlap: "+JSON.stringify(nameBar));
 
