@@ -969,3 +969,331 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-rea
  line-height:inherit!important;
  vertical-align:baseline!important;
 }
+
+
+/* Shared compact toolbar: reading tabs, search and language on one line
+   when the CONTENT PANEL has sufficient space; smaller screens wrap. */
+@media(min-width:1600px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar,
+ body .vidura-page .vidura-study-main>.vidura-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(12px,1.6vw,24px)!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-view-switcher,
+ body .vidura-page .vidura-reader-toolbar>.vidura-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  margin:0!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions{
+  display:flex!important;
+  flex:1 1 280px!important;
+  min-width:220px!important;
+  width:auto!important;
+  align-items:center!important;
+  margin:0!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  flex:1 1 auto!important;
+  min-width:135px!important;
+  width:auto!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions>.vedini-reading-controls,
+ body .vidura-page .vidura-reader-toolbar>.vedini-reading-controls{
+  flex:0 0 auto!important;
+  width:auto!important;
+  white-space:nowrap!important;
+ }
+ body .vidura-page .vidura-reader-toolbar>.vidura-search{
+  flex:1 1 auto!important;
+  min-width:160px!important;
+ }
+}
+/* Highlight the displayed śloka during full chanting and the selected
+   name/phrase during guided playback. Not a shrinking or scrolling effect. */
+body .reader-page #reader .vedini-study-card.chanting-reading-active .verse-reading-panel .verse-script,
+body .reader-page #reader .vedini-study-card.chanting-reading-active .verse-reading-panel .verse-iast,
+body .reader-page #reader .full-verse-card.chanting-reading-active .full-script{
+ background:linear-gradient(90deg,#eff6e8,#f7f5e7)!important;
+ box-shadow:inset 3px 0 #6d966e!important;
+ border-radius:5px!important;
+ padding:4px 8px!important;
+ transition:background-color .2s ease!important;
+}
+/* Viduranīti mirrors the Lalitā card header actions, but shares its
+   underlying player and avoids a duplicate playback engine. */
+body .vidura-page .vidura-study-card .vidura-card-head{
+ display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ flex-wrap:wrap!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions{
+ display:inline-flex!important;flex-wrap:wrap!important;
+ align-items:center!important;gap:7px!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:35px!important;padding:7px 11px!important;
+ background:#f6faf5!important;color:#315a43!important;
+ border:1px solid #b4cbb9!important;border-radius:9px!important;
+ font:600 13px/1.4 system-ui,sans-serif!important;
+ white-space:nowrap!important;cursor:pointer!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button.chanting{
+ background:#e7f2e7!important;border-color:#6c9972!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button:disabled{
+ opacity:.46!important;cursor:not-allowed!important;
+}
+@media(max-width:620px){
+ body .vidura-page .vidura-study-card .vidura-verse-actions{
+  width:100%!important;
+ }
+ body .vidura-page .vidura-study-card .vidura-verse-actions button{
+  font-size:12px!important;padding:6px 8px!important;
+ }
+}
+
+
+/* Clear but calm playback highlighting for both collections. */
+body .reader-page #reader .name-audio-card.name-audio-playing{
+ background:#eaf5e9!important;
+ box-shadow:inset 3px 0 #5e8d67!important;
+ border-radius:7px!important;
+}
+body .vidura-page .vidura-study-card.chanting-reading-active .vidura-script-panel .vidura-script,
+body .vidura-page .vidura-study-card.chanting-reading-active .vidura-script-panel .vidura-iast{
+ background:linear-gradient(90deg,#eff6e8,#f7f5e7)!important;
+ box-shadow:inset 3px 0 #6d966e!important;
+ border-radius:5px!important;
+ padding:4px 8px!important;
+}
+
+
+/* Shared legibility floor for expanded Viduranīti phrase summaries. */
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
+ font-size:17px!important;
+ line-height:1.55!important;
+}
+
+
+/* Override the more specific historical 15px Viduranīti reading rule. */
+body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
+ font:500 18px/1.55 Georgia,"Times New Roman",serif!important;
+}
+
+
+/* The existing legacy toolbar uses a more specific two-row grid rule.
+   Override at that exact specificity only when the full workspace is wide. */
+@media(min-width:1600px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  gap:15px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:fit-content!important;
+  min-width:0!important;
+  padding:0!important;
+  border-bottom:none!important;
+  flex-wrap:nowrap!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) max-content!important;
+  flex:1 1 0!important;
+  min-width:200px!important;
+  width:auto!important;
+  max-width:none!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar{
+  display:flex!important;
+  flex-wrap:nowrap!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:15px!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-view-switcher{
+  flex:0 0 auto!important;
+  width:max-content!important;
+  max-width:fit-content!important;
+  flex-wrap:nowrap!important;
+  min-width:0!important;
+ }
+}
+
+
+/* A laptop has enough reading-area width for one compact toolbar.
+   Query the actual reader column, not the whole browser viewport. */
+body .reader-page .study-main-content,
+body .vidura-page .vidura-study-main{
+ container-type:inline-size;
+}
+@container (min-width:760px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  gap:clamp(9px,1.1vw,18px)!important;
+  flex-wrap:nowrap!important;
+  border-bottom:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  white-space:nowrap!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher a{
+  font-size:clamp(13px,1.04vw,17px)!important;
+  min-width:0!important;
+  padding:7px 2px!important;
+  white-space:nowrap!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions{
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  grid-template-columns:none!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.vedini-reading-controls{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar #search{
+  min-width:0!important;
+  width:100%!important;
+  font-size:clamp(13px,.92vw,16px)!important;
+ }
+}
+
+
+/* Viduranīti laptop: match Lalitā's single horizontal reading toolbar.
+   Container query follows the actual study panel beside the chanting dock. */
+@container (min-width:680px){
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  gap:12px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  gap:clamp(10px,1.15vw,18px)!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  order:0!important;
+  padding:0!important;
+  margin:0!important;
+  border-bottom:0!important;
+  white-space:nowrap!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-view-switcher a{
+  flex:0 0 auto!important;
+  font-size:clamp(14px,1.05vw,17px)!important;
+  padding:7px 2px!important;
+  white-space:nowrap!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-search{
+  display:flex!important;
+  flex:1 1 0!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  order:1!important;
+  padding:0!important;
+  margin:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  font-size:0!important;
+  gap:0!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vidura-search input{
+  box-sizing:border-box!important;
+  display:block!important;
+  flex:1 1 0!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  font-size:clamp(13px,.95vw,16px)!important;
+ }
+ body .vidura-page .vidura-study-main>.vidura-toolbar.vidura-reader-toolbar>.vedini-reading-controls{
+  display:flex!important;
+  flex:0 0 auto!important;
+  min-width:0!important;
+  width:auto!important;
+  order:2!important;
+  margin:0!important;
+  white-space:nowrap!important;
+ }
+}

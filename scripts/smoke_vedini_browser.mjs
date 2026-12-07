@@ -21,7 +21,7 @@ async function checkLibraryMenu(page,path){
  const links=holder.locator(".vedini-library-menu a");
  assert.equal(await links.count(),3,path+" Library menu should contain exactly two available chants and Library");
  const destinations=await links.evaluateAll(items=>items.map(a=>new URL(a.href).pathname));
- assert(destinations[0].endsWith("/lalita/index.html"),path+" Lalita quick link");
+ assert(destinations[0].endsWith("/lalita/"),path+" Lalita should open the canonical reader directly");
  assert(destinations[1].endsWith("/vidura/index.html"),path+" Viduraniti quick link");
  assert(destinations[2].endsWith("/library.html"),path+" full Library link");
  const toggle=holder.locator(".vedini-library-toggle");
@@ -94,6 +94,24 @@ async function checkTitledLalitaDropdown(page){
 
 
 
+async function checkWideReaderToolbar(page,path){
+ await page.setViewportSize({width:1800,height:900});
+ const layout=await page.evaluate(()=>{
+  const vid=!!document.querySelector(".vidura-page");
+  const nav=document.querySelector(vid?".vidura-view-switcher":".lalita-view-switcher").getBoundingClientRect();
+  const search=document.querySelector(vid?"#vidura-search":"#search").getBoundingClientRect();
+  const picker=document.querySelector(".vedini-reading-controls").getBoundingClientRect();
+  const toolbar=document.querySelector(vid?".vidura-reader-toolbar":".lalita-reader-toolbar").getBoundingClientRect();
+  return {menuRight:nav.right,menuY:nav.y,searchLeft:search.left,searchY:search.y,
+   searchRight:search.right,pickerLeft:picker.left,pickerRight:picker.right,
+   toolbarRight:toolbar.right,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+ });
+ assert(Math.abs(layout.menuY-layout.searchY)<=15&&layout.menuRight<=layout.searchLeft+4&&
+  layout.searchRight<=layout.pickerLeft+4&&layout.pickerRight<=layout.toolbarRight+4&&
+  layout.scrollWidth<=layout.viewport+4,
+  path+" wide desktop must fit tabs, search and language in one non-overlapping row: "+JSON.stringify(layout));
+ await page.setViewportSize({width:1280,height:800});
+}
 async function checkReaderLayoutAndSpeed(page,path){
  await page.waitForFunction(()=>document.querySelector("#vedini-reading-language"),{timeout:15000});
  const metrics=await page.evaluate(()=>{
@@ -108,8 +126,10 @@ async function checkReaderLayoutAndSpeed(page,path){
  });
  const {menu,search,script,toolbar}=metrics;
  assert(menu&&search&&script&&toolbar,path+" toolbar controls must exist");
- assert(menu.bottom<=search.top+4&&menu.bottom<=script.top+4,
-  path+" menu tabs must not cross into Search row: "+JSON.stringify(metrics));
+ const rowIsShared=Math.abs(menu.top-search.top)<Math.max(menu.height,search.height);
+ assert((rowIsShared?menu.right<=search.left+4:menu.bottom<=search.top+4)&&
+        (rowIsShared?menu.right<=script.left+4:menu.bottom<=script.top+4),
+  path+" tabs and search must not overlap, whether on one row or two: "+JSON.stringify(metrics));
  assert(search.right<=script.left+4,
   path+" Search must not overlap language selector: "+JSON.stringify(metrics));
  assert(search.left>=toolbar.left-4&&script.right<=toolbar.right+4,
@@ -128,7 +148,7 @@ async function checkReaderLayoutAndSpeed(page,path){
    searchTop:search.top,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
  });
  assert(kannada.searchRight<=kannada.pickerLeft+4&&
-  kannada.menuBottom<=kannada.searchTop+4&&
+  (rowIsShared?menu.right<=search.left+4:kannada.menuBottom<=kannada.searchTop+4)&&
   kannada.scrollWidth<=kannada.viewport+4,
   path+" Kannada/IAST must not overlap Search or tabs: "+JSON.stringify(kannada));
  const scriptBounds=await page.evaluate(()=>{
@@ -306,8 +326,13 @@ async function checkViduraReadingModes(page,view){
   ['Study ślokas','Full Chanting'],view+' same two reading destinations as Lalita');
  assert.equal(await page.locator('.vidura-study-card').count(),1,
   view+' Study shows one selected verse');
- assert.equal(await page.locator('.vidura-card-actions button').count(),0,
-  view+' no repeated verse-level playback buttons');
+ assert.equal(await page.locator('.vidura-study-card .vidura-verse-actions button').count(),3,
+  view+' must show Chant here, Play all phrases, and Stop once in the verse header');
+ assert.deepEqual(await page.locator('.vidura-study-card .vidura-verse-actions button').allTextContents(),
+  ['▶ Chant here','▶ Play all phrases','■ Stop'],
+  view+' verse shortcuts should match the Lalita playback controls');
+ assert.equal(await page.locator('.vidura-study-card .vidura-chant-stop').isDisabled(),true,
+  view+' Stop should be inactive before playback');
  assert.equal(await page.locator('.vidura-part-meaning').count(),4,
   view+' four compact phrase-meaning disclosures');
  assert.equal(await page.locator('.vidura-phrase-audio').count(),4,
@@ -488,9 +513,11 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
   if(path.includes("lalita"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("lalita"))await checkReaderLayoutAndSpeed(page,path);
+  if(path.includes("lalita"))await checkWideReaderToolbar(page,path);
   if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
   if(path.includes("vidura"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("vidura"))await checkReaderLayoutAndSpeed(page,path);
+  if(path.includes("vidura"))await checkWideReaderToolbar(page,path);
   if(path.includes("vidura"))await checkViduraReadingModes(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
@@ -543,17 +570,19 @@ async function checkSeparateLalitaViews(){
   await page.waitForURL(/\/lalita\/names\.html/,{timeout:15000});
   assert.equal(await page.locator("#name-rows").count(),1,"Divine Names table must be restored at its original URL");
   await page.waitForFunction(()=>document.querySelectorAll("#name-rows tr").length>100,{timeout:35000});
-  assert.equal(await page.locator('.lalita-view-switcher a[href="./chant.html"]').count(),1,"Divine Names must link to Full Chanting");
+  assert.equal(await page.locator('.lalita-view-switcher a[href="./index.html?mode=full"]').count(),1,"Divine Names must link to Full Chanting");
   assert.equal(await page.locator(".namavali-main-content").count(),1,"Original Divine Names layout should be preserved");
   const nameBar=await page.evaluate(()=>{
    const t=document.querySelector(".namavali-main-content>.lalita-reader-toolbar").getBoundingClientRect();
    const tabs=document.querySelector(".namavali-main-content .lalita-view-switcher").getBoundingClientRect();
    const search=document.querySelector("#name-q").getBoundingClientRect();
    const script=document.querySelector(".namavali-main-content .vedini-reading-controls").getBoundingClientRect();
-   return {tabsBottom:tabs.bottom,searchTop:search.top,searchRight:search.right,
+   return {tabsBottom:tabs.bottom,tabsRight:tabs.right,tabsTop:tabs.top,
+    searchTop:search.top,searchLeft:search.left,searchRight:search.right,
     scriptLeft:script.left,barRight:t.right};
   });
-  assert(nameBar.tabsBottom<=nameBar.searchTop+4&&
+  const namesOnSameRow=Math.abs(nameBar.tabsTop-nameBar.searchTop)<35;
+  assert((namesOnSameRow?nameBar.tabsRight<=nameBar.searchLeft+4:nameBar.tabsBottom<=nameBar.searchTop+4)&&
    nameBar.searchRight<=nameBar.scriptLeft+4&&nameBar.scriptLeft<=nameBar.barRight,
    "Divine Names tab/Search/script controls must not overlap: "+JSON.stringify(nameBar));
 

@@ -983,6 +983,12 @@ async function mergedAudioUrl(sources){
 // Lightweight, shared player for the small divine-name buttons.
 // Short MSS clips play in their recorded order without downloading or merging every clip.
 let nameAudioPlayer=null,nameAudioActiveButton=null,nameAudioQueue=[],nameAudioIndex=0;
+function syncIndividualNameHighlight(){
+ document.querySelectorAll(".name-audio-card.name-audio-playing").forEach(row=>row.classList.remove("name-audio-playing"));
+ if(nameAudioActiveButton&&!nameAudioPlayer?.paused){
+  nameAudioActiveButton.closest(".name-audio-card")?.classList.add("name-audio-playing");
+ }
+}
 function stopNameAudio(){
  if(nameAudioPlayer){
   nameAudioPlayer.pause();
@@ -991,6 +997,7 @@ function stopNameAudio(){
  }
  if(nameAudioActiveButton){nameAudioActiveButton.classList.remove("playing");nameAudioActiveButton.setAttribute("aria-pressed","false");}
  nameAudioActiveButton=null;nameAudioQueue=[];nameAudioIndex=0;
+ syncIndividualNameHighlight();
 }
 function initNameAudio(){
  document.querySelectorAll(".name-audio-button[data-name-clips]").forEach(button=>{
@@ -1012,6 +1019,7 @@ function initNameAudio(){
     nameAudioPlayer=document.createElement("audio");
     nameAudioPlayer.preload="none";
     installAudioFocus(nameAudioPlayer);
+    nameAudioPlayer.addEventListener("play",syncIndividualNameHighlight);
     nameAudioPlayer.addEventListener("ended",()=>{
      if(!nameAudioActiveButton)return;
      if(nameAudioIndex+1<nameAudioQueue.length){
@@ -1026,6 +1034,7 @@ function initNameAudio(){
     });
     nameAudioPlayer.addEventListener("pause",()=>{
      if(nameAudioActiveButton)nameAudioActiveButton.classList.remove("playing");
+     syncIndividualNameHighlight();
     });
     nameAudioPlayer.addEventListener("error",stopNameAudio);
    }
@@ -1038,6 +1047,7 @@ function initNameAudio(){
    if(started&&started.catch)started.catch(stopNameAudio);
    button.classList.add("playing");
    button.setAttribute("aria-pressed","true");
+   syncIndividualNameHighlight();
   });
  });
 }
@@ -1638,6 +1648,7 @@ function render(){
  initDhyanaPlayAll();
  applyReaderOptions();
  syncChantHereButtons();
+ syncLalitaReadingHighlight();
  syncDock();
  requestAnimationFrame(fitVerseLines);
  // After layout settles, sync the index to the śloka actually in view.
@@ -1867,6 +1878,17 @@ let chantSpeed=1.0;
 function selectedChantSpeed(){return chantSpeed;}
 function setupChantSpeed(){const slider=$("#chant-speed"),output=$("#chant-speed-value");if(!slider||!output)return;const update=()=>{chantSpeed=Number(slider.value);output.textContent=chantSpeed.toFixed(2)+"×";output.value=output.textContent;if(nameAudioPlayer)nameAudioPlayer.playbackRate=chantSpeed;};slider.addEventListener("input",update);update();}
 const practice={active:false,paused:false,current:1,end:1,reps:1,played:0,token:0,dhyana:false,fullSequence:false};
+function syncLalitaReadingHighlight(){
+ const playing=practice.active&&!practice.paused||guided.active&&!guided.paused;
+ const activeVerse=practice.active?practice.current:(guided.active?guided.originVerse:null);
+ const activeDhyana=practice.active?practice.dhyana:(guided.active?guided.originDhyana:false);
+ document.querySelectorAll(".vedini-study-card, .full-verse-card").forEach(card=>{
+  const shouldHighlight=playing&&card.id===(activeDhyana?"dhyana-":"verse-")+activeVerse;
+  card.classList.toggle("chanting-reading-active",!!shouldHighlight);
+  card.querySelectorAll(".verse-script, .verse-iast, .full-script").forEach(el=>
+   el.classList.toggle("chanting-text-active",!!shouldHighlight));
+ });
+}
 function syncChantHereButtons(){
  document.querySelectorAll(".dock-verse-shortcut").forEach(button=>{
   const n=Number(button.dataset.dockVerse),dh=button.dataset.dockDhyana==="1";
@@ -1887,6 +1909,7 @@ function syncChantHereButtons(){
   if(stop)stop.disabled=!active;
   button.closest(".card")?.classList.toggle("is-chanting",active);
  });
+ syncLalitaReadingHighlight();
 }
 // Gap-minimized, independently scheduled range player. It does not depend on
 // the visible verse group and therefore continues across 10 -> 11.
@@ -2055,20 +2078,21 @@ function initPractice(){
   try{
    if(practice.paused){await rangeAudio.ctx.resume();practice.paused=false;practiceStatus("Resumed");}
    else{await rangeAudio.ctx.suspend();practice.paused=true;practiceStatus("Paused");}
-   practiceSyncButtons();
+   practiceSyncButtons();syncLalitaReadingHighlight();
   }catch(e){practiceStop("Unable to pause or resume");}
  });
  $("#practice-stop").addEventListener("click",()=>practiceStop());
  practiceSyncButtons();
 }
-const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:0,timeout:null,token:0,insideGap:false,nodes:[],ctx:null,startedAt:0,origin:null,originVerse:null,originDhyana:false};
+const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:0,timeout:null,token:0,insideGap:false,nodes:[],ctx:null,startedAt:0,origin:null,originVerse:null,originDhyana:false,continuousTicker:null};
 function guidedStatus(t){const e=$("#guided-status");if(e)e.textContent=t;}
 function guidedHighlight(number){
  document.querySelectorAll(".name-audio-card, .dhyana-phrase-card").forEach(el=>el.classList.remove("guided-current"));
- if(number==null)return null;
+ if(number==null){syncLalitaReadingHighlight();return null;}
  const details=document.querySelector('[data-detail-id="name-'+number+'"]');
  const row=details?.closest(".name-audio-card");
  if(row)row.classList.add("guided-current");
+ syncLalitaReadingHighlight();
  return row||null;
 }
 function guidedFollow(target){
@@ -2094,12 +2118,13 @@ function guidedControls(){
  syncDock();
 }
 function guidedStop(message="Stopped"){
- guided.token++;guided.active=false;guided.paused=false;
+ guided.token++;guided.active=false;guided.paused=false;guided.insideGap=false;
  if(guided.timeout!==null){clearTimeout(guided.timeout);guided.timeout=null;}
+ if(guided.continuousTicker!==null){clearInterval(guided.continuousTicker);guided.continuousTicker=null;}
  for(const node of guided.nodes){node.onended=null;try{node.stop();}catch(_){}try{node.disconnect();}catch(_){}} guided.nodes=[];
  if(guided.ctx?.state==="suspended")guided.ctx.resume().catch(()=>{});
  const a=$("#practice-audio");a.pause();a.removeAttribute("src");a.load();
- guided.origin=null;guided.originVerse=null;guidedHighlight(null);guidedControls();guidedStatus(message);syncChantHereButtons();syncDock();
+ guided.origin=null;guided.originVerse=null;guidedHighlight(null);syncLalitaReadingHighlight();guidedControls();guidedStatus(message);syncChantHereButtons();syncDock();
 }
 function guidedBuildUnits(from,to,mode,nameRepeat,verseRepeat){
  const units=[];
@@ -2203,6 +2228,81 @@ async function guidedPlayClip(){
   };
  }catch(_){if(guided.active&&guided.token===token)guidedStop("MSS audio unavailable for śloka "+unit.verse);}
 }
+// Verse-level "Play all names" pre-decodes the selected verse and schedules
+// every phrase on one Web Audio clock. Waiting for onended between names used
+// to introduce audible pauses and a repeated start/stop sensation.
+async function guidedPlayContinuousVerse(){
+ if(!guided.active||guided.origin!=="verse-parts"||guided.paused)return;
+ const token=guided.token,ctx=guided.ctx||(guided.ctx=new (window.AudioContext||window.webkitAudioContext)());
+ const startIndex=guided.index;
+ const remaining=guided.units.slice(startIndex);
+ if(!remaining.length){guidedStop("Guided chanting complete");return;}
+ guidedStatus("Preparing continuous name chanting…");
+ try{
+  if(ctx.state==="suspended")await ctx.resume();
+  const paths=[...new Set(remaining.flatMap(unit=>unit.clips))];
+  const decoded=await loadOriginalMss(paths,ctx);
+  if(!guided.active||guided.token!==token||guided.paused)return;
+  const buffers=new Map(paths.map((path,i)=>[path,decoded[i]]));
+  const timeline=[];
+  const fade=.04;
+  let cursor=ctx.currentTime+.12,previous=null,lastNode=null;
+  const rate=selectedChantSpeed();
+  for(let i=0;i<remaining.length;i++){
+   const unit=remaining[i];
+   const beginning=cursor;
+   for(let pass=0;pass<unit.repeats;pass++){
+    for(const path of unit.clips){
+     const buffer=buffers.get(path);
+     const duration=buffer.duration/rate;
+     const overlap=previous?Math.min(fade,duration/5,previous.duration/5):0;
+     const when=cursor-overlap;
+     const source=ctx.createBufferSource(),gain=ctx.createGain();
+     source.buffer=buffer;source.playbackRate.value=rate;
+     source.connect(gain);gain.connect(ctx.destination);
+     gain.gain.setValueAtTime(overlap?0:1,when);
+     if(overlap)gain.gain.linearRampToValueAtTime(1,when+overlap);
+     if(previous&&overlap){
+      previous.gain.gain.setValueAtTime(1,when);
+      previous.gain.gain.linearRampToValueAtTime(0,when+overlap);
+     }
+     source.start(when);
+     guided.nodes.push(source);
+     previous={gain,duration};lastNode=source;
+     cursor=when+duration;
+    }
+   }
+   timeline.push({start:beginning,unit,index:startIndex+i});
+  }
+  function updateContinuousFocus(){
+   if(!guided.active||guided.token!==token||guided.paused)return;
+   const now=ctx.currentTime;
+   let current=timeline[0];
+   for(const step of timeline){if(now>=step.start)current=step;else break;}
+   if(guided.index===current.index&&guided.lastContinuousIndex===current.index)return;
+   guided.index=current.index;
+   guided.lastContinuousIndex=current.index;
+   const unit=current.unit;
+   let target;
+   if(unit.dhyana){
+    guidedHighlight(null);
+    target=document.querySelectorAll("#dhyana-"+unit.verse+" .dhyana-phrase-card")[unit.phraseIndex];
+    target?.classList.add("guided-current");
+   }else target=guidedHighlight(unit.name);
+   guidedStatus((unit.dhyana?"Dhyāna ":"Śloka ")+unit.verse+" · "+(unit.dhyana?"Phrase "+(unit.phraseIndex+1):"Name "+unit.name)+" · continuous");
+   syncChantHereButtons();
+   if(target&&current.index===startIndex)guidedFollow(target);
+  }
+  guided.lastContinuousIndex=-1;
+  updateContinuousFocus();
+  guided.continuousTicker=setInterval(updateContinuousFocus,75);
+  lastNode.onended=()=>{
+   if(guided.active&&guided.token===token)guidedStop("Guided chanting complete");
+  };
+ }catch(e){
+  if(guided.active&&guided.token===token)guidedStop("Unable to play continuous names: "+e.message);
+ }
+}
 function startVerseParts(n,isDhyana){
  const repeats=Math.max(1,Number($("#learning-mode").value==="names"?$("#guided-name-repeat").value:$("#practice-repeat").value)||1);
  let units=[];
@@ -2215,8 +2315,8 @@ function startVerseParts(n,isDhyana){
  practiceStop("Stopped for section chanting");stopNameAudio();stopSlokaMss();stopAllDhyanaAudio(null);
  $("#learning-mode").value="names";$("#learning-mode").dispatchEvent(new Event("change"));
  guided.units=units;guided.origin="verse-parts";guided.originVerse=n;guided.originDhyana=isDhyana;
- guided.active=true;guided.paused=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
- guidedControls();syncChantHereButtons();guidedPlayClip();
+ guided.active=true;guided.paused=false;guided.insideGap=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
+ guidedControls();syncChantHereButtons();guidedPlayContinuousVerse();
 }
 function guidedInit(){
  const from=$("#guided-from"),to=$("#guided-to"),audio=$("#practice-audio");
@@ -2261,8 +2361,10 @@ function guidedInit(){
   guided.nodes=[];
   if(guided.timeout!==null)clearTimeout(guided.timeout);
   guided.timeout=null;guided.insideGap=false;guided.paused=false;guided.index++;
+  if(guided.continuousTicker!==null){clearInterval(guided.continuousTicker);guided.continuousTicker=null;}
   if(guided.ctx?.state==="suspended")await guided.ctx.resume();
-  guidedControls();syncDock();guidedPlayClip();
+  guidedControls();syncDock();
+  if(guided.origin==="verse-parts")guidedPlayContinuousVerse();else guidedPlayClip();
  });
  $("#guided-stop").addEventListener("click",()=>guidedStop());
  guidedControls();

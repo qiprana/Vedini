@@ -89,7 +89,7 @@ for path in PAGES:
     assert nav, f"{path}: missing standard site navigation"
     labels=re.findall(r'<a class="site-tab[^"]*"[^>]*>([^<]+)</a>',nav.group(1))
     assert labels==["Home","Library","About"], f"{path}: inconsistent navigation labels {labels}"
-    assert "vedini-shell.js?v=20261206-menu-tap-v3" in source, f"{path}: shared menu version missing"
+    assert "vedini-shell.js?v=20261206-direct-lalita-v4" in source, f"{path}: shared menu version missing"
     expected_style=("20261206-integrated-header-v5" if path in
       {"lalita/index.html","lalita/names.html","vidura/index.html"}
       else "20261206-unified-nav-v4")
@@ -116,12 +116,12 @@ for path in PAGES:
             assert "vedini-unified-fields" in p.classes, "Missing single mode-independent field grid"
             assert "reader-print" not in p.ids, "Print Reading must be removed"
             assert "divine-names-panel" not in p.ids, "Separate Divine Names must not be embedded in study"
-            assert {"./index.html?mode=study", "./chant.html", "./names.html"}.issubset(set(p.links)), "All three reading views must be linked"
+            assert {"./index.html?mode=study", "./index.html?mode=full", "./names.html"}.issubset(set(p.links)), "All three reading views must be linked"
     print(f"PASS {path}")
 
 legacy_names=(ROOT / "lalita/names.html").read_text(encoding="utf-8")
 assert 'id="name-rows"' in legacy_names, "Original 1000-name Divine Names table must be restored"
-assert 'href="./chant.html"' in legacy_names, "Divine Names must link to Full Chanting"
+assert 'href="./index.html?mode=full"' in legacy_names, "Divine Names must link to Full Chanting"
 assert 'http-equiv="refresh"' not in legacy_names, "Divine Names must not redirect"
 chant=(ROOT / "lalita/chant.html").read_text(encoding="utf-8")
 assert 'index.html?mode=full' in chant, "Full Chanting URL must still open the full reader mode"
@@ -242,4 +242,4 @@ assert six["source_context"][0]["url"].startswith("https://manblunder.com/")
 print("PASS first ten Kannada-only Lalitā revisions; English Name 6 wording restored")
 
 assert "significance-rewrites.json?v=20261206-kannada-only-v2" in (ROOT/"app.js").read_text(encoding="utf-8"), "Load updated editorial content after revisions"
-assert "app.js?v=20261206-kannada-prose-v1" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"
+assert "app.js?v=20261206-continuous-names-v6" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"
