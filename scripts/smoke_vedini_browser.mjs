@@ -161,8 +161,8 @@ async function checkReaderLayoutAndSpeed(page,path){
     visibleLabels:groups.reduce((n,g)=>n+g.querySelectorAll(".name-meta-label").length,0),
     ys:groups.map(g=>g.getBoundingClientRect().y),
     font:groups[0]?parseFloat(getComputedStyle(groups[0]).fontSize):0,
-    leftMeaning:el.querySelector(".name-essence").getBoundingClientRect().left,
-    rightIdentity:el.querySelector(".name-identity-inline").getBoundingClientRect().right,
+    meaningTop:el.querySelector(".name-essence").getBoundingClientRect().top,
+    identityBottom:el.querySelector(".name-identity-inline").getBoundingClientRect().bottom,
     viewport:innerWidth};
   });
   assert(meta.width>=meta.paneWidth*.7&&meta.font>=15&&
@@ -170,8 +170,8 @@ async function checkReaderLayoutAndSpeed(page,path){
    meta.symbols[0]==="✧"&&meta.symbols[1]==="↗"&&meta.visibleLabels===0&&
    meta.ys[1]>=meta.ys[0]+4,
    path+" insights should be icon-led and stacked, not labelled cards: "+JSON.stringify(meta));
-  if(meta.viewport>700)assert(meta.leftMeaning>=meta.rightIdentity-4,
-   path+" simple meaning should be to the right of the name: "+JSON.stringify(meta));
+  assert(meta.meaningTop>=meta.identityBottom-4,
+   path+" simple meaning should follow Sanskrit and IAST vertically: "+JSON.stringify(meta));
   const details=page.locator(".name-section .name-details.compact-name-row").first();
   if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
   const word=details.locator(".word-grid.glossary .glossary-row").first();
