@@ -939,3 +939,33 @@ body .vidura-page .vidura-study-main .vidura-verse-top .vidura-inline-meaning h3
   row-gap:18px!important;
  }
 }
+
+
+/* Clean Sanskrit line endings: keep dandas with the final word,
+   preserve the shared readable font size, and wrap only at sensible breaks. */
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-line{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0 0 5px!important;
+ line-height:1.72!important;
+ text-align:left!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-line > .line-content{
+ display:inline!important;
+ white-space:normal!important;
+ max-width:100%!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+ line-height:inherit!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-ending{
+ display:inline-block!important;
+ white-space:nowrap!important;
+ overflow-wrap:normal!important;
+ word-break:keep-all!important;
+ line-height:inherit!important;
+ vertical-align:baseline!important;
+}
