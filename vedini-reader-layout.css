@@ -521,3 +521,36 @@ body .vidura-page #vidura-part-picker .vidura-part-word{
   grid-template-columns:minmax(0,1fr)!important;gap:3px!important;
  }
 }
+
+
+/* Lalitā/Dhyāna word-by-word: fit the word and meaning in the same
+   compact row rather than turning each word into a tall standalone card.
+   Use the actual width of the glossary, not a viewport breakpoint. */
+body main.page.reader-page #reader .name-section .word-grid.glossary{
+ container-type:inline-size!important;min-width:0!important;
+}
+body main.page.reader-page #reader .name-section .word-grid.glossary .glossary-row{
+ display:grid!important;grid-template-columns:minmax(0,44fr) minmax(0,56fr)!important;
+ align-items:start!important;column-gap:12px!important;row-gap:0!important;
+ padding:8px 12px!important;min-width:0!important;
+}
+body main.page.reader-page #reader .name-section .word-grid.glossary .glossary-row>.word-original{
+ display:flex!important;flex-wrap:wrap!important;
+ align-items:baseline!important;column-gap:8px!important;row-gap:0!important;
+ min-width:0!important;
+}
+body main.page.reader-page #reader .name-section .word-grid.glossary .glossary-row>.word-translation{
+ min-width:0!important;font-size:16px!important;line-height:1.6!important;
+ padding:0!important;margin:0!important;overflow-wrap:break-word!important;
+ color:#283e30!important;
+}
+body main.page.reader-page #reader .name-section .word-grid.glossary .word-iast{
+ font-size:15.5px!important;line-height:1.55!important;margin:0!important;
+}
+/* If the actual glossary is unusually narrow, wrap within the row only. */
+@container (max-width:285px){
+ body main.page.reader-page #reader .name-section .word-grid.glossary .glossary-row{
+  grid-template-columns:minmax(0,1fr)!important;
+  row-gap:2px!important;padding:7px 9px!important;
+ }
+}

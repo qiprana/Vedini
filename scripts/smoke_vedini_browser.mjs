@@ -266,12 +266,17 @@ async function checkReaderTypographyAndSources(page,path){
   await word.waitFor({state:"attached",timeout:10000});
   const row=await word.evaluate(el=>{
    const s=getComputedStyle(el);
+   const a=el.querySelector(".word-original").getBoundingClientRect();
+   const b=el.querySelector(".word-translation").getBoundingClientRect();
    return {cols:s.gridTemplateColumns.trim().split(/\s+/).length,
-    paneWidth:el.closest(".name-section").getBoundingClientRect().width,
-    padding:parseFloat(s.paddingTop)};
+    listWidth:el.closest(".word-grid.glossary").getBoundingClientRect().width,
+    padding:parseFloat(s.paddingTop),wordRight:a.right,
+    meaningLeft:b.left,meaningTop:b.top,wordTop:a.top};
   });
-  assert.equal(row.cols,row.paneWidth>380?2:1,
-   path+" word-by-word should match Viduraniti's 43/57 columns: "+JSON.stringify(row));
+  assert.equal(row.cols,row.listWidth>285?2:1,
+   path+" glossary should use adjacent word/meaning columns wherever possible: "+JSON.stringify(row));
+  if(row.listWidth>285)assert(row.meaningLeft>=row.wordRight&&Math.abs(row.meaningTop-row.wordTop)<5,
+   path+" Sanskrit, IAST and English meaning should be in the same compact row: "+JSON.stringify(row));
   assert(row.padding<=9,path+" word rows should not waste vertical space");
  }else if(path.includes("vidura")){
   await page.waitForFunction(()=>document.querySelector("#vidura-verse")?.options.length===27,{timeout:20000});
@@ -621,6 +626,12 @@ try{
     await w.waitFor({state:"attached",timeout:10000});
     assert((await w.evaluate(n=>parseFloat(getComputedStyle(n).paddingTop)))<=9,
      path+" mobile word-by-word should be compact");
+    const row=await w.evaluate(el=>({
+     cols:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
+     width:el.closest(".word-grid.glossary").getBoundingClientRect().width
+    }));
+    assert.equal(row.cols,row.width>285?2:1,
+     path+" compact word meanings should stay side-by-side when there is room: "+JSON.stringify(row));
    }
    await page.evaluate(()=>window.scrollTo(0,0));
    await checkReaderLayoutAndSpeed(page,path+" mobile");
