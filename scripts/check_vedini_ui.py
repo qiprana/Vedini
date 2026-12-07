@@ -144,7 +144,7 @@ assert "function guidedBuildSequence(" in application, "Guided playback needs Dh
 assert 'from.value="s-1"' in application and 'to.value="s-"+Math.min(10,verses.length)' in application, "Default range should match both modes"
 for path in ("lalita/index.html","lalita/names.html","vidura/index.html"):
     source=(ROOT/path).read_text(encoding="utf-8")
-    assert "vedini-kannada-iast.js?v=20261206-kannada-prose-v1" in source, f"{path}: refreshed Sanskrit selector missing"
+    assert "vedini-kannada-iast.js?v=20261206-simple-roman-v2" in source, f"{path}: refreshed Sanskrit selector missing"
     assert "vedini-kannada-iast.css?v=20261206-sanskrit-v2" in source, f"{path}: refreshed language typography missing"
 select_js=(ROOT/"vedini-kannada-iast.js").read_text(encoding="utf-8")
 assert '<option value="dev">Sanskrit</option>' in select_js, "Primary language must be labeled Sanskrit"
