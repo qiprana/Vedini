@@ -167,6 +167,11 @@ async function checkReaderLayoutAndSpeed(page,path){
  }else{
   assert.equal(await page.locator("#vidura-shruti-enabled, script[src*='shruti.js']").count(),0,
    path+" Sa-Pa-Sa drone must be absent");
+  // On phones the compact chanting dock defaults to collapsed. Expand its
+  // visible toggle before opening More settings, then restore the dock state.
+  const dock=page.locator("#vidura-player");
+  const wasCollapsed=await dock.evaluate(el=>el.classList.contains("is-collapsed"));
+  if(wasCollapsed)await page.locator("#vidura-dock-toggle").click();
   const details=page.locator("#vidura-player .vedini-player-more");
   const speed=details.locator("#vidura-speed");
   assert.equal(await speed.count(),1,path+" speed only in More settings");
@@ -182,6 +187,7 @@ async function checkReaderLayoutAndSpeed(page,path){
   }));
   assert(Math.abs(rate.value-1.05)<.001&&rate.pitch!==false&&rate.webkit!==false,
    path+" pitch preservation should be enabled: "+JSON.stringify(rate));
+  if(wasCollapsed)await page.locator("#vidura-dock-toggle").click();
  }
  console.log("PASS "+path+" aligned search/navigation, verse text and playback settings");
 }
