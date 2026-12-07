@@ -177,6 +177,7 @@ function syncPlayerProgress(){
   amount=Math.max(0,Math.min(1,(total-state.fullRepeatsLeft+fraction)/total));
   caption='Full śloka · '+(total-state.fullRepeatsLeft+1)+' of '+total;
  }
+ if(!state.sequence.length&&state.fullRepeatsLeft===0&&/(Chanting complete|Full śloka complete|Chanting range complete)/.test(stateLabel.textContent)){amount=1;caption='Complete';}
  const percentage=Math.round(amount*100);
  bar.setAttribute('aria-valuenow',String(percentage));
  fill.style.width=percentage+'%';

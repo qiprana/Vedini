@@ -93,6 +93,48 @@ async function checkTitledLalitaDropdown(page){
 }
 
 
+
+async function checkReaderTypographyAndSources(page,path){
+ if(path.includes("lalita")){
+  const name=page.locator(".name-section .name-summary-grid").first();
+  await name.waitFor({state:"attached"});
+  const metrics=await name.evaluate(el=>{
+   const roman=el.querySelector(".name-roman"),dev=el.querySelector(".name-written");
+   return {gridCols:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
+    devanagariY:dev?.getBoundingClientRect().top,
+    iastY:roman?.getBoundingClientRect().top,
+    romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0};
+  });
+  assert.equal(metrics.gridCols,1,path+" names and meanings should use the full column");
+  assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=15,
+   path+" IAST should be a readable line below the source name: "+JSON.stringify(metrics));
+  const details=page.locator(".name-section .name-details.compact-name-row").first();
+  await details.locator(":scope > summary").click();
+  const word=details.locator(".word-grid.glossary .glossary-row").first();
+  await word.waitFor({state:"attached",timeout:10000});
+  const n=await word.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
+  assert.equal(n,1,path+" word-by-word meanings must not be squeezed into split columns");
+ }else if(path.includes("vidura")){
+  await page.waitForFunction(()=>document.querySelector("#vidura-verse")?.options.length===27,{timeout:20000});
+  const section=page.locator(".vidura-study-card .vidura-script-panel .vidura-inline-meaning");
+  assert.equal(await section.count(),1,path+" meaning should fill the former blank space under the IAST");
+  const deeper=section.locator("details.vidura-details");
+  await deeper.locator("summary").click();
+  const text=await deeper.locator(".vidura-details-body").textContent();
+  assert(text.includes("Vyāsa")&&text.includes("humility")&&!text.includes("handout"),
+   path+" first prayer needs an independently prepared deeper meaning, not a citation");
+  assert.equal(await page.locator("#vidura-progressbar").count(),1,
+   path+" the same visible progress row as Lalita must be present");
+  await page.locator("#vidura-verse").selectOption("0");
+  const second=page.locator(".vidura-study-card .vidura-inline-meaning .vidura-details");
+  await second.locator("summary").click();
+  assert((await second.locator(".vidura-details-body").textContent()).includes("Nārāyaṇa"),
+   path+" second prayer must have a genuine deeper meaning");
+  await page.locator("#vidura-verse").selectOption("-1");
+ }
+ console.log("PASS "+path+" word-by-word, IAST, meaning and player consistency");
+}
+
 async function checkViduraReadingModes(page,view){
  await page.waitForFunction(()=>document.querySelector('#vidura-verse')?.options.length===27,{timeout:20000});
  assert.deepEqual(await page.locator('.vidura-view-switcher a').allTextContents(),
@@ -271,7 +313,9 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   await page.waitForTimeout(150);
   if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
+  if(path.includes("lalita"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
+  if(path.includes("vidura"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("vidura"))await checkViduraReadingModes(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");

@@ -198,3 +198,17 @@ assert "function fullCard(" in vidura_js and "function setReaderView(" in vidura
 assert "data-vidura-start" in vidura_js and "vidura-part-meaning" in vidura_js
 assert "vidura-phrase-audio" in vidura_js and "data-play-all-parts" not in vidura_js, "Avoid redundant play buttons for the same audio"
 print("PASS Viduranīti study/full reading modes and compact single-player phrase meanings")
+
+# Ensure the prayer references are acknowledgements, not part of their meaning.
+prayer_js=(ROOT/"vidura/vidura.js").read_text(encoding="utf-8")
+acknowledgements=(ROOT/"acknowledgements.html").read_text(encoding="utf-8")
+vidura_html=(ROOT/"vidura/index.html").read_text(encoding="utf-8")
+assert "Opening invocation from the supplied Samskrita Bharati" not in prayer_js
+assert "ವಿನಯದಿಂದ" in prayer_js and "Nārāyaṇa" in prayer_js
+assert "<h2>Samskrita Bharati</h2>" in acknowledgements
+assert "Samskrita Bharati" not in vidura_html
+assert 'id="vidura-progressbar"' in vidura_html
+assert "syncPlayerProgress" in prayer_js
+for page in ("lalita/index.html","vidura/index.html"):
+ assert "vedini-reading-refinement.css?v=20261206-spacing-v1" in (ROOT/page).read_text(encoding="utf-8"), f"Reader type styles missing in {page}"
+print("PASS Viduraniti independently written prayer meanings, source credit and both reader styles")
