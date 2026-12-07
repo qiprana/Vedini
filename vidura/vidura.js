@@ -67,10 +67,10 @@ function render(){
    card.id='vidura-verse-'+v.verse_number;
    card.innerHTML=invocation(v)+
     '<div class="vidura-card-head"><h2>'+escapeHtml(label)+' · '+escapeHtml(v.theme)+'</h2></div>'+
-    '<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p></div>'+
-    '<section class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>'+(language==='kn'?'ಪದಗುಚ್ಛದ ಅರ್ಥ':'Phrase-by-phrase')+'</strong><span>'+v.practice.length+' '+(language==='kn'?'ಭಾಗಗಳು':'phrases')+'</span></div></section></div>'+
+    '<div class="vidura-verse-top"><div class="vidura-script-panel"><h3>Śloka · '+(state.script==='kn'?'ಕನ್ನಡ':'देवनागरी')+' + IAST</h3><p class="vidura-script" lang="'+(state.script==='kn'?'kn':'sa')+'">'+script+'</p><p class="vidura-iast">'+iast+'</p>'+
     '<section class="vidura-inline-meaning"><h3>'+(language==='kn'?'ಸರಳ ಅರ್ಥ':'Overall meaning')+'</h3><p class="vidura-meaning">'+highlight(v.meaning[language],term)+'</p>'+
-    '<details class="vidura-details" data-detail-id="vidura-meaning-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></section>';
+    '<details class="vidura-details" data-detail-id="vidura-meaning-'+v.verse_number+'"><summary>'+(language==='kn'?'ಆಳವಾದ ಅರ್ಥ ಮತ್ತು ಸಂದೇಶ':'Meaning & deeper significance')+'</summary><div class="vidura-details-body"><p>'+highlight(v.deeper_meaning[language],term)+'</p></div></details></section></div>'+
+    '<section class="vidura-inline-chant" data-chant-slot="'+v.verse_number+'"><div class="vidura-inline-chant-head"><strong>'+(language==='kn'?'ಪದಗುಚ್ಛದ ಅರ್ಥ':'Phrase-by-phrase')+'</strong><span>'+v.practice.length+' '+(language==='kn'?'ಭಾಗಗಳು':'phrases')+'</span></div></section></div>';
    root.appendChild(card);
    mountPartPicker();
   }
@@ -161,7 +161,28 @@ if(v.verse_number!==19&&!v.isPrayer){state.fullReady=true;state.playParts=Array(
 await Promise.all([fetch(fullPath(),{method:'HEAD',cache:'no-store'}).then(response=>{if(id===state.objectId)state.fullReady=response.ok;}).catch(()=>{}),...v.practice.map(async(p,i)=>{try{const response=await fetch(clipPath(i),{method:'HEAD',cache:'no-store'});if(response.ok&&id===state.objectId)state.playParts[i]=true;}catch(_){}})]);
 if(id!==state.objectId)return;state.audioReady=state.playParts.length>0&&state.playParts.every(Boolean);play.disabled=modeSelect.value==='full'?!state.fullReady:!state.audioReady;next.disabled=false;syncVerseTransport();stateLabel.textContent='Full śloka '+(state.fullReady?'ready':'pending')+' · Practice '+state.playParts.filter(Boolean).length+'/'+state.playParts.length+' clips ready';renderParts();}
 function playbackQueue(single){const indices=single===undefined?Array.from({length:verse()?.practice.length||0},(_,i)=>i):[single];return indices.flatMap(i=>Array.from({length:repeatCount()},()=>i));}
-function syncVerseTransport(){const active=!audio.paused&&!audio.ended;root.querySelectorAll('[data-vidura-start]').forEach(button=>button.classList.toggle('is-playing',active&&button.dataset.viduraStart===verseSelect.value));}
+function syncPlayerProgress(){
+ const bar=document.getElementById('vidura-progressbar'),fill=document.getElementById('vidura-progress-fill');
+ const detail=document.getElementById('vidura-live-detail');
+ if(!bar||!fill||!detail)return;
+ const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:0;
+ const fraction=duration?Math.min(1,Math.max(0,audio.currentTime/duration)):0;
+ let amount=0,caption='Ready to chant';
+ if(state.sequence.length){
+  const total=state.sequence.length;
+  amount=Math.max(0,Math.min(1,(Math.max(0,state.queueIndex-1)+fraction)/total));
+  caption='Part '+(state.part+1)+' · '+Math.min(state.queueIndex,total)+' of '+total;
+ }else if(state.fullRepeatsLeft>0){
+  const total=repeatCount();
+  amount=Math.max(0,Math.min(1,(total-state.fullRepeatsLeft+fraction)/total));
+  caption='Full śloka · '+(total-state.fullRepeatsLeft+1)+' of '+total;
+ }
+ const percentage=Math.round(amount*100);
+ bar.setAttribute('aria-valuenow',String(percentage));
+ fill.style.width=percentage+'%';
+ detail.textContent=caption;
+}
+function syncVerseTransport(){const active=!audio.paused&&!audio.ended;root.querySelectorAll('[data-vidura-start]').forEach(button=>button.classList.toggle('is-playing',active&&button.dataset.viduraStart===verseSelect.value));syncPlayerProgress();}
 function stopAudio(){state.partSequenceActive=false;rangePlaying=false;highlightCurrentVerse(false);window.ViduraShruti?.stop();state.token++;audio.pause();audio.removeAttribute('src');audio.load();state.sequence=[];state.queueIndex=0;state.fullRepeatsLeft=0;clearFocus();state.lastHighlightedPart=-1;pause.disabled=true;stop.disabled=true;next.disabled=!(state.fullReady||state.playParts.some(Boolean));pause.querySelector('.dock-button-label').textContent='Pause';stateLabel.textContent=(state.fullReady||state.audioReady)?'Stopped · Ready to chant':'Recording pending · Generate with Vāgdhenu';syncVerseTransport();}
 async function nextClip(token){if(token!==state.token)return;if(state.queueIndex>=state.sequence.length){window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;clearFocus();stateLabel.textContent='Chanting complete';highlightCurrentVerse(false);state.partSequenceActive=false;syncVerseTransport();if(rangePlaying)await advanceRange();return;}const i=state.sequence[state.queueIndex++];state.part=i;audio.src=clipPath(i);focusPart(i);stateLabel.textContent='Playing part '+(i+1)+' · '+state.queueIndex+'/'+state.sequence.length;applyChantSpeed();try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){if(token===state.token){stopAudio();stateLabel.textContent='Audio unavailable or playback blocked';}}}
 async function startAudio(single,continuing=false,forceParts=false){if(single!==undefined&&!state.playParts[single])return;if(single===undefined&&(!forceParts&&modeSelect.value==='full')&&!state.fullReady)return;if((forceParts||modeSelect.value==='practice')&&!state.audioReady)return;stopAudio();rangePlaying=continuing;state.partSequenceActive=forceParts;if(single===undefined&&!forceParts&&modeSelect.value==='full'){state.fullRepeatsLeft=repeatCount();audio.src=fullPath();applyChantSpeed();pause.disabled=false;stop.disabled=false;next.disabled=false;stateLabel.textContent='Playing full śloka · 1/'+repeatCount();highlightCurrentVerse(true);try{await audio.play();window.ViduraShruti?.start();syncVerseTransport();}catch(_){stopAudio();stateLabel.textContent='Full śloka recording unavailable';}return;}state.sequence=playbackQueue(single);state.queueIndex=0;const token=state.token;pause.disabled=false;stop.disabled=false;next.disabled=false;await nextClip(token);}
@@ -235,6 +256,8 @@ if(readerToolbar){
 function setDockCollapsed(collapsed){dock.classList.toggle('is-collapsed',collapsed);workspace.classList.toggle('dock-collapsed',collapsed);dockToggle.setAttribute('aria-expanded',String(!collapsed));dockToggle.querySelector('.dock-arrow').textContent=collapsed?'▸':'◂';dockToggle.querySelector('.dock-toggle-label').textContent=collapsed?'Settings':window.matchMedia('(max-width:620px)').matches?'Close settings':'Collapse';}
 dockToggle.addEventListener('click',()=>setDockCollapsed(!dock.classList.contains('is-collapsed')));
 if(window.matchMedia('(max-width:620px)').matches)setDockCollapsed(true);
+audio.addEventListener('timeupdate',syncPlayerProgress);
+audio.addEventListener('loadedmetadata',syncPlayerProgress);
 audio.addEventListener('ended',()=>{if(modeSelect.value==='full'&&state.sequence.length===0){if(state.fullRepeatsLeft>1){state.fullRepeatsLeft--;audio.currentTime=0;applyChantSpeed();stateLabel.textContent='Repeating full śloka · '+(repeatCount()-state.fullRepeatsLeft+1)+'/'+repeatCount();audio.play().catch(()=>{stopAudio();stateLabel.textContent='Full śloka recording unavailable';});}else{state.fullRepeatsLeft=0;window.ViduraShruti?.stop();pause.disabled=true;stop.disabled=true;stateLabel.textContent='Full śloka complete';highlightCurrentVerse(false);syncVerseTransport();if(rangePlaying)advanceRange();}}else nextClip(state.token);});
 verseSelect.addEventListener('change',()=>{stopAudio();render();selectRecording();scrollToNewVerse();});
 function syncModeButtons(){
@@ -304,8 +327,8 @@ const prayerMeanings=[
 const prayers=prarthana.verses.map((p,i)=>({
 id:p.id,verse_number:i-1,prayerNumber:i+1,isPrayer:true,theme:p.title,
 reading:{dev:p.dev,iast:p.iast,kn:prayerKannada[i].lines},
-meaning:{en:i===0?'An invocation offering reverence to Vyāsa, honored in the prayer as an embodiment of Viṣṇu and a treasury of sacred knowledge.':'An invocation honoring Nārāyaṇa, Nara, Sarasvatī, and Vyāsa before beginning the sacred recitation.',kn:i===0?'ವ್ಯಾಸರಿಗೆ ನಮಸ್ಕಾರ; ಅವರನ್ನು ವಿಷ್ಣುಸ್ವರೂಪ ಮತ್ತು ಜ್ಞಾನದ ನಿಧಿ ಎಂದು ಸ್ತುತಿಸಲಾಗಿದೆ.':'ನಾರಾಯಣ, ನರ, ಸರಸ್ವತಿ ಮತ್ತು ವ್ಯಾಸರನ್ನು ನಮಸ್ಕರಿಸಿ ಪಠಣವನ್ನು ಆರಂಭಿಸುವ ಪ್ರಾರ್ಥನೆ.'},
-deeper_meaning:{en:'Opening invocation from the supplied Samskrita Bharati Viduranīti handout (page 2).',kn:'ಸಂಸ್ಕೃತಭಾರತಿ ವಿದುರನೀತಿ ಪುಸ್ತಕದ ಪ್ರಾರಂಭಿಕ ಪ್ರಾರ್ಥನೆ (ಪುಟ ೨).'},
+meaning:{en:i===0?'Salutations to Vyāsa, who bears the form of Viṣṇu, and to Viṣṇu, who bears the form of Vyāsa. Repeated salutations to the descendant of Vasiṣṭha, a treasury of sacred wisdom.':'Having bowed to Nārāyaṇa, to Nara, the noblest of people, to Goddess Sarasvatī and to Vyāsa, one should then recite Jaya, the Mahābhārata.',kn:i===0?'ವಿಷ್ಣುವಿನ ರೂಪವಾದ ವ್ಯಾಸರಿಗೆ, ವ್ಯಾಸರ ರೂಪವಾದ ವಿಷ್ಣುವಿಗೆ ನಮಸ್ಕಾರ. ಪವಿತ್ರ ಜ್ಞಾನದ ನಿಧಿಯಾದ ವಸಿಷ್ಠ ವಂಶಸ್ಥರಿಗೆ ಪುನಃ ಪುನಃ ನಮಸ್ಕಾರ.':'ನಾರಾಯಣನಿಗೂ, ನರೋತ್ತಮನಾದ ನರನಿಗೂ, ದೇವಿ ಸರಸ್ವತಿಗೂ, ವ್ಯಾಸರಿಗೂ ನಮಸ್ಕರಿಸಿ, ಅನಂತರ ಜಯವೆಂಬ ಮಹಾಭಾರತವನ್ನು ಪಠಿಸಬೇಕು.'},
+deeper_meaning:{en:i===0?'The prayer honors Vyāsa as an embodiment of Viṣṇu and a keeper of sacred knowledge. It reminds the student that wisdom comes through a lineage of teachers and calls for humility, attentive listening, and the willingness to bring what is learned into daily conduct.':'Before beginning a sacred narrative, the reciter bows to Nārāyaṇa, Nara, Sarasvatī, and Vyāsa. This is an invitation to approach learning with reverence: seek clarity in speech and thought, listen with discrimination, and reflect on the teachings before putting them into action.',kn:i===0?'ಈ ಪ್ರಾರ್ಥನೆಯಲ್ಲಿ ವ್ಯಾಸರನ್ನು ವಿಷ್ಣುವಿನ ಸ್ವರೂಪವೆಂದು, ಪವಿತ್ರ ಜ್ಞಾನದ ನಿಧಿಯೆಂದು ಗೌರವಿಸಲಾಗಿದೆ. ಜ್ಞಾನವು ಗುರುಪರಂಪರೆಯ ಮೂಲಕ ಬರುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ನೆನಪಿಸುತ್ತದೆ. ಅಧ್ಯಯನವನ್ನು ವಿನಯದಿಂದ, ಗಮನವಿಟ್ಟು ಕೇಳುವ ಮನಸ್ಸಿನಿಂದ ಆರಂಭಿಸಿ, ಕಲಿತದ್ದನ್ನು ನಿತ್ಯಜೀವನದಲ್ಲಿ ಆಚರಿಸಲು ಪ್ರೇರೇಪಿಸುತ್ತದೆ.':'ಪವಿತ್ರ ಗ್ರಂಥದ ಪಠಣಕ್ಕೆ ಮುನ್ನ ನಾರಾಯಣ, ನರ, ಸರಸ್ವತಿ ಮತ್ತು ವ್ಯಾಸರಿಗೆ ನಮಸ್ಕರಿಸುವುದು ವಿನಯ ಮತ್ತು ಶ್ರದ್ಧೆಯ ಮನೋಭಾವವನ್ನು ಬೆಳೆಸುತ್ತದೆ. ಆಲೋಚನೆ ಮತ್ತು ಮಾತಿನಲ್ಲಿ ಸ್ಪಷ್ಟತೆಯನ್ನು ಬೆಳೆಸಿ, ಬೋಧನೆಯನ್ನು ವಿವೇಕದಿಂದ ಕೇಳಿ, ಆಲೋಚಿಸಿ, ಜೀವನದಲ್ಲಿ ಅಳವಡಿಸಿಕೊಳ್ಳಲು ಈ ಪ್ರಾರ್ಥನೆ ಆಹ್ವಾನಿಸುತ್ತದೆ.'},
 word_by_word:prayerWordComponents[i],
 practice:parts[i].map(([dev,iast],j)=>({id:String(j+1),order:j+1,dev,iast,kn:prayerKannada[i].parts[j],component_indices:prayerWordGroups[i][j],meaning:prayerMeanings[i][j]}))
 }));
