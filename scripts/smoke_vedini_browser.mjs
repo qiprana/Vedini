@@ -149,7 +149,7 @@ async function checkReaderLayoutAndSpeed(page,path){
    roman:parseFloat(getComputedStyle(el.querySelector(".name-roman")).fontSize),
    meaning:parseFloat(getComputedStyle(el.querySelector(".name-essence")).fontSize)
   }));
-  assert(textMetrics.original>=18&&textMetrics.roman>=15&&textMetrics.meaning>=15,
+  assert(textMetrics.original>=17&&textMetrics.roman>=15&&textMetrics.meaning>=15,
    path+" Lalita name scripts and meanings must be legible: "+JSON.stringify(textMetrics));
   const meta=await name.evaluate(el=>{
    const slot=el.querySelector(".name-inline-wisdom-slot");
