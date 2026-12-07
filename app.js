@@ -82,7 +82,7 @@ function wordsGrid(parts){
  if(!parts?.length)return "<p class='small-note'>"+esc(langText("This word is awaiting editorial analysis.","ಈ ಪದದ ಅರ್ಥಪರಿಶೀಲನೆ ಬಾಕಿಯಿದೆ."))+"</p>";
  return "<div class='word-grid glossary' role='list'>"+parts.map(c=>{
   const written=language==="kn"?kannadaFromDevanagari(c.dev):c.dev;
-  return "<div class='word-row glossary-row' role='listitem'><div class='word-original'><strong class='word-dev'>"+highlighted(written)+"</strong><span class='word-iast'>"+highlighted(c.iast)+"</span></div><div class='word-translation'>"+highlightedPair(c[language]||"",c[language==="kn"?"en":"kn"]||"")+"</div></div>";
+  return "<div class='word-row glossary-row' role='listitem'><div class='word-original'><strong class='word-dev' lang='"+(language==="kn"?"kn":"sa")+"'>"+highlighted(written)+"</strong><span class='word-iast' lang='sa-Latn'>"+highlighted(c.iast)+"</span></div><div class='word-translation' lang='"+(language==="kn"?"kn":"en")+"'>"+highlightedPair(c[language]||"",c[language==="kn"?"en":"kn"]||"")+"</div></div>";
  }).join("")+"</div>";
 }
 let kannadaNameForms=[];
@@ -903,13 +903,13 @@ function nameWithOriginalVerseHyphens(v,n){
 function inlineWisdomInsight(number){
  const data=spiritualBenefits[number]||{},benefit=nameBenefits[number];
  const phrase=significanceRewrites[number]?.short?.[language]||data.title?.[language]||"";
- const sourced=benefit?.source==="sanskrit_channel_screenshot";
- const benefitLabel=sourced?langText("Benefit from The Sanskrit Channel","ಸಂಸ್ಕೃತ ಚಾನೆಲ್‌ನ ಪ್ರಯೋಜನ"):langText("Suggested benefit","ಸೂಚಿಸಲಾದ ಪ್ರಯೋಜನ");
- const significance=phrase?"<span class='name-inline-wisdom' lang='"+(language==="kn"?"kn":"en")+"'><span class='name-inline-wisdom-label' aria-hidden='true'>✧</span><span class='name-inline-wisdom-theme'>"+highlighted(phrase)+"</span></span>":"";
- // Name-benefits data currently contains only English. Do not render untranslated
- // English benefits in Kannada mode; editorially reviewed Kannada may be added later.
- const benefitText=language==="kn"?(benefit?.kn||""):(benefit?.en||"");
- const benefitLine=benefitText?"<span class='name-benefit-line' data-benefit-source='"+esc(benefit.source)+"' title='"+esc(benefitLabel)+"'><span class='name-benefit-text' lang='"+(language==="kn"?"kn":"en")+"'>"+highlighted(benefitText)+"</span></span>":"";
+ const significance=phrase?"<span class='name-inline-wisdom' lang='"+(language==="kn"?"kn":"en")+"'><span class='name-meta-label'>"+esc(langText("Significance","ಮಹತ್ವ"))+"</span><span class='name-inline-wisdom-theme'>"+highlighted(phrase)+"</span></span>":"";
+ // Benefits available only in English are labelled, not silently translated.
+ const englishFallback=language==="kn"&&!benefit?.kn&&!!benefit?.en;
+ const benefitText=language==="kn"?(benefit?.kn||benefit?.en||""):(benefit?.en||"");
+ const benefitLanguage=englishFallback?"en":language==="kn"?"kn":"en";
+ const benefitLabel=englishFallback?"Benefit (English)":langText("Suggested benefit","ಸೂಚಿಸಿದ ಪ್ರಯೋಜನ");
+ const benefitLine=benefitText?"<span class='name-benefit-line' data-benefit-source='"+esc(benefit?.source||"")+"' lang='"+benefitLanguage+"'><span class='name-meta-label'>"+esc(benefitLabel)+"</span><span class='name-benefit-text'>"+highlighted(benefitText)+"</span></span>":"";
  return "<span class='name-compact-meta'>"+significance+benefitLine+"</span>";
 }
 function nameSection(v){
@@ -930,7 +930,7 @@ function nameSection(v){
   const audio=clips.length
    ?"<button type='button' class='name-audio-button' data-name-clips='"+esc(clips.join(","))+"' aria-pressed='false' aria-label='"+esc(langText("Play MSS for name "+number,"ನಾಮ "+number+" MSS ಧ್ವನಿಯನ್ನು ಪ್ಲೇ ಮಾಡಿ"))+"' title='"+esc(langText("Play name","ನಾಮವನ್ನು ಪ್ಲೇ ಮಾಡಿ"))+"'>♪</button>"
    :"";
-  html+="<div class='name-audio-card'>"+audio+"<details class='name-details compact-name-row' data-detail-id='name-"+number+"'><summary><span class='name-summary-grid'><span class='name-identity-inline'><span class='name-number'>"+esc(number)+".</span><span class='name-written'>"+highlighted(written)+"</span><span class='name-roman'>"+highlighted(roman)+"</span></span><span class='name-essence'>"+highlightedPair(essential,pairedEssential)+"</span><span class='name-inline-wisdom-slot'>"+inlineWisdomInsight(number)+"</span></span></summary>"+sections+"</details></div>";
+  html+="<div class='name-audio-card'>"+audio+"<details class='name-details compact-name-row' data-detail-id='name-"+number+"'><summary><span class='name-summary-grid'><span class='name-identity-inline'><span class='name-number'>"+esc(number)+".</span><span class='name-written' lang='"+(language==="kn"?"kn":"sa")+"'>"+highlighted(written)+"</span><span class='name-roman' lang='sa-Latn'>"+highlighted(roman)+"</span></span><span class='name-essence' lang='"+(language==="kn"?"kn":"en")+"'>"+highlightedPair(essential,pairedEssential)+"</span><span class='name-inline-wisdom-slot'>"+inlineWisdomInsight(number)+"</span></span></summary>"+sections+"</details></div>";
  }
  return html+"</div></section>";
 }
@@ -1369,6 +1369,8 @@ function fitVerseLines(){
   const el=line.querySelector(".line-content");if(!el)return;
   line.classList.remove("wrapped");
   el.style.fontSize="";
+  // Do not independently shrink Sanskrit, Kannada and IAST in the study card.
+  if(line.closest(".verse-reading-panel"))return;
   const available=line.clientWidth;
   if(!available)return;
   const natural=el.scrollWidth;

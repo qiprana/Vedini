@@ -142,7 +142,7 @@ function render(){
   const devanagari=document.createElement("strong");devanagari.className="namavali-dev";devanagari.lang="sa";devanagari.textContent=language()==="kn"?toKannada(n.mantra.dev):n.mantra.dev;devanagari.lang=language()==="kn"?"kn":"sa";
   const roman=document.createElement("span");roman.className="namavali-iast";roman.textContent=n.mantra.iast;
   mantra.append(devanagari,roman);
-  cell(row,language()==="kn"?n.meaningKn:n.meaning);
+  const meaning=cell(row,language()==="kn"?n.meaningKn:n.meaning);meaning.lang=language()==="kn"?"kn":"en";
   const benefit=cell(row,n.benefit,"benefit");
   // Source classification remains in data, but omit screenshot labels from rows.
   if(n.source!=="sanskrit_channel_screenshot"){
