@@ -2118,7 +2118,7 @@ function guidedControls(){
  syncDock();
 }
 function guidedStop(message="Stopped"){
- guided.token++;guided.active=false;guided.paused=false;
+ guided.token++;guided.active=false;guided.paused=false;guided.insideGap=false;
  if(guided.timeout!==null){clearTimeout(guided.timeout);guided.timeout=null;}
  if(guided.continuousTicker!==null){clearInterval(guided.continuousTicker);guided.continuousTicker=null;}
  for(const node of guided.nodes){node.onended=null;try{node.stop();}catch(_){}try{node.disconnect();}catch(_){}} guided.nodes=[];
@@ -2315,7 +2315,7 @@ function startVerseParts(n,isDhyana){
  practiceStop("Stopped for section chanting");stopNameAudio();stopSlokaMss();stopAllDhyanaAudio(null);
  $("#learning-mode").value="names";$("#learning-mode").dispatchEvent(new Event("change"));
  guided.units=units;guided.origin="verse-parts";guided.originVerse=n;guided.originDhyana=isDhyana;
- guided.active=true;guided.paused=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
+ guided.active=true;guided.paused=false;guided.insideGap=false;guided.index=0;guided.clipIndex=0;guided.repeatDone=0;guided.token++;
  guidedControls();syncChantHereButtons();guidedPlayContinuousVerse();
 }
 function guidedInit(){
