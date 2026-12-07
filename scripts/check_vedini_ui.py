@@ -116,7 +116,7 @@ for path in PAGES:
             assert "vedini-unified-fields" in p.classes, "Missing single mode-independent field grid"
             assert "reader-print" not in p.ids, "Print Reading must be removed"
             assert "divine-names-panel" not in p.ids, "Separate Divine Names must not be embedded in study"
-            assert {"./index.html?mode=study", "./chant.html", "./names.html"}.issubset(set(p.links)), "All three reading views must be linked"
+            assert {"./index.html?mode=study", "./index.html?mode=full", "./names.html"}.issubset(set(p.links)), "All three reading views must be linked"
     print(f"PASS {path}")
 
 legacy_names=(ROOT / "lalita/names.html").read_text(encoding="utf-8")
