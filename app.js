@@ -903,13 +903,19 @@ function nameWithOriginalVerseHyphens(v,n){
 function inlineWisdomInsight(number){
  const data=spiritualBenefits[number]||{},benefit=nameBenefits[number];
  const phrase=significanceRewrites[number]?.short?.[language]||data.title?.[language]||"";
- const significance=phrase?"<span class='name-inline-wisdom' lang='"+(language==="kn"?"kn":"en")+"'><span class='name-meta-label'>"+esc(langText("Significance","ಮಹತ್ವ"))+"</span><span class='name-inline-wisdom-theme'>"+highlighted(phrase)+"</span></span>":"";
- // Benefits available only in English are labelled, not silently translated.
+ const significanceLabel=langText("Significance","ಮಹತ್ವ");
+ const significance=phrase
+  ?"<span class='name-inline-wisdom' role='group' aria-label='"+esc(significanceLabel)+"' title='"+esc(significanceLabel)+"' lang='"+(language==="kn"?"kn":"en")+"'><span class='name-symbol name-significance-symbol' aria-hidden='true'>✧</span><span class='name-inline-wisdom-theme'>"+highlighted(phrase)+"</span></span>"
+  :"";
+ // When the source offers only an English benefit, identify its language
+ // accessibly instead of inventing a Kannada translation.
  const englishFallback=language==="kn"&&!benefit?.kn&&!!benefit?.en;
  const benefitText=language==="kn"?(benefit?.kn||benefit?.en||""):(benefit?.en||"");
- const benefitLanguage=englishFallback?"en":language==="kn"?"kn":"en";
+ const benefitLanguage=englishFallback?"en":(language==="kn"?"kn":"en");
  const benefitLabel=englishFallback?"Benefit (English)":langText("Suggested benefit","ಸೂಚಿಸಿದ ಪ್ರಯೋಜನ");
- const benefitLine=benefitText?"<span class='name-benefit-line' data-benefit-source='"+esc(benefit?.source||"")+"' lang='"+benefitLanguage+"'><span class='name-meta-label'>"+esc(benefitLabel)+"</span><span class='name-benefit-text'>"+highlighted(benefitText)+"</span></span>":"";
+ const benefitLine=benefitText
+  ?"<span class='name-benefit-line' role='group' aria-label='"+esc(benefitLabel)+"' title='"+esc(benefitLabel)+"' data-benefit-source='"+esc(benefit?.source||"")+"' lang='"+benefitLanguage+"'><span class='name-symbol name-benefit-symbol' aria-hidden='true'>↗</span><span class='name-benefit-text'>"+highlighted(benefitText)+"</span></span>"
+  :"";
  return "<span class='name-compact-meta'>"+significance+benefitLine+"</span>";
 }
 function nameSection(v){

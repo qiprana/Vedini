@@ -442,3 +442,82 @@ body main.page.names-reference .name-ref-table .namavali-dev[lang="kn"]{
 body main.page.names-reference .name-ref-table .namavali-dev[lang="sa"]{
  font-weight:600!important;
 }
+
+
+/* Lalitā: name and meaning side-by-side on desktop, two short, symbol-led
+   lines beneath. The current mobile single-column behavior is preserved. */
+@media(min-width:701px){
+ body main.page.reader-page #reader .name-section .name-summary-grid{
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)!important;
+  grid-template-rows:auto auto!important;gap:3px 10px!important;
+ }
+ body main.page.reader-page #reader .name-section .name-identity-inline{
+  grid-column:1!important;grid-row:1!important;min-width:0!important;
+ }
+ body main.page.reader-page #reader .name-section .name-summary-grid>.name-essence{
+  grid-column:2!important;grid-row:1!important;margin:0!important;min-width:0!important;
+ }
+ body main.page.reader-page #reader .name-section .name-summary-grid>.name-inline-wisdom-slot{
+  grid-column:1/-1!important;grid-row:2!important;
+  margin:2px 0 0 19px!important;max-width:calc(100% - 19px)!important;
+ }
+}
+body main.page.reader-page #reader .name-section .name-compact-meta{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ grid-auto-rows:auto!important;row-gap:2px!important;width:100%!important;
+ align-items:start!important;min-width:0!important;
+}
+body main.page.reader-page #reader .name-section .name-compact-meta>.name-inline-wisdom,
+body main.page.reader-page #reader .name-section .name-compact-meta>.name-benefit-line{
+ display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;
+ grid-template-rows:auto!important;align-items:start!important;gap:4px!important;
+ width:100%!important;max-width:100%!important;
+ padding:0!important;margin:0!important;border:0!important;
+ background:transparent!important;
+ font:500 15px/1.55 Georgia,serif!important;
+}
+body main.page.reader-page #reader .name-section .name-compact-meta .name-symbol{
+ display:block!important;grid-column:1!important;
+ font:600 16px/1.48 Georgia,serif!important;
+ text-align:center!important;color:#688a72!important;
+}
+body main.page.reader-page #reader .name-section .name-inline-wisdom-theme,
+body main.page.reader-page #reader .name-section .name-benefit-text{
+ display:block!important;grid-column:2!important;
+ font-size:15px!important;line-height:1.55!important;
+ font-weight:500!important;color:#315842!important;
+ overflow-wrap:break-word!important;
+}
+body main.page.reader-page #reader .name-section .name-inline-wisdom::before{
+ content:none!important;display:none!important;
+}
+body main.page.reader-page #reader .name-section .name-inline-wisdom[lang="kn"] .name-inline-wisdom-theme,
+body main.page.reader-page #reader .name-section .name-benefit-line[lang="kn"] .name-benefit-text{
+ font-family:"Noto Sans Kannada","Kannada Sangam MN",sans-serif!important;
+ font-weight:600!important;line-height:1.62!important;
+}
+/* Viduranīti: raise the 14px English phrase and word definitions to a
+   comfortable size without changing the dense two-column layout. */
+body .vidura-page #vidura-part-picker .vidura-phrase-summary-grid>.name-essence{
+ font:500 18px/1.55 Georgia,"Times New Roman",serif!important;
+ color:#2e4938!important;min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word>span:last-child{
+ font:500 17px/1.6 Georgia,"Times New Roman",serif!important;
+ color:#304c3b!important;overflow-wrap:anywhere!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word span:first-child small{
+ font:500 14px/1.5 Georgia,serif!important;color:#4d6b55!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-gloss{
+ font:400 16px/1.6 Georgia,serif!important;color:#395846!important;
+}
+body .vidura-page #vidura-part-picker .vidura-part-word{
+ grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
+ gap:10px!important;align-items:start!important;
+}
+@media(max-width:650px){
+ body .vidura-page #vidura-part-picker .vidura-part-word{
+  grid-template-columns:minmax(0,1fr)!important;gap:3px!important;
+ }
+}
