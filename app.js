@@ -1638,6 +1638,7 @@ function render(){
  initDhyanaPlayAll();
  applyReaderOptions();
  syncChantHereButtons();
+ syncLalitaReadingHighlight();
  syncDock();
  requestAnimationFrame(fitVerseLines);
  // After layout settles, sync the index to the śloka actually in view.
@@ -1867,6 +1868,17 @@ let chantSpeed=1.0;
 function selectedChantSpeed(){return chantSpeed;}
 function setupChantSpeed(){const slider=$("#chant-speed"),output=$("#chant-speed-value");if(!slider||!output)return;const update=()=>{chantSpeed=Number(slider.value);output.textContent=chantSpeed.toFixed(2)+"×";output.value=output.textContent;if(nameAudioPlayer)nameAudioPlayer.playbackRate=chantSpeed;};slider.addEventListener("input",update);update();}
 const practice={active:false,paused:false,current:1,end:1,reps:1,played:0,token:0,dhyana:false,fullSequence:false};
+function syncLalitaReadingHighlight(){
+ const playing=practice.active&&!practice.paused||guided.active&&!guided.paused;
+ const activeVerse=practice.active?practice.current:(guided.active?guided.originVerse:null);
+ const activeDhyana=practice.active?practice.dhyana:(guided.active?guided.originDhyana:false);
+ document.querySelectorAll(".vedini-study-card, .full-verse-card").forEach(card=>{
+  const shouldHighlight=playing&&card.id===(activeDhyana?"dhyana-":"verse-")+activeVerse;
+  card.classList.toggle("chanting-reading-active",!!shouldHighlight);
+  card.querySelectorAll(".verse-script, .verse-iast, .full-script").forEach(el=>
+   el.classList.toggle("chanting-text-active",!!shouldHighlight));
+ });
+}
 function syncChantHereButtons(){
  document.querySelectorAll(".dock-verse-shortcut").forEach(button=>{
   const n=Number(button.dataset.dockVerse),dh=button.dataset.dockDhyana==="1";
@@ -1887,6 +1899,7 @@ function syncChantHereButtons(){
   if(stop)stop.disabled=!active;
   button.closest(".card")?.classList.toggle("is-chanting",active);
  });
+ syncLalitaReadingHighlight();
 }
 // Gap-minimized, independently scheduled range player. It does not depend on
 // the visible verse group and therefore continues across 10 -> 11.
@@ -2055,7 +2068,7 @@ function initPractice(){
   try{
    if(practice.paused){await rangeAudio.ctx.resume();practice.paused=false;practiceStatus("Resumed");}
    else{await rangeAudio.ctx.suspend();practice.paused=true;practiceStatus("Paused");}
-   practiceSyncButtons();
+   practiceSyncButtons();syncLalitaReadingHighlight();
   }catch(e){practiceStop("Unable to pause or resume");}
  });
  $("#practice-stop").addEventListener("click",()=>practiceStop());
@@ -2065,10 +2078,11 @@ const guided={active:false,paused:false,units:[],index:0,repeatDone:0,clipIndex:
 function guidedStatus(t){const e=$("#guided-status");if(e)e.textContent=t;}
 function guidedHighlight(number){
  document.querySelectorAll(".name-audio-card, .dhyana-phrase-card").forEach(el=>el.classList.remove("guided-current"));
- if(number==null)return null;
+ if(number==null){syncLalitaReadingHighlight();return null;}
  const details=document.querySelector('[data-detail-id="name-'+number+'"]');
  const row=details?.closest(".name-audio-card");
  if(row)row.classList.add("guided-current");
+ syncLalitaReadingHighlight();
  return row||null;
 }
 function guidedFollow(target){
@@ -2099,7 +2113,7 @@ function guidedStop(message="Stopped"){
  for(const node of guided.nodes){node.onended=null;try{node.stop();}catch(_){}try{node.disconnect();}catch(_){}} guided.nodes=[];
  if(guided.ctx?.state==="suspended")guided.ctx.resume().catch(()=>{});
  const a=$("#practice-audio");a.pause();a.removeAttribute("src");a.load();
- guided.origin=null;guided.originVerse=null;guidedHighlight(null);guidedControls();guidedStatus(message);syncChantHereButtons();syncDock();
+ guided.origin=null;guided.originVerse=null;guidedHighlight(null);syncLalitaReadingHighlight();guidedControls();guidedStatus(message);syncChantHereButtons();syncDock();
 }
 function guidedBuildUnits(from,to,mode,nameRepeat,verseRepeat){
  const units=[];
