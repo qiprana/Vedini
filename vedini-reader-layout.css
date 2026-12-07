@@ -1145,3 +1145,82 @@ body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phra
   min-width:0!important;
  }
 }
+
+
+/* A laptop has enough reading-area width for one compact toolbar.
+   Query the actual reader column, not the whole browser viewport. */
+body .reader-page .study-main-content,
+body .vidura-page .vidura-study-main{
+ container-type:inline-size;
+}
+@container (min-width:760px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  grid-template-columns:none!important;
+  grid-template-rows:none!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  gap:clamp(9px,1.1vw,18px)!important;
+  flex-wrap:nowrap!important;
+  border-bottom:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  white-space:nowrap!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-view-switcher a{
+  font-size:clamp(13px,1.04vw,17px)!important;
+  min-width:0!important;
+  padding:7px 2px!important;
+  white-space:nowrap!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions{
+  display:flex!important;
+  flex:1 1 0!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:8px!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+  grid-template-columns:none!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  flex:1 1 0!important;
+  min-width:0!important;
+  width:auto!important;
+  max-width:none!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar>.lalita-search-actions>.vedini-reading-controls{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  grid-column:auto!important;
+  grid-row:auto!important;
+ }
+ body .reader-page .study-main-content>.lalita-reader-toolbar #search{
+  min-width:0!important;
+  width:100%!important;
+  font-size:clamp(13px,.92vw,16px)!important;
+ }
+}
