@@ -220,3 +220,20 @@ assert "audio.preservesPitch=true" in (ROOT/"vidura/vidura.js").read_text(encodi
 print("PASS shared no-overlap reader styles, pitch-safe speed in advanced settings, no drone")
 
 assert "vedini-reader-layout.css" in (ROOT/"lalita/names.html").read_text(encoding="utf-8"), "Standalone Divine Names needs the non-overlapping toolbar"
+
+# Source-grounded, plain-language trial for the first ten Lalitā names.
+significance = json.loads((ROOT/"data/lalita/significance-rewrites.json").read_text(encoding="utf-8"))
+assert len(significance["names"]) == 1000
+assert significance["simplification_review"]["completed_name_range"] == [1,10]
+for name in significance["names"][:10]:
+ assert name["review_status"] == "simplified_editorial_draft"
+ for lang in ("en","kn"):
+  assert name["short"][lang] and name["significance"][lang]
+  assert len(name["significance"][lang]) <= 350, "Name %s %s significance is too complex" % (name["number"],lang)
+six = significance["names"][5]
+assert six["number"]==6
+assert "ಬಿರುಬಿಸಿಲ" not in six["significance"]["kn"]
+assert "ಧ್ಯಾನಕ್ಕೆ ಕುಳಿತಾಗ" not in six["significance"]["kn"]
+assert "ಸಾವಿರ ಸೂರ್ಯರಿಗೆ" in six["significance"]["kn"]
+assert six["source_context"][0]["url"].startswith("https://manblunder.com/")
+print("PASS first ten Lalitā meanings simplified with explicit editorial/source status")
