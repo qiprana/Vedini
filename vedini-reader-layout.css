@@ -710,3 +710,119 @@ body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summar
 @media(max-width:600px){
  body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{margin-left:24px!important}
 }
+
+
+/* Lalitā study uses the same two-panel framing as Viduranīti:
+   open, readable śloka on the left; framed list of names on the right.
+   Scoped to the ordinary Lalitā study card, not Dhyāna or full chanting. */
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid{
+ grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ gap:clamp(14px,2vw,26px)!important;
+ align-items:start!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel{
+ background:transparent!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ padding:10px clamp(10px,1.25vw,18px)!important;
+ min-width:0!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel{
+ background:#fffdfa!important;
+ border:1px solid #d1ddd0!important;
+ border-radius:12px!important;
+ box-shadow:none!important;
+ padding:13px 14px!important;
+ min-width:0!important;
+ overflow:hidden!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section){
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .section-title{
+ display:flex!important;
+ align-items:baseline!important;
+ gap:9px!important;
+ margin:0 0 10px!important;
+ padding:0 0 8px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .section-title h3{
+ font-size:clamp(23px,2.1vw,28px)!important;
+ line-height:1.3!important;
+ margin:0!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .section-title span{
+ font:600 13px/1.5 system-ui,sans-serif!important;
+ border-radius:999px!important;
+ background:#f0f4ec!important;
+ padding:5px 10px!important;
+ margin-left:auto!important;
+ white-space:nowrap!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-insight-key{
+ display:none!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list{
+ display:block!important;
+ border:1px solid #d6e1d5!important;
+ border-radius:9px!important;
+ overflow:hidden!important;
+ padding:0!important;
+ background:#fffdfa!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-audio-card{
+ display:grid!important;
+ grid-template-columns:36px minmax(0,1fr)!important;
+ gap:7px!important;
+ align-items:start!important;
+ padding:0 8px!important;
+ border:0!important;
+ border-bottom:1px solid #dce5da!important;
+ border-radius:0!important;
+ background:#fffdfa!important;
+ min-width:0!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-audio-card:last-child{
+ border-bottom:0!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-audio-card > .name-audio-button{
+ grid-column:1!important;
+ grid-row:1!important;
+ position:static!important;
+ width:32px!important;
+ height:32px!important;
+ margin:11px 0 0!important;
+ border-radius:9px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-audio-card > .compact-name-row{
+ grid-column:2!important;
+ grid-row:1!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ border:0!important;
+ background:transparent!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .compact-name-row > summary{
+ padding:10px 25px 12px 0!important;
+ background:transparent!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel .name-section:not(.dhyana-phrase-section) .compact-name-row > summary::before{
+ left:auto!important;
+ right:6px!important;
+ top:13px!important;
+}
+@media(max-width:800px){
+ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-names-panel{
+  padding:11px!important;
+ }
+}
