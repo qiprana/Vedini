@@ -152,14 +152,26 @@ async function checkReaderLayoutAndSpeed(page,path){
   assert(textMetrics.original>=18&&textMetrics.roman>=15&&textMetrics.meaning>=15,
    path+" Lalita name scripts and meanings must be legible: "+JSON.stringify(textMetrics));
   const meta=await name.evaluate(el=>{
-    const slot=el.querySelector(".name-inline-wisdom-slot");
-    const title=slot?.querySelector(".name-meta-label");
-    const left=el.getBoundingClientRect(),r=slot?.getBoundingClientRect();
-    return {width:r?.width||0,available:left.width,title:title?.textContent,
-      significanceSize:slot?parseFloat(getComputedStyle(slot.querySelector(".name-inline-wisdom")).fontSize):0};
+   const slot=el.querySelector(".name-inline-wisdom-slot");
+   const groups=[...slot.querySelectorAll(".name-inline-wisdom, .name-benefit-line")];
+   const rect=slot.getBoundingClientRect(),pane=el.getBoundingClientRect();
+   return {width:rect.width,paneWidth:pane.width,
+    labels:groups.map(g=>g.getAttribute("aria-label")),
+    symbols:groups.map(g=>g.querySelector(".name-symbol")?.textContent),
+    visibleLabels:groups.reduce((n,g)=>n+g.querySelectorAll(".name-meta-label").length,0),
+    ys:groups.map(g=>g.getBoundingClientRect().y),
+    font:groups[0]?parseFloat(getComputedStyle(groups[0]).fontSize):0,
+    leftMeaning:el.querySelector(".name-essence").getBoundingClientRect().left,
+    rightIdentity:el.querySelector(".name-identity-inline").getBoundingClientRect().right,
+    viewport:innerWidth};
   });
-  assert(meta.width>=meta.available*.7&&meta.title==="Significance"&&meta.significanceSize>=15,
-    path+" significance needs a readable labelled full-width row: "+JSON.stringify(meta));
+  assert(meta.width>=meta.paneWidth*.7&&meta.font>=15&&
+   meta.labels[0]==="Significance"&&meta.labels[1]?.startsWith("Suggested benefit")&&
+   meta.symbols[0]==="✧"&&meta.symbols[1]==="↗"&&meta.visibleLabels===0&&
+   meta.ys[1]>=meta.ys[0]+4,
+   path+" insights should be icon-led and stacked, not labelled cards: "+JSON.stringify(meta));
+  if(meta.viewport>700)assert(meta.leftMeaning>=meta.rightIdentity-4,
+   path+" simple meaning should be to the right of the name: "+JSON.stringify(meta));
   const details=page.locator(".name-section .name-details.compact-name-row").first();
   if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
   const word=details.locator(".word-grid.glossary .glossary-row").first();
@@ -244,7 +256,7 @@ async function checkReaderTypographyAndSources(page,path){
     romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0,
     rowGap:parseFloat(s.rowGap)};
   });
-  assert.equal(metrics.columns,metrics.paneWidth>430?2:1,
+  assert.equal(metrics.columns,2,
    path+" name/meaning should use compact two-column layout where possible: "+JSON.stringify(metrics));
   assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=13&&metrics.rowGap<=4,
    path+" IAST should be legible without excessive gaps: "+JSON.stringify(metrics));
@@ -298,6 +310,14 @@ async function checkViduraReadingModes(page,view){
  await page.locator('.vidura-part-meaning').first().locator('summary').click();
  assert.equal(await page.locator('.vidura-part-meaning[open] .vidura-part-word-grid').count(),1,
   view+' word-by-word remains in the expanded phrase row');
+ const sizes=await page.locator('#vidura-part-picker .vidura-part-meaning[open]').first().evaluate(el=>{
+  const meaning=el.querySelector('.vidura-phrase-summary-grid>.name-essence');
+  const word=el.querySelector('.vidura-part-word>span:last-child');
+  return {meaning:parseFloat(getComputedStyle(meaning).fontSize),
+   word:word?parseFloat(getComputedStyle(word).fontSize):0};
+ });
+ assert(sizes.meaning>=17&&sizes.word>=17,
+  view+' English phrases and word definitions should be readable: '+JSON.stringify(sizes));
  await page.locator('.vidura-view-switcher [data-vidura-view="full"]').click();
  await page.waitForFunction(()=>document.querySelectorAll('#vidura-verses .vidura-full-card').length===27,{timeout:10000});
  assert.equal(await page.locator('#vidura-verses .vidura-study-phrase').count(),0,
