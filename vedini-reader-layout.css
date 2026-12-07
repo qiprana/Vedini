@@ -84,9 +84,10 @@ body .reader-page:not(.full-view) .verse-reading-panel{
  box-sizing:border-box!important;height:auto!important;align-self:start!important;
  padding:14px 16px!important;min-width:0!important;
 }
-body .reader-page .verse-reading-panel .verse-script.devanagari,
-body .reader-page .verse-reading-panel .verse-script.kannada{
- font-size:clamp(19px,1.5vw,22px)!important;line-height:1.7!important;
+body main.page.reader-page #reader .verse-reading-panel .verse-script.devanagari,
+body main.page.reader-page #reader .verse-reading-panel .verse-script.kannada{
+ font-size:clamp(19px,1.5vw,22px)!important;
+ line-height:1.7!important;font-weight:500!important;
 }
 body .reader-page .verse-reading-panel .verse-iast{
  font:400 clamp(16px,1.35vw,19px)/1.64 Georgia,"Times New Roman",serif!important;
