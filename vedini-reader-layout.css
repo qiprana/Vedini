@@ -969,3 +969,94 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-rea
  line-height:inherit!important;
  vertical-align:baseline!important;
 }
+
+
+/* Shared compact toolbar: reading tabs, search and language on one line
+   when the CONTENT PANEL has sufficient space; smaller screens wrap. */
+@media(min-width:1200px){
+ body .reader-page .study-main-content>.lalita-reader-toolbar,
+ body .vidura-page .vidura-study-main>.vidura-reader-toolbar{
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:nowrap!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:clamp(12px,1.6vw,24px)!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-view-switcher,
+ body .vidura-page .vidura-reader-toolbar>.vidura-view-switcher{
+  display:flex!important;
+  flex:0 0 auto!important;
+  width:auto!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+  margin:0!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions{
+  display:flex!important;
+  flex:1 1 280px!important;
+  min-width:220px!important;
+  width:auto!important;
+  align-items:center!important;
+  margin:0!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions>.lalita-search-field{
+  flex:1 1 auto!important;
+  min-width:135px!important;
+  width:auto!important;
+ }
+ body .reader-page .lalita-reader-toolbar>.lalita-search-actions>.vedini-reading-controls,
+ body .vidura-page .vidura-reader-toolbar>.vedini-reading-controls{
+  flex:0 0 auto!important;
+  width:auto!important;
+  white-space:nowrap!important;
+ }
+ body .vidura-page .vidura-reader-toolbar>.vidura-search{
+  flex:1 1 auto!important;
+  min-width:160px!important;
+ }
+}
+/* Highlight the displayed śloka during full chanting and the selected
+   name/phrase during guided playback. Not a shrinking or scrolling effect. */
+body .reader-page #reader .vedini-study-card.chanting-reading-active .verse-reading-panel .verse-script,
+body .reader-page #reader .vedini-study-card.chanting-reading-active .verse-reading-panel .verse-iast,
+body .reader-page #reader .full-verse-card.chanting-reading-active .full-script{
+ background:linear-gradient(90deg,#eff6e8,#f7f5e7)!important;
+ box-shadow:inset 3px 0 #6d966e!important;
+ border-radius:5px!important;
+ padding:4px 8px!important;
+ transition:background-color .2s ease!important;
+}
+/* Viduranīti mirrors the Lalitā card header actions, but shares its
+   underlying player and avoids a duplicate playback engine. */
+body .vidura-page .vidura-study-card .vidura-card-head{
+ display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:10px!important;
+ flex-wrap:wrap!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions{
+ display:inline-flex!important;flex-wrap:wrap!important;
+ align-items:center!important;gap:7px!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:35px!important;padding:7px 11px!important;
+ background:#f6faf5!important;color:#315a43!important;
+ border:1px solid #b4cbb9!important;border-radius:9px!important;
+ font:600 13px/1.4 system-ui,sans-serif!important;
+ white-space:nowrap!important;cursor:pointer!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button.chanting{
+ background:#e7f2e7!important;border-color:#6c9972!important;
+}
+body .vidura-page .vidura-study-card .vidura-verse-actions button:disabled{
+ opacity:.46!important;cursor:not-allowed!important;
+}
+@media(max-width:620px){
+ body .vidura-page .vidura-study-card .vidura-verse-actions{
+  width:100%!important;
+ }
+ body .vidura-page .vidura-study-card .vidura-verse-actions button{
+  font-size:12px!important;padding:6px 8px!important;
+ }
+}
