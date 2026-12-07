@@ -251,8 +251,8 @@ try{
     return {viewport:innerWidth,content:document.documentElement.scrollWidth,search:input.width,pick:pick.width,alignment:Math.abs(input.top-pick.top),toggle:toggle.width};
    });
    assert(bounds.content<=bounds.viewport+3,path+" mobile overflow: "+JSON.stringify(bounds));
-   assert(bounds.search>=85,path+" search should remain usable");
-   assert(bounds.alignment<=10,path+" Search and language should remain on a single row");
+   assert(bounds.search>=85,path+" search should remain usable: "+JSON.stringify(bounds));
+   assert(bounds.alignment<=10,path+" Search and language should remain on a single row: "+JSON.stringify(bounds));
    console.log("PASS mobile "+path+" compact search, language and contextual IAST");
   }finally{await mobile.close();}
  }

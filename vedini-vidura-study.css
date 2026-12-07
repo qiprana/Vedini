@@ -206,3 +206,16 @@ body .vidura-page .vidura-full-card .vidura-full-deeper .vidura-details-body{pad
  }
  body .vidura-page #vidura-part-picker .name-written{font-size:17px!important}
 }
+
+/* Mobile's historical Vidura search rule forced nowrap with high specificity.
+   Allow tabs their own row and keep Search + Sanskrit/IAST on a usable second row. */
+@media(max-width:1020px){
+ body .vidura-page .vidura-study-main > .vidura-toolbar.vidura-reader-toolbar{
+  flex-wrap:wrap!important;
+  align-items:center!important;
+ }
+ body .vidura-page .vidura-study-main > .vidura-toolbar.vidura-reader-toolbar .vidura-view-switcher{
+  flex:1 1 100%!important;
+  width:100%!important;
+ }
+}
