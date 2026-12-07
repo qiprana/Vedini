@@ -308,8 +308,13 @@ async function checkViduraReadingModes(page,view){
   ['Study ślokas','Full Chanting'],view+' same two reading destinations as Lalita');
  assert.equal(await page.locator('.vidura-study-card').count(),1,
   view+' Study shows one selected verse');
- assert.equal(await page.locator('.vidura-card-actions button').count(),0,
-  view+' no repeated verse-level playback buttons');
+ assert.equal(await page.locator('.vidura-study-card .vidura-verse-actions button').count(),3,
+  view+' must show Chant here, Play all phrases, and Stop once in the verse header');
+ assert.deepEqual(await page.locator('.vidura-study-card .vidura-verse-actions button').allTextContents(),
+  ['▶ Chant here','▶ Play all phrases','■ Stop'],
+  view+' verse shortcuts should match the Lalita playback controls');
+ assert.equal(await page.locator('.vidura-study-card .vidura-chant-stop').isDisabled(),true,
+  view+' Stop should be inactive before playback');
  assert.equal(await page.locator('.vidura-part-meaning').count(),4,
   view+' four compact phrase-meaning disclosures');
  assert.equal(await page.locator('.vidura-phrase-audio').count(),4,
