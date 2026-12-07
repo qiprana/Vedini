@@ -1,81 +1,108 @@
-/* Vedini shared reading clarity: Lalitā glossary, Viduranīti text and player.
-   Loaded after the collection's original CSS, without changing source content. */
-/* Give Sanskrit, IAST, English meanings and significance distinct, legible rows. */
+/* Lalitā: Viduranīti-density summaries. Script/IAST stay together on the
+   left, meaning and significance on the right; no tall stacked cards. */
 body .reader-page .name-section .name-study-list .compact-name-row>summary{
- padding-top:15px!important;padding-bottom:17px!important;
+ padding:7px 10px 8px 27px!important;
 }
 body .reader-page .name-section .name-summary-grid{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- gap:9px!important;align-items:start!important;min-width:0!important;
+ display:grid!important;grid-template-columns:minmax(0,54%) minmax(0,46%)!important;
+ grid-template-rows:auto auto!important;align-items:start!important;gap:3px 9px!important;
+ min-width:0!important;
 }
 body .reader-page .name-section .name-identity-inline{
- display:grid!important;grid-template-columns:max-content minmax(0,1fr)!important;
- grid-template-rows:auto auto!important;column-gap:10px!important;row-gap:3px!important;
- min-width:0!important;align-items:start!important;
+ display:grid!important;grid-column:1!important;grid-row:1/span 2!important;
+ grid-template-columns:max-content minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;gap:1px 6px!important;
+ align-items:start!important;align-content:start!important;min-width:0!important;
 }
 body .reader-page .name-section .name-identity-inline .name-number{
- grid-column:1!important;grid-row:1!important;align-self:start!important;
- padding-top:5px!important;font:600 13px/1.55 Georgia,serif!important;color:#668170!important;
+ grid-column:1!important;grid-row:1!important;
+ margin:0!important;padding-top:2px!important;
+ font:600 12px/1.5 Georgia,serif!important;color:#668171!important;
 }
 body .reader-page .name-section .name-identity-inline .name-written{
- grid-column:2!important;grid-row:1!important;
+ grid-column:2!important;grid-row:1!important;min-width:0!important;
  font-family:"Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",serif!important;
- font-size:clamp(17px,1.45vw,20px)!important;font-weight:600!important;
- line-height:1.67!important;letter-spacing:0!important;color:#294737!important;
- overflow-wrap:anywhere!important;word-break:normal!important;min-width:0!important;
+ font-size:clamp(16px,1.38vw,18px)!important;
+ font-weight:600!important;line-height:1.48!important;color:#2b4839!important;
+ margin:0!important;letter-spacing:0!important;overflow-wrap:anywhere!important;word-break:normal!important;
 }
 body .reader-page.kannada-mode .name-section .name-identity-inline .name-written{
  font-family:"Noto Serif Kannada","Noto Sans Kannada","Kannada Sangam MN",sans-serif!important;
 }
 body .reader-page .name-section .name-identity-inline .name-roman{
- grid-column:2!important;grid-row:2!important;display:block!important;
- margin:1px 0 0!important;color:#526c59!important;
- font:400 clamp(15px,1.25vw,17px)/1.7 Georgia,"Times New Roman",serif!important;
- letter-spacing:.003em!important;overflow-wrap:anywhere!important;min-width:0!important;
+ grid-column:2!important;grid-row:2!important;display:block!important;min-width:0!important;
+ font:400 clamp(13px,1.12vw,14px)/1.48 Georgia,serif!important;
+ color:#55705f!important;margin:1px 0 0!important;letter-spacing:0!important;
+ overflow-wrap:anywhere!important;
 }
 body .reader-page .name-section .name-summary-grid>.name-essence{
- grid-column:1/-1!important;display:block!important;
- margin:3px 0 0!important;min-width:0!important;
- font:400 15.5px/1.75 Georgia,"Times New Roman",serif!important;color:#2e3f34!important;
+ grid-column:2!important;grid-row:1!important;display:block!important;min-width:0!important;
+ font:400 14px/1.52 Georgia,serif!important;color:#33463a!important;
+ margin:0!important;overflow-wrap:anywhere!important;
 }
 body .reader-page .name-section .name-summary-grid>.name-inline-wisdom-slot{
- grid-column:1/-1!important;display:block!important;
- margin:4px 0 0!important;padding:0!important;min-width:0!important;
+ grid-column:2!important;grid-row:2!important;display:block!important;
+ min-width:0!important;margin:0!important;padding:0!important;align-self:start!important;
 }
 body .reader-page .name-section .name-summary-grid .name-inline-wisdom{
- font:400 15px/1.68 Georgia,serif!important;color:#4c6956!important;
- display:flex!important;flex-wrap:wrap!important;gap:4px 6px!important;
+ display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;
+ gap:2px 5px!important;margin:0!important;
+ font:400 13px/1.45 Georgia,serif!important;color:#4f6957!important;
 }
 body .reader-page .name-section .name-summary-grid .name-inline-wisdom-theme{
- font:inherit!important;line-height:inherit!important;overflow-wrap:anywhere!important;
+ font:inherit!important;line-height:inherit!important;
+ min-width:0!important;overflow-wrap:anywhere!important;
+}
+body .reader-page.kannada-mode .name-section .name-summary-grid>.name-essence{
+ font-size:14px!important;line-height:1.53!important;
+}
+body .reader-page.kannada-mode .name-section .name-summary-grid .name-inline-wisdom{
+ font:400 14px/1.52 "Noto Sans Kannada","Kannada Sangam MN",sans-serif!important;
 }
 body .reader-page .name-section .name-compact-meta{
- display:flex!important;flex-direction:column!important;gap:8px!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:3px!important;min-width:0!important;width:100%!important;
+}
+body .reader-page .name-section .name-compact-meta .name-benefit-line{
+ margin:0!important;padding-top:3px!important;max-width:100%!important;
+ border-top:1px solid #e3eae1!important;
 }
 body .reader-page .name-section .name-compact-meta .name-benefit-line,
 body .reader-page .name-section .name-compact-meta .name-benefit-text{
- font:400 15px/1.65 Georgia,serif!important;color:#41604c!important;
+ font:400 13px/1.45 Georgia,serif!important;
+ color:#45614f!important;overflow-wrap:anywhere!important;
 }
-body .reader-page .name-section .name-compact-meta .name-benefit-line{
- padding-top:8px!important;border-top:1px solid #e0e8df!important;
+/* Compact single-column fallback only when the inner study pane is narrow. */
+@container (max-width:420px){
+ .reader-page .name-section .name-summary-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-rows:auto!important;gap:3px!important;
+ }
+ .reader-page .name-section .name-identity-inline{
+  grid-column:1!important;grid-row:auto!important;
+ }
+ .reader-page .name-section .name-summary-grid>.name-essence,
+ .reader-page .name-section .name-summary-grid>.name-inline-wisdom-slot{
+  grid-column:1!important;grid-row:auto!important;margin:0 0 0 21px!important;
+ }
 }
-/* Word-by-word: don't divide a narrow study disclosure into two competing columns. */
+/* Match Viduranīti's 43/57 compact original/meaning rows in word-by-word
+   expansion. The Sanskrit and IAST wrap as a unit only when necessary. */
 body .reader-page .name-section .word-grid.glossary .glossary-row,
 body .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- align-items:start!important;gap:7px!important;
- padding:12px 14px!important;min-width:0!important;
+ display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
+ gap:8px!important;align-items:start!important;padding:7px 10px!important;min-width:0!important;
 }
 body .reader-page .name-section .glossary .word-original,
 body .reader-page .dhyana-phrase-section .glossary .word-original{
- display:grid!important;grid-template-columns:minmax(0,1fr)!important;
- gap:2px!important;align-items:start!important;min-width:0!important;
+ display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;
+ gap:1px 7px!important;min-width:0!important;
 }
 body .reader-page .name-section .glossary .word-dev,
 body .reader-page .dhyana-phrase-section .glossary .word-dev{
  font-family:"Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",serif!important;
- font-size:18px!important;font-weight:600!important;line-height:1.65!important;
- overflow-wrap:anywhere!important;
+ font:600 17px/1.5 "Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",serif!important;
+ color:#284437!important;overflow-wrap:anywhere!important;
 }
 body .reader-page.kannada-mode .name-section .glossary .word-dev,
 body .reader-page.kannada-mode .dhyana-phrase-section .glossary .word-dev{
@@ -83,14 +110,25 @@ body .reader-page.kannada-mode .dhyana-phrase-section .glossary .word-dev{
 }
 body .reader-page .name-section .glossary .word-iast,
 body .reader-page .dhyana-phrase-section .glossary .word-iast{
- font:400 15px/1.65 Georgia,serif!important;color:#597663!important;
+ font:400 13.5px/1.5 Georgia,serif!important;color:#567361!important;margin:0!important;
 }
 body .reader-page .name-section .glossary .word-translation,
 body .reader-page .dhyana-phrase-section .glossary .word-translation{
- margin:3px 0 0!important;padding:0!important;overflow-wrap:break-word!important;
- font:400 15.5px/1.75 Georgia,serif!important;color:#304239!important;
+ font:400 14px/1.55 Georgia,serif!important;color:#304238!important;
+ margin:0!important;padding:0!important;overflow-wrap:anywhere!important;
 }
-body .reader-page .name-section .study-inner{padding:16px!important}
+body .reader-page .name-section .study-inner{padding:10px!important}
+body .reader-page .name-section .study-inner h4{
+ margin:0 0 8px!important;font-size:15px!important;line-height:1.35!important;
+}
+@container (max-width:420px){
+ .reader-page .name-section .word-grid.glossary .glossary-row,
+ .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:1px!important;padding:7px 9px!important;
+ }
+}
+
 /* Use the empty portion of Viduranīti's left study column for the meaning. */
 body .vidura-page .vidura-study-main .vidura-study-card .vidura-script-panel{
  min-width:0!important;padding:7px 5px 2px!important;

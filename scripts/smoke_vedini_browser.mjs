@@ -100,20 +100,31 @@ async function checkReaderTypographyAndSources(page,path){
   await name.waitFor({state:"attached"});
   const metrics=await name.evaluate(el=>{
    const roman=el.querySelector(".name-roman"),dev=el.querySelector(".name-written");
-   return {gridCols:getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length,
+   const pane=el.closest(".name-section").getBoundingClientRect();
+   const s=getComputedStyle(el);
+   return {paneWidth:pane.width,columns:s.gridTemplateColumns.trim().split(/\s+/).length,
     devanagariY:dev?.getBoundingClientRect().top,
     iastY:roman?.getBoundingClientRect().top,
-    romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0};
+    romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0,
+    rowGap:parseFloat(s.rowGap)};
   });
-  assert.equal(metrics.gridCols,1,path+" names and meanings should use the full column");
-  assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=15,
-   path+" IAST should be a readable line below the source name: "+JSON.stringify(metrics));
+  assert.equal(metrics.columns,metrics.paneWidth>420?2:1,
+   path+" name/meaning should use compact two-column layout where possible: "+JSON.stringify(metrics));
+  assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=13&&metrics.rowGap<=4,
+   path+" IAST should be legible without excessive gaps: "+JSON.stringify(metrics));
   const details=page.locator(".name-section .name-details.compact-name-row").first();
   await details.locator(":scope > summary").click();
   const word=details.locator(".word-grid.glossary .glossary-row").first();
   await word.waitFor({state:"attached",timeout:10000});
-  const n=await word.evaluate(el=>getComputedStyle(el).gridTemplateColumns.trim().split(/\s+/).length);
-  assert.equal(n,1,path+" word-by-word meanings must not be squeezed into split columns");
+  const row=await word.evaluate(el=>{
+   const s=getComputedStyle(el);
+   return {cols:s.gridTemplateColumns.trim().split(/\s+/).length,
+    paneWidth:el.closest(".name-section").getBoundingClientRect().width,
+    padding:parseFloat(s.paddingTop)};
+  });
+  assert.equal(row.cols,row.paneWidth>420?2:1,
+   path+" word-by-word should match Viduraniti's 43/57 columns: "+JSON.stringify(row));
+  assert(row.padding<=9,path+" word rows should not waste vertical space");
  }else if(path.includes("vidura")){
   await page.waitForFunction(()=>document.querySelector("#vidura-verse")?.options.length===27,{timeout:20000});
   const section=page.locator(".vidura-study-card .vidura-script-panel .vidura-inline-meaning");
@@ -409,6 +420,21 @@ try{
     await page.evaluate(()=>window.scrollTo(0,0));
     await checkViduraUnifiedNavigation(page,"mobile");
     await checkViduraReadingModes(page,"mobile");
+   }
+   if(path.includes("lalita")){
+    const el=page.locator(".name-section .name-summary-grid").first();
+    await el.waitFor({state:"attached"});
+    const m=await el.evaluate(n=>{
+     const style=getComputedStyle(n);
+     return {columns:style.gridTemplateColumns.trim().split(/\s+/).length,gap:parseFloat(style.rowGap)};
+    });
+    assert(m.columns===1&&m.gap<=4,path+" mobile name rows should stack tightly: "+JSON.stringify(m));
+    const details=page.locator(".name-section .name-details.compact-name-row").first();
+    await details.locator(":scope > summary").click();
+    const w=details.locator(".word-grid.glossary .glossary-row").first();
+    await w.waitFor({state:"attached",timeout:10000});
+    assert((await w.evaluate(n=>parseFloat(getComputedStyle(n).paddingTop)))<=9,
+     path+" mobile word-by-word should be compact");
    }
    await checkLibraryMenu(page,path+" mobile");
    const dims=await page.evaluate(()=>({
