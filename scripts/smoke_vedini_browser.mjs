@@ -94,6 +94,82 @@ async function checkTitledLalitaDropdown(page){
 
 
 
+async function checkReaderLayoutAndSpeed(page,path){
+ await page.waitForFunction(()=>document.querySelector("#vedini-reading-language"),{timeout:15000});
+ const metrics=await page.evaluate(()=>{
+  const vid=!!document.querySelector(".vidura-page");
+  const menu=document.querySelector(vid?".vidura-view-switcher":".lalita-view-switcher");
+  const search=document.querySelector(vid?"#vidura-search":"#search");
+  const script=document.querySelector("#vedini-reading-language");
+  const toolbar=document.querySelector(vid?".vidura-reader-toolbar":".lalita-reader-toolbar");
+  const box=el=>el?.getBoundingClientRect();
+  return {menu:box(menu),search:box(search),script:box(script),toolbar:box(toolbar),
+   screen:innerWidth,scrollWidth:document.documentElement.scrollWidth};
+ });
+ const {menu,search,script,toolbar}=metrics;
+ assert(menu&&search&&script&&toolbar,path+" toolbar controls must exist");
+ assert(menu.bottom<=search.top+4&&menu.bottom<=script.top+4,
+  path+" menu tabs must not cross into Search row: "+JSON.stringify(metrics));
+ assert(search.right<=script.left+4,
+  path+" Search must not overlap language selector: "+JSON.stringify(metrics));
+ assert(search.left>=toolbar.left-4&&script.right<=toolbar.right+4,
+  path+" controls must stay inside toolbar: "+JSON.stringify(metrics));
+ assert(metrics.scrollWidth<=metrics.screen+4,
+  path+" must not cause horizontal scrolling: "+JSON.stringify(metrics));
+ if(path.includes("lalita")){
+  const name=page.locator(".name-section .name-summary-grid").first();
+  await name.waitFor({state:"attached",timeout:15000});
+  const textMetrics=await name.evaluate(el=>({
+   original:parseFloat(getComputedStyle(el.querySelector(".name-written")).fontSize),
+   roman:parseFloat(getComputedStyle(el.querySelector(".name-roman")).fontSize),
+   meaning:parseFloat(getComputedStyle(el.querySelector(".name-essence")).fontSize)
+  }));
+  assert(textMetrics.original>=18&&textMetrics.roman>=15&&textMetrics.meaning>=15,
+   path+" Lalita name scripts and meanings must be legible: "+JSON.stringify(textMetrics));
+  const details=page.locator(".name-section .name-details.compact-name-row").first();
+  if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
+  const word=details.locator(".word-grid.glossary .glossary-row").first();
+  await word.waitFor({state:"attached",timeout:15000});
+  const fonts=await word.evaluate(el=>({
+   devanagari:parseFloat(getComputedStyle(el.querySelector(".word-dev")).fontSize),
+   iast:parseFloat(getComputedStyle(el.querySelector(".word-iast")).fontSize),
+   translation:parseFloat(getComputedStyle(el.querySelector(".word-translation")).fontSize)
+  }));
+  assert(fonts.devanagari>=18&&fonts.iast>=15&&fonts.translation>=15,
+   path+" word-by-word text must not be tiny or faded: "+JSON.stringify(fonts));
+  const panel=page.locator(".verse-reading-panel").first();
+  const lines=await panel.evaluate(el=>{
+   const l=[...el.querySelectorAll(".verse-script .verse-line")];
+   const i=[...el.querySelectorAll(".verse-iast .verse-line")];
+   return {scriptCount:l.length,iastCount:i.length,
+    scriptSize:parseFloat(getComputedStyle(el.querySelector(".verse-script")).fontSize),
+    scriptWidths:l.map(x=>x.getBoundingClientRect().width),
+    panelWidth:el.getBoundingClientRect().width};
+  });
+  assert(lines.scriptCount>=2&&lines.scriptCount===lines.iastCount&&lines.scriptSize<=23,
+   path+" verse and IAST halves should be paired at readable size: "+JSON.stringify(lines));
+ }else{
+  assert.equal(await page.locator("#vidura-shruti-enabled, script[src*='shruti.js']").count(),0,
+   path+" Sa-Pa-Sa drone must be absent");
+  const details=page.locator("#vidura-player .vedini-player-more");
+  const speed=details.locator("#vidura-speed");
+  assert.equal(await speed.count(),1,path+" speed only in More settings");
+  if(!(await details.getAttribute("open")))await details.locator("summary").first().click();
+  assert.equal(await speed.inputValue(),"1.00",path+" original recording defaults to 1×");
+  await speed.evaluate(el=>{
+   el.value="1.05";
+   el.dispatchEvent(new Event("input",{bubbles:true}));
+   el.dispatchEvent(new Event("change",{bubbles:true}));
+  });
+  const rate=await page.locator("#vidura-audio").evaluate(a=>({
+   value:a.playbackRate,pitch:a.preservesPitch,webkit:'webkitPreservesPitch' in a?a.webkitPreservesPitch:true
+  }));
+  assert(Math.abs(rate.value-1.05)<.001&&rate.pitch!==false&&rate.webkit!==false,
+   path+" pitch preservation should be enabled: "+JSON.stringify(rate));
+ }
+ console.log("PASS "+path+" aligned search/navigation, verse text and playback settings");
+}
+
 async function checkReaderTypographyAndSources(page,path){
  if(path.includes("lalita")){
   const name=page.locator(".name-section .name-summary-grid").first();
@@ -325,8 +401,10 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   if(path.includes("lalita"))await checkReadingMenuStyle(page,path);
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
   if(path.includes("lalita"))await checkReaderTypographyAndSources(page,path);
+  if(path.includes("lalita"))await checkReaderLayoutAndSpeed(page,path);
   if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
   if(path.includes("vidura"))await checkReaderTypographyAndSources(page,path);
+  if(path.includes("vidura"))await checkReaderLayoutAndSpeed(page,path);
   if(path.includes("vidura"))await checkViduraReadingModes(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
@@ -436,6 +514,8 @@ try{
     assert((await w.evaluate(n=>parseFloat(getComputedStyle(n).paddingTop)))<=9,
      path+" mobile word-by-word should be compact");
    }
+   await page.evaluate(()=>window.scrollTo(0,0));
+   await checkReaderLayoutAndSpeed(page,path+" mobile");
    await checkLibraryMenu(page,path+" mobile");
    const dims=await page.evaluate(()=>({
     viewport:innerWidth,
