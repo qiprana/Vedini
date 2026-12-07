@@ -248,18 +248,19 @@ async function checkReaderTypographyAndSources(page,path){
   await name.waitFor({state:"attached"});
   const metrics=await name.evaluate(el=>{
    const roman=el.querySelector(".name-roman"),dev=el.querySelector(".name-written");
-   const pane=el.closest(".name-section").getBoundingClientRect();
-   const s=getComputedStyle(el);
-   return {paneWidth:pane.width,columns:s.gridTemplateColumns.trim().split(/\s+/).length,
+   const meaning=el.querySelector(".name-essence");
+   const style=getComputedStyle(el);
+   return {display:style.display,
     devanagariY:dev?.getBoundingClientRect().top,
     iastY:roman?.getBoundingClientRect().top,
+    meaningY:meaning?.getBoundingClientRect().top,
     romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0,
-    rowGap:parseFloat(s.rowGap)};
+    rowGap:parseFloat(style.rowGap)};
   });
-  assert.equal(metrics.columns,2,
-   path+" name/meaning should use compact two-column layout where possible: "+JSON.stringify(metrics));
-  assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=13&&metrics.rowGap<=4,
-   path+" IAST should be legible without excessive gaps: "+JSON.stringify(metrics));
+  assert.equal(metrics.display,"flex",
+   path+" name summary should have vertical layout: "+JSON.stringify(metrics));
+  assert(metrics.iastY>=metrics.devanagariY&&metrics.meaningY>=metrics.iastY&&metrics.romanSize>=13&&metrics.rowGap<=7,
+   path+" Sanskrit, IAST and meaning must be stacked and legible: "+JSON.stringify(metrics));
   const details=page.locator(".name-section .name-details.compact-name-row").first();
   await details.locator(":scope > summary").click();
   const word=details.locator(".word-grid.glossary .glossary-row").first();
