@@ -619,3 +619,37 @@ body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-
   margin-left:23px!important;
  }
 }
+
+
+/* Lalitā preview: compact balanced type. Preserve one row per name,
+   but avoid oversized scripts forcing unnecessary wrapping. */
+body main.page.reader-page #reader .verse-reading-panel .verse-script.devanagari,
+body main.page.reader-page #reader .verse-reading-panel .verse-script.kannada{
+ font-size:clamp(20px,1.75vw,24px)!important;
+ line-height:1.65!important;
+}
+body main.page.reader-page #reader .verse-reading-panel .verse-iast{
+ font-size:clamp(16px,1.25vw,18px)!important;
+ line-height:1.6!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid .name-written{
+ font-size:clamp(17px,1.3vw,20px)!important;
+ line-height:1.48!important;
+ font-weight:650!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid .name-roman{
+ font-size:clamp(15px,1.12vw,17px)!important;
+ line-height:1.5!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-essence{
+ font-size:clamp(15px,1.1vw,17px)!important;
+ line-height:1.5!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid{
+ gap:4px!important;
+}
+@media(max-width:720px){
+ body main.page.reader-page #reader .verse-reading-panel .verse-script.devanagari,
+ body main.page.reader-page #reader .verse-reading-panel .verse-script.kannada{font-size:21px!important}
+ body main.page.reader-page #reader .verse-reading-panel .verse-iast{font-size:16px!important}
+}
