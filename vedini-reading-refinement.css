@@ -4,7 +4,7 @@ body .reader-page .name-section .name-study-list .compact-name-row>summary{
  padding:7px 10px 8px 27px!important;
 }
 body .reader-page .name-section .name-summary-grid{
- display:grid!important;grid-template-columns:minmax(0,54%) minmax(0,46%)!important;
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
  grid-template-rows:auto auto!important;align-items:start!important;gap:3px 9px!important;
  min-width:0!important;
 }
@@ -90,7 +90,7 @@ body .reader-page .name-section .name-compact-meta .name-benefit-text{
    expansion. The Sanskrit and IAST wrap as a unit only when necessary. */
 body .reader-page .name-section .word-grid.glossary .glossary-row,
 body .reader-page .dhyana-phrase-section .word-grid.glossary .glossary-row{
- display:grid!important;grid-template-columns:minmax(0,43%) minmax(0,57%)!important;
+ display:grid!important;grid-template-columns:minmax(0,43fr) minmax(0,57fr)!important;
  gap:8px!important;align-items:start!important;padding:7px 10px!important;min-width:0!important;
 }
 body .reader-page .name-section .glossary .word-original,
@@ -100,7 +100,6 @@ body .reader-page .dhyana-phrase-section .glossary .word-original{
 }
 body .reader-page .name-section .glossary .word-dev,
 body .reader-page .dhyana-phrase-section .glossary .word-dev{
- font-family:"Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",serif!important;
  font:600 17px/1.5 "Noto Serif Devanagari","Noto Serif Kannada","Kohinoor Devanagari",serif!important;
  color:#284437!important;overflow-wrap:anywhere!important;
 }
