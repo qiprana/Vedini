@@ -826,3 +826,49 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-nam
   padding:11px!important;
  }
 }
+
+
+/* Lalitā: natural-height verse block with an immediately visible short meaning,
+   matching Viduranīti's open left reading area. */
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel{
+ padding:5px clamp(8px,1vw,14px) 8px!important;
+ align-self:start!important;
+ height:auto!important;
+ min-height:0!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script{
+ margin:3px 0 6px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-line{
+ margin:0 0 3px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .iast-heading{
+ margin-top:12px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning{
+ display:block!important;
+ border-top:1px solid #d4dfd4!important;
+ margin-top:17px!important;
+ padding:14px 2px 0!important;
+ max-width:100%!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning h3{
+ font:650 14px/1.45 system-ui,sans-serif!important;
+ color:#3c674e!important;
+ margin:0 0 10px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning p{
+ font:400 clamp(16px,1.25vw,18px)/1.65 Georgia,serif!important;
+ color:#2e4435!important;
+ margin:0!important;
+ max-width:100%!important;
+ display:-webkit-box!important;
+ -webkit-box-orient:vertical!important;
+ -webkit-line-clamp:3!important;
+ overflow:hidden!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning p[lang="kn"]{
+ font-family:"Noto Sans Kannada","Kannada Sangam MN",sans-serif!important;
+ font-weight:500!important;
+}
+/* The full meaning and reflection remain accessible in the existing disclosure below. */
