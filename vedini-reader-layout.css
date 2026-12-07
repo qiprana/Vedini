@@ -653,3 +653,60 @@ body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-
  body main.page.reader-page #reader .verse-reading-panel .verse-script.kannada{font-size:21px!important}
  body main.page.reader-page #reader .verse-reading-panel .verse-iast{font-size:16px!important}
 }
+
+
+/* Preview: Viduranīti phrase study follows the compact vertical Lalitā rows.
+   Applies to summary text only; the expandable word-by-word grid is unchanged. */
+body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-part-meaning > summary .vidura-phrase-summary-grid,
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-part-meaning > summary .vidura-phrase-summary-grid{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ flex-wrap:nowrap!important;
+ gap:5px!important;
+ width:100%!important;
+ min-width:0!important;
+ grid-template-columns:none!important;
+}
+body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-identity,
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-identity{
+ display:grid!important;
+ grid-template-columns:26px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:baseline!important;
+ gap:3px 8px!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-identity .name-number{
+ grid-column:1!important;grid-row:1!important;
+}
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-identity .name-written{
+ display:block!important;grid-column:2!important;grid-row:1!important;
+ font-size:clamp(17px,1.25vw,20px)!important;
+ line-height:1.5!important;
+ font-weight:650!important;
+ overflow-wrap:break-word!important;
+ word-break:normal!important;
+}
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-identity .name-roman{
+ display:block!important;grid-column:2!important;grid-row:2!important;
+ font-size:clamp(15px,1.1vw,17px)!important;
+ line-height:1.5!important;
+ overflow-wrap:break-word!important;
+ word-break:normal!important;
+}
+body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence,
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
+ display:block!important;
+ align-self:stretch!important;
+ width:auto!important;
+ min-width:0!important;
+ margin:0 0 0 34px!important;
+ grid-column:auto!important;grid-row:auto!important;
+ font-size:clamp(15px,1.1vw,17px)!important;
+ line-height:1.55!important;
+}
+@media(max-width:600px){
+ body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{margin-left:24px!important}
+}
