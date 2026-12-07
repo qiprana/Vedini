@@ -31,15 +31,26 @@ function installAudioFocus(audio){
  audio.addEventListener("play",()=>claimAudioFocus(audio));
 }
 
+function normalizeKannadaOrthography(value){
+ // Kannada anusvara is the usual orthography for homorganic nasals in these Sanskrit compounds.
+ // Keep other conjuncts, especially doubled consonants, unchanged.
+ return String(value??"")
+  .replace(/ಙ್(?=[ಕಖಗಘ])/g,"ಂ")
+  .replace(/ಞ್(?=[ಚಛಜಝ])/g,"ಂ")
+  .replace(/ಣ್(?=[ಟಠಡಢ])/g,"ಂ")
+  .replace(/ನ್(?=[ತಥದಧ])/g,"ಂ")
+  .replace(/ಮ್(?=[ಪಫಬಭ])/g,"ಂ")
+  .replace(/[०-९]/g,c=>String.fromCodePoint(c.codePointAt(0)+0x380));
+}
 function kannadaFromDevanagari(s){
  // Use the usual Kannada anusvāra spelling for ṇḍ and mbh.
- return Array.from(String(s??"")).map(c=>{
+ return normalizeKannadaOrthography(Array.from(String(s??"")).map(c=>{
  if(c==="ॐ")return "ಓಂ";
  const n=c.codePointAt(0);
  if(n===0x0964||n===0x0965)return c;
  if((n>=0x0900&&n<=0x0963)||(n>=0x0966&&n<=0x096f))return String.fromCodePoint(n+0x380);
  return c;
- }).join("").replace(/ಣ್ಡ/g,"ಂಡ").replace(/ಮ್ಭ/g,"ಂಭ");
+ }).join(""));
 }
 async function fetchJSON(p){const r=await fetch("../data/"+p,{cache:"no-store"});if(!r.ok)throw new Error("Missing "+p);return r.json()}
 function msg(id,en,kn){const e=$(id);if(e)e.textContent=langText(en,kn)}
@@ -1377,7 +1388,7 @@ function fitVerseLines(){
 }
 function fullCard(v,isDhyana){
  const n=v.verse_number,kn=language==="kn",reading=v.reading||{};
- const lines=kn?(reading.kannada?.length?reading.kannada:(reading.devanagari||[]).map(kannadaFromDevanagari)):(reading.devanagari||[]);
+ const lines=kn?(reading.kannada?.length?reading.kannada.map(normalizeKannadaOrthography):(reading.devanagari||[]).map(kannadaFromDevanagari)):(reading.devanagari||[]);
  const info=(isDhyana?dhyanaData:verseData)[n]||{};
  const mean=kn?(v.meaning?.kannada||fullMeanings.get((isDhyana?"d-":"s-")+n)?.kn):(v.meaning?.english||fullMeanings.get((isDhyana?"d-":"s-")+n)?.en);
  const deep=anyMeaning(info,"traditional_interpretation");
@@ -1404,7 +1415,7 @@ function setReaderMode(mode){
 }
 function card(v,isDhyana){
  const number=v.verse_number,reading=v.reading||{};
- const selected=language==="kn"?(reading.kannada?.length?reading.kannada:(reading.devanagari||[]).map(kannadaFromDevanagari)):(reading.devanagari||[]);
+ const selected=language==="kn"?(reading.kannada?.length?reading.kannada.map(normalizeKannadaOrthography):(reading.devanagari||[]).map(kannadaFromDevanagari)):(reading.devanagari||[]);
  const iast=reading.iast||[];
  const id=(isDhyana?"dhyana-":"verse-")+number;
  const label=langText(isDhyana?"Dhyāna "+number:"Śloka "+number,isDhyana?"ಧ್ಯಾನ "+number:"ಶ್ಲೋಕ "+number);
