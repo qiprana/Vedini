@@ -15,7 +15,7 @@ async function open(path,viewport){
 async function checkLibraryMenu(page,path){
  const navigation=page.locator(".vedini-site-header .site-tabs");
  const headings=await navigation.locator("a.site-tab").allTextContents();
- assert.deepEqual(headings,["Home","Library","About","Contact"],path+" must have same header navigation");
+ assert.deepEqual(headings,["Home","Library","About"],path+" must have same header navigation");
  const holder=page.locator(".vedini-library-nav");
  await holder.waitFor();
  const links=holder.locator(".vedini-library-menu a");
