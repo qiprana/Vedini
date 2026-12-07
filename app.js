@@ -1349,14 +1349,17 @@ function dhyanaWordsPanel(v){
 }
 // A single, closed-by-default disclosure retains both the accessible summary
 // and the interpretive depth, without duplicating adjacent toggles.
-function combinedVerseMeaning(meaning,info,isDhyana,number){
+function combinedVerseMeaning(meaning,info,isDhyana,number,overallShownInline=false){
  const overall=String(meaning||"").trim();
  const deeper=String(anyMeaning(info,"traditional_interpretation")||"").trim();
- if(!overall&&!deeper)return "";
  const uniqueDeep=deeper&&(overall!==deeper);
- const text=(overall?"<p class='overall-reading'>"+esc(overall)+"</p>":"")
+ // Lalitā shows the simple meaning below the śloka; do not duplicate it in this disclosure.
+ const showOverall=!overallShownInline&&!!overall;
+ if(!showOverall&&!uniqueDeep)return "";
+ const text=(showOverall?"<p class='overall-reading'>"+esc(overall)+"</p>":"")
    +(uniqueDeep?"<div class='deeper-reading'>"+richParagraphs(deeper)+"</div>":"");
- return "<section class='meaning-section verse-lesson'><details class='meaning-toggle verse-combined-meaning' data-detail-id='meaning-"+(isDhyana?"d":"v")+number+"'><summary>"+esc(langText("Meaning & reflection","ಅರ್ಥ ಮತ್ತು ಆಳವಾದ ವಿವರಣೆ"))+"</summary><div class='verse-meaning-copy'>"+text+"</div></details></section>";
+ const heading=overallShownInline?langText("Deeper reflection","ಆಳವಾದ ವಿವರಣೆ"):langText("Meaning & reflection","ಅರ್ಥ ಮತ್ತು ಆಳವಾದ ವಿವರಣೆ");
+ return "<section class='meaning-section verse-lesson'><details class='meaning-toggle verse-combined-meaning' data-detail-id='meaning-"+(isDhyana?"d":"v")+number+"'><summary>"+esc(heading)+"</summary><div class='verse-meaning-copy'>"+text+"</div></details></section>";
 }
 function dhyanaVerseMeaning(v){
  const info=dhyanaData[v.verse_number]||{};
@@ -1366,7 +1369,7 @@ function dhyanaVerseMeaning(v){
 function mainVerseMeaning(v){
  const info=verseData[v.verse_number]||{};
  const summary=language==="kn"?v.meaning?.kannada:v.meaning?.english;
- return combinedVerseMeaning(summary,info,false,v.verse_number);
+ return combinedVerseMeaning(summary,info,false,v.verse_number,!!String(summary||"").trim());
 }
 function verseLine(s){
  const value=String(s??"").trim().replace(/॥\s*([0-9]+)\.\.\s*$/u,"॥ $1 ॥");
