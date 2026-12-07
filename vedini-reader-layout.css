@@ -897,3 +897,45 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-rea
   grid-template-columns:minmax(0,1fr)!important;
  }
 }
+
+
+/* Shared study reading scale: Lalitā and Viduranīti.
+   Use the same readable script / transliteration / meaning hierarchy.
+   At tighter content widths, stack the panels instead of shrinking the type. */
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid,
+body .vidura-page .vidura-study-main .vidura-verse-top{
+ grid-template-columns:minmax(0,48fr) minmax(0,52fr)!important;
+ column-gap:clamp(16px,1.8vw,26px)!important;
+ align-items:start!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script.devanagari,
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script.kannada,
+body .vidura-page .vidura-study-main .vidura-verse-top .vidura-script{
+ font-size:clamp(24px,1.75vw,27px)!important;
+ line-height:1.7!important;
+ letter-spacing:normal!important;
+ font-weight:600!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-iast,
+body .vidura-page .vidura-study-main .vidura-verse-top .vidura-iast{
+ font-size:clamp(18px,1.3vw,20px)!important;
+ line-height:1.65!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning p,
+body .vidura-page .vidura-study-main .vidura-verse-top .vidura-inline-meaning p{
+ font-size:18px!important;
+ line-height:1.65!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inline-meaning h3,
+body .vidura-page .vidura-study-main .vidura-verse-top .vidura-inline-meaning h3{
+ font-size:15px!important;
+ line-height:1.45!important;
+}
+/* Large responsive breakpoint is intentional: a sidebar consumes width on desktop. */
+@media(max-width:1180px){
+ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid,
+ body .vidura-page .vidura-study-main .vidura-verse-top{
+  grid-template-columns:minmax(0,1fr)!important;
+  row-gap:18px!important;
+ }
+}
