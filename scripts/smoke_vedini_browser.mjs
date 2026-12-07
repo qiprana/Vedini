@@ -116,6 +116,22 @@ async function checkReaderLayoutAndSpeed(page,path){
   path+" controls must stay inside toolbar: "+JSON.stringify(metrics));
  assert(metrics.scrollWidth<=metrics.screen+4,
   path+" must not cause horizontal scrolling: "+JSON.stringify(metrics));
+ // Recheck with Kannada active, when the IAST button widens the language control.
+ const language=page.locator("#vedini-reading-language");
+ await language.selectOption("kn");
+ const kannada=await page.evaluate(()=>{
+  const vid=!!document.querySelector(".vidura-page");
+  const search=document.querySelector(vid?"#vidura-search":"#search").getBoundingClientRect();
+  const picker=document.querySelector(".vedini-reading-controls").getBoundingClientRect();
+  const menu=document.querySelector(vid?".vidura-view-switcher":".lalita-view-switcher").getBoundingClientRect();
+  return {searchRight:search.right,pickerLeft:picker.left,menuBottom:menu.bottom,
+   searchTop:search.top,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+ });
+ assert(kannada.searchRight<=kannada.pickerLeft+4&&
+  kannada.menuBottom<=kannada.searchTop+4&&
+  kannada.scrollWidth<=kannada.viewport+4,
+  path+" Kannada/IAST must not overlap Search or tabs: "+JSON.stringify(kannada));
+ await language.selectOption("dev");
  if(path.includes("lalita")){
   const name=page.locator(".name-section .name-summary-grid").first();
   await name.waitFor({state:"attached",timeout:15000});
