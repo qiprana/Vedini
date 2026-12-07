@@ -121,7 +121,7 @@ for path in PAGES:
 
 legacy_names=(ROOT / "lalita/names.html").read_text(encoding="utf-8")
 assert 'id="name-rows"' in legacy_names, "Original 1000-name Divine Names table must be restored"
-assert 'href="./chant.html"' in legacy_names, "Divine Names must link to Full Chanting"
+assert 'href="./index.html?mode=full"' in legacy_names, "Divine Names must link to Full Chanting"
 assert 'http-equiv="refresh"' not in legacy_names, "Divine Names must not redirect"
 chant=(ROOT / "lalita/chant.html").read_text(encoding="utf-8")
 assert 'index.html?mode=full' in chant, "Full Chanting URL must still open the full reader mode"
