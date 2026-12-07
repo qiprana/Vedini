@@ -554,3 +554,68 @@ body main.page.reader-page #reader .name-section .word-grid.glossary .word-iast{
   row-gap:2px!important;padding:7px 9px!important;
  }
 }
+
+
+/* Lalitā Divine Names: approved one-name-per-row reading order.
+   This file loads after styles.css; explicitly override the old two-column
+   name/meaning split, including the desktop media-query rules above. */
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ width:100%!important;
+ min-width:0!important;
+ grid-template-columns:none!important;
+ grid-template-rows:none!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-identity-inline{
+ display:grid!important;
+ grid-template-columns:28px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ gap:3px 8px!important;
+ align-items:baseline!important;
+ grid-column:auto!important;
+ grid-row:auto!important;
+ width:100%!important;
+ min-width:0!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid .name-number{
+ grid-column:1!important;grid-row:1!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid .name-written{
+ display:block!important;
+ grid-column:2!important;grid-row:1!important;
+ font-size:clamp(20px,1.7vw,25px)!important;
+ width:auto!important;min-width:0!important;
+ overflow-wrap:break-word!important;word-break:normal!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid .name-roman{
+ display:block!important;
+ grid-column:2!important;grid-row:2!important;
+ font-size:clamp(17px,1.4vw,20px)!important;
+ width:auto!important;min-width:0!important;
+ overflow-wrap:break-word!important;word-break:normal!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-essence,
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-inline-wisdom-slot{
+ display:block!important;
+ align-self:stretch!important;
+ grid-column:auto!important;
+ grid-row:auto!important;
+ width:auto!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0 0 0 36px!important;
+}
+body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-essence{
+ font-size:clamp(17px,1.4vw,20px)!important;
+ line-height:1.55!important;
+}
+@media(max-width:600px){
+ body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-essence,
+ body main.page.reader-page #reader .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row > summary .name-summary-grid > .name-inline-wisdom-slot{
+  margin-left:23px!important;
+ }
+}
