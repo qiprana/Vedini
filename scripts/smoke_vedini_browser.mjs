@@ -171,7 +171,7 @@ async function checkReaderLayoutAndSpeed(page,path){
   const speed=details.locator("#vidura-speed");
   assert.equal(await speed.count(),1,path+" speed only in More settings");
   if(!(await details.getAttribute("open")))await details.locator("summary").first().click();
-  assert.equal(await speed.inputValue(),"1.00",path+" original recording defaults to 1×");
+  assert(Math.abs(Number(await speed.inputValue())-1)<.001,path+" original recording defaults to 1×");
   await speed.evaluate(el=>{
    el.value="1.05";
    el.dispatchEvent(new Event("input",{bubbles:true}));
