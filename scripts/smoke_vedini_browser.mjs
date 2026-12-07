@@ -94,6 +94,24 @@ async function checkTitledLalitaDropdown(page){
 
 
 
+async function checkWideReaderToolbar(page,path){
+ await page.setViewportSize({width:1800,height:900});
+ const layout=await page.evaluate(()=>{
+  const vid=!!document.querySelector(".vidura-page");
+  const nav=document.querySelector(vid?".vidura-view-switcher":".lalita-view-switcher").getBoundingClientRect();
+  const search=document.querySelector(vid?"#vidura-search":"#search").getBoundingClientRect();
+  const picker=document.querySelector(".vedini-reading-controls").getBoundingClientRect();
+  const toolbar=document.querySelector(vid?".vidura-reader-toolbar":".lalita-reader-toolbar").getBoundingClientRect();
+  return {menuRight:nav.right,menuY:nav.y,searchLeft:search.left,searchY:search.y,
+   searchRight:search.right,pickerLeft:picker.left,pickerRight:picker.right,
+   toolbarRight:toolbar.right,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+ });
+ assert(Math.abs(layout.menuY-layout.searchY)<=15&&layout.menuRight<=layout.searchLeft+4&&
+  layout.searchRight<=layout.pickerLeft+4&&layout.pickerRight<=layout.toolbarRight+4&&
+  layout.scrollWidth<=layout.viewport+4,
+  path+" wide desktop must fit tabs, search and language in one non-overlapping row: "+JSON.stringify(layout));
+ await page.setViewportSize({width:1280,height:800});
+}
 async function checkReaderLayoutAndSpeed(page,path){
  await page.waitForFunction(()=>document.querySelector("#vedini-reading-language"),{timeout:15000});
  const metrics=await page.evaluate(()=>{
@@ -495,9 +513,11 @@ async function reader(path,modeAttribute,nextId,rangeId,expectedMode){
   if(path.includes("lalita"))await checkTitledLalitaDropdown(page);
   if(path.includes("lalita"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("lalita"))await checkReaderLayoutAndSpeed(page,path);
+  if(path.includes("lalita"))await checkWideReaderToolbar(page,path);
   if(path.includes("vidura"))await checkViduraUnifiedNavigation(page,"desktop");
   if(path.includes("vidura"))await checkReaderTypographyAndSources(page,path);
   if(path.includes("vidura"))await checkReaderLayoutAndSpeed(page,path);
+  if(path.includes("vidura"))await checkWideReaderToolbar(page,path);
   if(path.includes("vidura"))await checkViduraReadingModes(page,"desktop");
   await checkIntegratedHeader(page,path);
   assert.equal(await page.locator(".vedini-reader-context").count(),0,path+" rejected collection bar");
