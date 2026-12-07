@@ -159,7 +159,13 @@ body .vidura-page #vidura-player.vedini-compact-player .vedini-player-auto-next{
  padding:7px 11px!important;font-size:12px!important;
 }
 body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-control{
- grid-column:1/-1!important;margin-top:0!important;
+ grid-column:auto!important;margin-top:0!important;min-width:0!important;
+}
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-controls input[type=range]{
+ min-width:30px!important;flex:1 1 auto!important;width:auto!important;
+}
+body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-controls output{
+ flex:0 0 36px!important;min-width:36px!important;
 }
 body .vidura-page #vidura-player.vedini-compact-player .vidura-speed-controls{
  min-height:37px!important;width:100%!important;
