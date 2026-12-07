@@ -108,8 +108,10 @@ async function checkReaderLayoutAndSpeed(page,path){
  });
  const {menu,search,script,toolbar}=metrics;
  assert(menu&&search&&script&&toolbar,path+" toolbar controls must exist");
- assert(menu.bottom<=search.top+4&&menu.bottom<=script.top+4,
-  path+" menu tabs must not cross into Search row: "+JSON.stringify(metrics));
+ const rowIsShared=Math.abs(menu.top-search.top)<Math.max(menu.height,search.height);
+ assert((rowIsShared?menu.right<=search.left+4:menu.bottom<=search.top+4)&&
+        (rowIsShared?menu.right<=script.left+4:menu.bottom<=script.top+4),
+  path+" tabs and search must not overlap, whether on one row or two: "+JSON.stringify(metrics));
  assert(search.right<=script.left+4,
   path+" Search must not overlap language selector: "+JSON.stringify(metrics));
  assert(search.left>=toolbar.left-4&&script.right<=toolbar.right+4,
@@ -128,7 +130,7 @@ async function checkReaderLayoutAndSpeed(page,path){
    searchTop:search.top,scrollWidth:document.documentElement.scrollWidth,viewport:innerWidth};
  });
  assert(kannada.searchRight<=kannada.pickerLeft+4&&
-  kannada.menuBottom<=kannada.searchTop+4&&
+  (rowIsShared?menu.right<=search.left+4:kannada.menuBottom<=kannada.searchTop+4)&&
   kannada.scrollWidth<=kannada.viewport+4,
   path+" Kannada/IAST must not overlap Search or tabs: "+JSON.stringify(kannada));
  const scriptBounds=await page.evaluate(()=>{
