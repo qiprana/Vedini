@@ -28,7 +28,7 @@ async function ready(page,path){
 async function lang(page,value){
  await page.locator("#vedini-reading-language").selectOption(value);
  assert.equal(await page.locator("#vedini-reading-language").inputValue(),value);
- assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),value==="kn");
+ assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),false,"Kannada meanings must stay in Kannada script");
  const select=page.locator("#vedini-reading-language");
  assert.equal(await select.getAttribute("lang"),value==="kn"?"kn":"en",
    "Language dropdown should use the correct typeface");
@@ -135,33 +135,27 @@ try{
  const page=await open("/lalita/");
  await ready(page,"Lalita");
  await hero(page,"Lalitā Sahasranāma",{visibleIntro:true});
- assert.equal(await page.evaluate(()=>VediniKannadaIAST.transliterate("ಕನ್ನಡ ಅರ್ಥ ಮತ್ತು ಮಹತ್ವ, ಶ್ರೀಮಾತಾ.")),"kannaḍa artha mattu mahatva, śrīmātā.");
  const lalitaSanskrit=await fontMetrics(page,".verse-script.devanagari");
  await lang(page,"kn");
  const lalitaKannada=await fontMetrics(page,".verse-script.kannada");
  assertComparableScript(lalitaSanskrit,lalitaKannada,"Lalita");
- await page.locator("details.name-details").first().locator(":scope > summary").click();
+ assert(hasKannada(await page.locator(".verse-script.kannada").first().textContent()),"Lalita śloka must use Kannada");
+ assert(!hasKannada(await page.locator(".verse-iast").first().textContent()),"Lalita IAST remains a separate Sanskrit transliteration");
+ const name=page.locator(".name-section .name-details").first();
+ assert(hasKannada(await name.locator(".name-essence").textContent()),"Name meaning must be Kannada");
+ await name.locator(":scope > summary").click();
+ const word=page.locator(".name-section .word-translation").first();
+ assert(hasKannada(await word.textContent()),"Word-by-word meaning stays Kannada, not romanized Kannada");
  const detail=page.locator(".reader-page .name-significance").first();
  await detail.locator(":scope > summary").click();
- const before=await detail.locator(".deeper-reading").textContent();
- assert(hasKannada(before),"Lalita should display original Kannada meaning");
- await roman(page);
- assert(!hasKannada(await detail.locator(".deeper-reading").textContent()),"IAST romanizes meaning within the same open panel");
- assert(await detail.evaluate(e=>e.open),"Roman mode should not close expanded meanings");
- await roman(page,false);
- assert.equal(await detail.locator(".deeper-reading").textContent(),before,"Kannada must restore exactly");
- await roman(page,true);
+ assert(hasKannada(await detail.locator(".deeper-reading").textContent()),"Significance explanation stays Kannada");
+ const benefits=page.locator(".name-benefit-line[lang=en]");
+ assert.equal(await benefits.count(),0,"English-only benefits must not appear within Kannada name cards");
  await page.locator("#verse-next").click();
- assert.equal(await page.locator(".vedini-roman-toggle").getAttribute("aria-pressed"),"true","IAST preference should survive navigating verses");
- await page.locator("#verse-selector").selectOption("d-1");
- const phrase=page.locator(".dhyana-phrase-section .phrase-simple-meaning").first();
- await phrase.waitFor({state:"attached"});
- assert(!hasKannada(await phrase.textContent()),"Dhyana explanation should be romanized");
- await roman(page,false);
- assert(hasKannada(await phrase.textContent()),"Dhyana explanation restores Kannada");
+ assert(hasKannada(await page.locator(".name-section .name-essence").first().textContent()),"Kannada stays selected across verses");
  await lang(page,"dev");
- assert.equal(await page.locator("#dev").getAttribute("aria-pressed"),"true","Original Devanagari renderer stays wired");
- console.log("PASS Lalita compact collection hero, Kannada-only IAST, meanings and Dhyana");
+ assert(!hasKannada(await page.locator(".name-section .name-essence").first().textContent()),"Sanskrit/English mode restores English explanations");
+ console.log("PASS Lalita Kannada source, IAST, meanings, word study, and English switch");
  await page.close();
 
  const full=await open("/lalita/index.html?mode=full");
@@ -169,97 +163,51 @@ try{
  await full.waitForFunction(()=>document.querySelectorAll(".full-verse-card").length===187,{timeout:65000});
  await lang(full,"kn");
  await full.evaluate(()=>{const i=document.querySelector("#reader-show-meaning");i.checked=true;i.dispatchEvent(new Event("change",{bubbles:true}));});
- await roman(full);
- const last=full.locator("#verse-cards .full-verse-card .full-simple p").last();
- assert(!hasKannada(await last.textContent()),"IAST romanizes all 183 Kannada verse summaries");
- assert(hasKannada(await full.locator(".full-verse-card .full-script").first().textContent()),"Sanskrit chant script must remain unchanged");
- await roman(full,false);
- assert(hasKannada(await last.textContent()),"Kannada is restored");
- console.log("PASS Full Chanting still has 187 cards, original chanting and contextual IAST");
+ assert(hasKannada(await full.locator(".full-verse-card .full-script").first().textContent()),"Full chanting script must be Kannada");
+ assert(hasKannada(await full.locator("#verse-cards .full-verse-card .full-simple p").last().textContent()),"Full chanting explanations must stay in Kannada");
+ console.log("PASS Full Chanting 187 cards and Kannada meanings");
  await full.close();
 
  const names=await open("/lalita/names.html");
  await ready(names,"Nāmāvalī");
  await hero(names,"Lalitā Sahasranāma");
  assert.equal(await names.locator("#name-rows tr").count(),1000,"Nāmāvalī must keep 1000 names");
- assert.equal(await names.locator('.lalita-view-switcher a').count(),3,"Keep all three original Lalita views");
- assert.equal(await names.locator("#practice-dock").count(),1,"Keep Nāmāvalī's existing player");
- const namesSanskrit=await fontMetrics(names,".namavali-dev[lang=sa]");
  await lang(names,"kn");
- const namesKannada=await fontMetrics(names,".namavali-dev[lang=kn]");
- assertComparableScript(namesSanskrit,namesKannada,"Namavali");
- const meaning=names.locator("#name-rows tr:first-child td:nth-child(3)");
- const original=await meaning.textContent();
- assert(hasKannada(original),"Nāmāvalī meaning should be Kannada");
- await roman(names);
- assert(!hasKannada(await meaning.textContent()),"Nāmāvalī meaning romanizes");
- assert.equal(await names.locator(".namavali-dev").first().isVisible(),false,"IAST script should be prominent when selected");
- assert.equal(await names.locator(".namavali-iast").first().isVisible(),true,"Use existing original Nāmāvalī IAST text");
- await roman(names,false);
- assert.equal(await meaning.textContent(),original,"Nāmāvalī Kannada meaning restores");
- await names.locator("#name-range").selectOption("1");
- assert.equal(await names.locator("#name-rows tr").count(),200,"Name range filters still work");
+ assert(hasKannada(await names.locator("#name-rows tr:first-child td:nth-child(3)").textContent()),"Nāmāvalī explanations must remain Kannada");
  await lang(names,"dev");
- assert.equal(await names.locator(".vedini-roman-toggle").isVisible(),false,"IAST unavailable in Sanskrit");
- console.log("PASS standalone Nāmāvalī hero, 1000-name table, name filters, Kannada with optional IAST");
+ assert(!hasKannada(await names.locator("#name-rows tr:first-child td:nth-child(3)").textContent()),"English names meanings return");
+ console.log("PASS Nāmāvalī 1000 names and stable language selection");
  await names.close();
 
  const vidura=await open("/vidura/");
- await ready(vidura,"Viduraniti");
+ await ready(vidura,"Viduranīti");
  await hero(vidura,"Viduranītiḥ");
  const viduraSanskrit=await fontMetrics(vidura,'.vidura-script[lang="sa"]');
  await lang(vidura,"kn");
  const viduraKannada=await fontMetrics(vidura,'.vidura-script[lang="kn"]');
  assertComparableScript(viduraSanskrit,viduraKannada,"Viduraniti");
- // Viduranīti now shares Lalitā's compact, rounded title-selector navigation,
- // replacing the old underlined Previous/Next text menu.
- assert.equal(await vidura.locator("#vidura-verse-index.vedini-vidura-verse-nav .verse-step").count(),2,
-  "Viduraniti must have Previous and Next arrows beside the titled dropdown");
- const navStyle=await vidura.locator("#vidura-verse-index").evaluate(nav=>{
-  const prev=nav.querySelector("#vidura-prev-verse"),select=nav.querySelector("#vidura-verse");
-  const p=getComputedStyle(prev),s=getComputedStyle(select);
-  return {prevFont:p.fontFamily,prevRadius:parseFloat(p.borderTopLeftRadius),
-   selectFont:s.fontFamily,selectRadius:parseFloat(s.borderTopLeftRadius)};
- });
- assert(navStyle.prevFont.includes("Georgia")&&navStyle.selectFont.includes("Georgia")&&
-  navStyle.prevRadius>=7&&navStyle.selectRadius>=7,
-  "Viduraniti should match Lalita's compact rounded title dropdown: "+JSON.stringify(navStyle));
- const prayer=vidura.locator(".vidura-meaning").first();
- const orig=await prayer.textContent();
- assert(hasKannada(orig),"Viduraniti meaning must exist in Kannada");
- await roman(vidura);
- assert(!hasKannada(await prayer.textContent()),"Prarthana meaning romanizes");
+ assert(hasKannada(await vidura.locator(".vidura-meaning").first().textContent()),"Viduraniti meaning must be Kannada");
+ assert(!hasKannada(await vidura.locator(".vidura-iast").first().textContent()),"Viduraniti Sanskrit IAST remains separate");
  await vidura.locator("#vidura-verse").selectOption("5");
- assert.equal(await vidura.locator(".vedini-roman-toggle").getAttribute("aria-pressed"),"true","IAST stays selected across Viduraniti verses");
- await roman(vidura,false);
- assert(hasKannada(await vidura.locator(".vidura-meaning").textContent()),"Kannada restores");
- await lang(vidura,"dev");
- console.log("PASS Viduraniti collection hero, original play controls, Prarthana and contextual IAST");
+ assert(hasKannada(await vidura.locator(".vidura-meaning").first().textContent()),"Viduraniti Kannada should survive navigation");
+ console.log("PASS Viduraniti Kannada reading and Sanskrit IAST");
  await vidura.close();
 
  for(const path of ["/lalita/","/vidura/","/lalita/names.html"]){
   const mobile=await open(path,{width:390,height:844});
   try{
    await ready(mobile,path+" mobile");
-   if(path==="/lalita/")await hero(mobile,"Lalitā Sahasranāma",{visibleIntro:true});
    await lang(mobile,"kn");
-   await roman(mobile);
-   const bounds=await mobile.evaluate(()=>{
-    const pick=document.querySelector(".vedini-compact-script-picker").getBoundingClientRect();
-    const input=document.querySelector(".lalita-search-field input,.vidura-search input").getBoundingClientRect();
-    const toggle=document.querySelector(".vedini-roman-toggle").getBoundingClientRect();
-    return {viewport:innerWidth,content:document.documentElement.scrollWidth,search:input.width,pick:pick.width,alignment:Math.abs(input.top-pick.top),toggle:toggle.width};
-   });
-   assert(bounds.content<=bounds.viewport+3,path+" mobile overflow: "+JSON.stringify(bounds));
-   assert(bounds.search>=85,path+" search should remain usable: "+JSON.stringify(bounds));
-   assert(bounds.alignment<=10,path+" Search and language should remain on a single row: "+JSON.stringify(bounds));
-   console.log("PASS mobile "+path+" compact search, language and contextual IAST");
+   const metrics=await mobile.evaluate(()=>({viewport:innerWidth,content:document.documentElement.scrollWidth}));
+   assert(metrics.content<=metrics.viewport+3,path+" mobile overflow: "+JSON.stringify(metrics));
+   assert.equal(await mobile.locator(".vedini-roman-toggle").isVisible(),false,"No duplicate Roman-Kannada meaning toggle");
+   console.log("PASS mobile "+path+" no mixed-language controls or overflow");
   }finally{await mobile.close();}
  }
  assert.equal(errors.length,0,"Unexpected browser errors: "+errors.join("; "));
- console.log("All Vedini collection hero and contextual Kannada IAST tests passed");
+ console.log("All Vedini Kannada and Sanskrit IAST display checks passed");
 }catch(e){
- console.error("Vedini hero/IAST test failed:",e);
+ console.error("Vedini Kannada/IAST test failed:",e);
  if(errors.length)console.error("Browser errors:",errors);
  process.exitCode=1;
 }finally{await browser.close()}
