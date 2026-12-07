@@ -1075,3 +1075,10 @@ body .vidura-page .vidura-study-card.chanting-reading-active .vidura-script-pane
  border-radius:5px!important;
  padding:4px 8px!important;
 }
+
+
+/* Shared legibility floor for expanded Viduranīti phrase summaries. */
+body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
+ font-size:17px!important;
+ line-height:1.55!important;
+}
