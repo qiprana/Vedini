@@ -1372,11 +1372,18 @@ function mainVerseMeaning(v){
  return combinedVerseMeaning(summary,info,false,v.verse_number,!!String(summary||"").trim());
 }
 function verseLine(s){
- const value=String(s??"").trim().replace(/॥\s*([0-9]+)\.\.\s*$/u,"॥ $1 ॥");
- // Keep the last word and its danda/verse number in the same typographic unit.
- const m=value.match(/^(.*?)(\S+)\s+(॥(?:\s*[0-9०-९೦-೯]+\s*॥)?|।)$/u);
- const display=m?highlighted(m[1])+"<span class='verse-ending'>"+highlighted(m[2])+"&nbsp;"+esc(m[3].replace(/\s+/g,"\u00a0"))+"</span>":highlighted(value);
- return "<div class='verse-line'><span class='line-content'>"+display+"</span></div>";
+ const value=String(s??"").trim().replace(/॥\\s*([0-9]+)\\.\\.\\s*$/u,"॥ $1 ॥");
+ // Keep the final Sanskrit segment together with its danda and verse number.
+ // A hyphenated compound may wrap at its earlier hyphens, never before । or ॥.
+ const match=value.match(/\\s*(।|॥(?:\\s*[0-9०-९೦-೯]+\\s*॥)?)\\s*$/u);
+ if(!match)return "<div class='verse-line'><span class='line-content'>"+highlighted(value)+"</span></div>";
+ const body=value.slice(0,match.index).trimEnd();
+ const hyphen=Math.max(body.lastIndexOf("-"),body.lastIndexOf("‐"),body.lastIndexOf("‑"));
+ const whitespace=body.search(/\\s+\\S+$/u);
+ const cut=hyphen>=0?hyphen+1:whitespace>=0?whitespace+1:0;
+ const prefix=body.slice(0,cut),last=body.slice(cut);
+ const end="<span class='verse-ending'>"+highlighted(last)+"&nbsp;"+esc(match[1].replace(/\\s+/g,"\\u00a0"))+"</span>";
+ return "<div class='verse-line'><span class='line-content'>"+highlighted(prefix)+end+"</span></div>";
 }
 function fitVerseLines(){
  document.querySelectorAll(".reader-page .verse-line").forEach(line=>{
