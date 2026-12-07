@@ -2480,3 +2480,48 @@ header p{color:#845c4b;font-size:18px}
  .reader-page .verse-names-panel .name-section .name-study-list .name-roman{font-size:18px!important}
  .reader-page .verse-names-panel .name-section .name-study-list .name-summary-grid>.name-essence{font-size:17px!important}
 }
+
+
+/* Strong single-column Divine Names correction.
+   Flex stacking deliberately bypasses older grid-column placement rules. */
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid{
+ display:flex!important;
+ flex-direction:column!important;
+ flex-wrap:nowrap!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
+ gap:7px!important;
+ grid-template-columns:none!important;
+ width:100%!important;
+ max-width:100%!important;
+}
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-identity-inline{
+ display:grid!important;
+ grid-template-columns:28px minmax(0,1fr)!important;
+ grid-template-rows:auto auto!important;
+ width:100%!important;
+ flex:none!important;
+ min-width:0!important;
+}
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-essence,
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-inline-wisdom-slot{
+ display:block!important;
+ flex:none!important;
+ align-self:stretch!important;
+ width:auto!important;
+ min-width:0!important;
+ margin-left:37px!important;
+ grid-column:auto!important;
+ grid-row:auto!important;
+}
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-identity-inline .name-written,
+.reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-identity-inline .name-roman{
+ width:100%!important;
+ max-width:100%!important;
+ overflow-wrap:normal!important;
+ word-break:normal!important;
+}
+@media(max-width:600px){
+ .reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-essence,
+ .reader-page .verse-names-panel .name-section:not(.dhyana-phrase-section) .name-study-list .compact-name-row summary .name-summary-grid>.name-inline-wisdom-slot{margin-left:24px!important}
+}
