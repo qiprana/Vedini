@@ -225,18 +225,22 @@ assert "vedini-reader-layout.css" in (ROOT/"lalita/names.html").read_text(encodi
 significance = json.loads((ROOT/"data/lalita/significance-rewrites.json").read_text(encoding="utf-8"))
 assert len(significance["names"]) == 1000
 assert significance["simplification_review"]["completed_name_range"] == [1,10]
+assert significance["simplification_review"]["language"] == "kn"
 for name in significance["names"][:10]:
- assert name["review_status"] == "simplified_editorial_draft"
- for lang in ("en","kn"):
-  assert name["short"][lang] and name["significance"][lang]
-  assert len(name["significance"][lang]) <= 350, "Name %s %s significance is too complex" % (name["number"],lang)
+ assert name["kannada_review_status"] == "simplified_editorial_draft"
+ assert name["short"]["kn"] and name["significance"]["kn"]
+ assert len(name["significance"]["kn"]) <= 350, "Name %s Kannada significance is too complex" % (name["number"])
+# Guard against inadvertently shortening the English text again.
+original_six_en = "Her radiance is that of a thousand suns rising together, a glow of dawn-red rather than harsh noon."
+assert significance["names"][5]["significance"]["en"].startswith(original_six_en)
+assert significance["names"][5]["short"]["en"] == "Warmth of a Thousand Dawns"
 six = significance["names"][5]
 assert six["number"]==6
 assert "ಬಿರುಬಿಸಿಲ" not in six["significance"]["kn"]
 assert "ಧ್ಯಾನಕ್ಕೆ ಕುಳಿತಾಗ" not in six["significance"]["kn"]
 assert "ಸಾವಿರ ಸೂರ್ಯರಿಗೆ" in six["significance"]["kn"]
 assert six["source_context"][0]["url"].startswith("https://manblunder.com/")
-print("PASS first ten Lalitā meanings simplified with explicit editorial/source status")
+print("PASS first ten Kannada-only Lalitā revisions; English Name 6 wording restored")
 
-assert "significance-rewrites.json?v=20261206-simple-significance-v1" in (ROOT/"app.js").read_text(encoding="utf-8"), "Load updated editorial content after revisions"
-assert "app.js?v=20261206-simple-significance-v1" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"
+assert "significance-rewrites.json?v=20261206-kannada-only-v2" in (ROOT/"app.js").read_text(encoding="utf-8"), "Load updated editorial content after revisions"
+assert "app.js?v=20261206-kannada-only-v2" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"

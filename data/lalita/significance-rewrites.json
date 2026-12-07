@@ -1,79 +1,78 @@
 {
   "collection": "lalita-sahasranama",
   "type": "name_significance_rewrites",
-  "editorial_note": "Original editorial interpretations, not verbatim translations of traditional commentaries. Names 1–10 use short, accessible English/Kannada explanations as a review sample. Literal name meanings are separated from optional symbolism. Remaining names have not yet received this simplification review.",
+  "editorial_note": "Original English editorial interpretations remain unchanged. Names 1–10 have simpler Kannada wording as an editorial draft; English short labels and explanations are preserved verbatim. Literal name meanings remain separate from optional symbolic interpretations. Kannada versions for names 11–1000 have not yet been simplified.",
   "names": [
     {
       "number": 1,
       "short": {
-        "en": "The Mother of All",
+        "en": "Unfailing Motherly Care",
         "kn": "ಎಲ್ಲರ ತಾಯಿ"
       },
       "significance": {
-        "en": "Lalitā is praised as the Mother of all beings. This name reminds us of her care and compassion.",
+        "en": "Śrī Mātā, the auspicious Mother, is the first name of the hymn and the ground of all the rest. The universe arises from Her, is held by Her, and returns to Her, and Her care reaches beyond a single lifetime. Begin here when the heart feels small or alone: approach Her not as a distant power but as a Mother who already knows you and waits with patience.",
         "kn": "ಲಲಿತೆಯನ್ನು ಎಲ್ಲ ಜೀವಿಗಳ ತಾಯಿಯಾಗಿ ಸ್ತುತಿಸಲಾಗಿದೆ. ಈ ನಾಮವು ಅವಳ ಕರುಣೆ ಮತ್ತು ಪ್ರೀತಿಯನ್ನು ನೆನಪಿಸುತ್ತದೆ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 2,
       "short": {
-        "en": "The Supreme Queen",
+        "en": "Order That Sustains All",
         "kn": "ಪರಮ ಮಹಾರಾಣಿ"
       },
       "significance": {
-        "en": "Lalitā is praised as the great Queen of the universe. This name expresses her greatness and authority.",
+        "en": "As Śrī Mahārājñī, the great Empress, the Mother who brings the worlds forth also keeps them in order. Her rule is not worldly rank but the quiet authority by which seasons turn, stars hold their course and every life is upheld. On days that feel scattered, it can steady the mind to remember that nothing, including oneself, lies outside Her care.",
         "kn": "ಲಲಿತೆಯನ್ನು ಜಗತ್ತಿನ ಮಹಾರಾಣಿಯಾಗಿ ಸ್ತುತಿಸಲಾಗಿದೆ. ಈ ನಾಮವು ಅವಳ ಮಹಿಮೆ ಮತ್ತು ಅಧಿಕಾರವನ್ನು ಸೂಚಿಸುತ್ತದೆ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 3,
       "short": {
-        "en": "The Glorious Throne",
+        "en": "Seat of Steady Sovereignty",
         "kn": "ವೈಭವದ ಸಿಂಹಾಸನ"
       },
       "significance": {
-        "en": "The Goddess is seated on a glorious throne. The throne symbolizes her position as the supreme ruler.",
+        "en": "Lalitā is seated upon the glorious lion-throne, sovereign over all that is created, sustained and gathered back. The commentary sees in this throne Her power to receive the worlds into Herself, an ending that is homecoming rather than loss. When something in life draws to a close, this image offers a softer view: what ends is not discarded but returns to the Mother's lap.",
         "kn": "ದೇವಿಯು ವೈಭವಯುತ ಸಿಂಹಾಸನದಲ್ಲಿ ಕುಳಿತಿದ್ದಾಳೆ. ಈ ಸಿಂಹಾಸನವು ಅವಳ ಪರಮ ಅಧಿಕಾರದ ಸಂಕೇತವಾಗಿದೆ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 4,
       "short": {
-        "en": "The Fire of Consciousness",
+        "en": "Light of Inner Knowing",
         "kn": "ಚೈತನ್ಯದ ಅಗ್ನಿ"
       },
       "significance": {
-        "en": "Lalitā is described as appearing from the fire of consciousness. This refers to spiritual awareness, not an ordinary physical fire.",
+        "en": "She rises from the fire-altar of consciousness, the cidagni-kuṇḍa, not through any ordinary birth. That fire is the inward light of knowing, which burns away ignorance and reveals what was always present. In quiet moments, turn attention toward the simple fact of awareness itself; the Mother is said to emerge from exactly there, in the heart of the one who looks.",
         "kn": "ಲಲಿತೆಯು ಚೈತನ್ಯದ ಅಗ್ನಿಯಿಂದ ಪ್ರಕಟವಾದವಳೆಂದು ಈ ನಾಮ ಹೇಳುತ್ತದೆ. ಇದು ಸಾಮಾನ್ಯ ಬೆಂಕಿಯಲ್ಲ; ಅರಿವಿನ ಸಂಕೇತ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 5,
       "short": {
-        "en": "Ready to Help the Gods",
+        "en": "Help That Arrives in Time",
         "kn": "ದೇವತೆಗಳಿಗೆ ನೆರವಾಗುವವಳು"
       },
       "significance": {
-        "en": "The Goddess appears to fulfill the work of the gods. This name describes her readiness to help and protect.",
+        "en": "When the gods were hard pressed, the Mother arose, ready to accomplish their purpose. Read inwardly, the gods are our better powers, and Her coming is the moment knowledge is upheld and confusion gives way. If you are struggling to do something good, take heart from this name: help tends to gather around a sincere aim, and you need not carry it alone.",
         "kn": "ದೇವತೆಗಳ ಕಾರ್ಯವನ್ನು ನೆರವೇರಿಸಲು ದೇವಿಯು ಪ್ರಕಟವಾಗುತ್ತಾಳೆ. ಈ ನಾಮವು ಅವಳ ರಕ್ಷಣೆಯ ಶಕ್ತಿಯನ್ನು ಸೂಚಿಸುತ್ತದೆ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 6,
       "short": {
-        "en": "Light of a Thousand Suns",
+        "en": "Warmth of a Thousand Dawns",
         "kn": "ಸಾವಿರ ಸೂರ್ಯರ ಕಾಂತಿ"
       },
       "significance": {
-        "en": "Her radiance is compared to a thousand rising suns. Her light can also be understood as a symbol of knowledge and awareness.",
+        "en": "Her radiance is that of a thousand suns rising together, a glow of dawn-red rather than harsh noon. The colour of sunrise makes the boundless Mother approachable, and the commentary links it with Her affectionate care for devotees. Try picturing that soft early light when you sit to meditate, and let it warm whatever feels cold or tired inside you.",
         "kn": "ದೇವಿಯ ಕಾಂತಿಯನ್ನು ಒಂದೇ ಸಮಯದಲ್ಲಿ ಉದಯಿಸುವ ಸಾವಿರ ಸೂರ್ಯರಿಗೆ ಹೋಲಿಸಲಾಗಿದೆ. ಈ ಬೆಳಕನ್ನು ಜ್ಞಾನ ಮತ್ತು ಚೈತನ್ಯದ ಸಂಕೇತವಾಗಿಯೂ ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದು."
       },
-      "review_status": "simplified_editorial_draft",
       "source_context": [
         {
           "url": "https://manblunder.com/articlesview/lalitha-sahasranamam-6-11",
@@ -83,55 +82,56 @@
           "url": "https://shlokam.org/shloka/lalitha-sahasranamam.htm",
           "note": "Sanskrit reading and literal name meaning cross-check"
         }
-      ]
+      ],
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 7,
       "short": {
-        "en": "The Four Arms",
+        "en": "Powers Held in Harmony",
         "kn": "ನಾಲ್ಕು ಭುಜಗಳು"
       },
       "significance": {
-        "en": "The Goddess is described with four arms. The noose, goad, bow and arrows held in her hands symbolize different powers.",
+        "en": "The Goddess appears with four arms, each holding an emblem that the next names will unfold: noose, goad, bow and arrows. Together they show a power that works in many directions at once, through attendant goddesses, yet flows from a single will. It is a quiet model for a full life, where many tasks can be held without losing the one centre they serve.",
         "kn": "ದೇವಿಗೆ ನಾಲ್ಕು ಭುಜಗಳಿವೆ. ಅವಳ ಕೈಗಳಲ್ಲಿರುವ ಪಾಶ, ಅಂಕುಶ, ಬಿಲ್ಲು ಮತ್ತು ಬಾಣಗಳು ಅವಳ ವಿವಿಧ ಶಕ್ತಿಗಳನ್ನು ಸೂಚಿಸುತ್ತವೆ."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 8,
       "short": {
-        "en": "The Noose of Attachment",
+        "en": "Attachment Turned to Love",
         "kn": "ಆಸಕ್ತಿಯ ಪಾಶ"
       },
       "significance": {
-        "en": "The noose represents rāga, or love and attachment. Love can connect us, while excessive attachment can bind us.",
+        "en": "In one hand She holds a noose whose very form is rāga, attachment and love. It belongs to Her power of will, and rather than leaving us bound by our desires, She draws them gently toward Herself. Notice where your heart clings most tightly; the same pull, offered to Her, can become the thread that leads you home.",
         "kn": "ಪಾಶವು ರಾಗವನ್ನು, ಅಂದರೆ ಪ್ರೀತಿ ಮತ್ತು ಆಸಕ್ತಿಯನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಪ್ರೀತಿ ಸಂಬಂಧವನ್ನು ಬೆಳೆಸುತ್ತದೆ; ಅತಿಯಾದ ಆಸಕ್ತಿ ಬಂಧನವಾಗಬಹುದು."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 9,
       "short": {
-        "en": "The Goad of Anger",
+        "en": "Anger Guided Toward Clarity",
         "kn": "ಕ್ರೋಧದ ಅಂಕುಶ"
       },
       "significance": {
-        "en": "The goad is associated with anger. It can also be understood as the power to guide strong emotions in the right direction.",
+        "en": "Her goad shines brightly, and its form is krodha, anger. The fierceness is not turned against the devotee; it reins in our own hostility and opens the way to understanding, as an elephant is guided by a light touch. When irritation flares, picture that shining goad and let the heat become alertness instead of harm.",
         "kn": "ಅಂಕುಶವು ಕ್ರೋಧದ ರೂಪದಲ್ಲಿದೆ. ತೀವ್ರ ಭಾವನೆಗಳನ್ನು ನಿಯಂತ್ರಿಸಿ ಸರಿಯಾದ ದಾರಿಗೆ ತರುವ ಶಕ್ತಿಯ ಸಂಕೇತವಾಗಿಯೂ ಇದನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಬಹುದು."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 10,
       "short": {
-        "en": "The Mind as a Bow",
+        "en": "Sweetness of a Settled Mind",
         "kn": "ಮನಸ್ಸೆಂಬ ಬಿಲ್ಲು"
       },
       "significance": {
-        "en": "The sugarcane bow represents the mind. A steady mind can be directed toward a meaningful purpose.",
+        "en": "The Mother's bow is made of sugarcane, and that bow is the mind itself. Held in Her hand, the restless mind becomes an instrument, and when it is mastered, its sweetness flows like juice pressed from the cane, a taste of Brahman. Rather than fighting your thoughts, imagine offering them into Her hands to be strung and steadied.",
         "kn": "ಕಬ್ಬಿನ ಬಿಲ್ಲು ಮನಸ್ಸನ್ನು ಸೂಚಿಸುತ್ತದೆ. ಸ್ಥಿರವಾದ ಮನಸ್ಸನ್ನು ಒಳ್ಳೆಯ ಉದ್ದೇಶದ ಕಡೆಗೆ ಕೇಂದ್ರೀಕರಿಸಬಹುದು."
       },
-      "review_status": "simplified_editorial_draft"
+      "kannada_review_status": "simplified_editorial_draft"
     },
     {
       "number": 11,
@@ -11025,7 +11025,8 @@
     }
   ],
   "simplification_review": {
-    "status": "sample_first_10",
+    "status": "kannada_sample_first_10",
+    "language": "kn",
     "completed_name_range": [
       1,
       10
@@ -11034,7 +11035,7 @@
       11,
       1000
     ],
-    "standard": "Plain Kannada and English, usually one or two sentences; distinguish literal meaning from symbolism; avoid invented commentary attributions and meditation instructions.",
-    "review_type": "editorial_draft_requires_human_review"
+    "standard": "Simplify Kannada only. Keep original English wording and labels unchanged. Use clear Kannada, usually one or two sentences, while distinguishing literal meaning from optional symbolism.",
+    "review_type": "kannada_editorial_draft_requires_human_review"
   }
 }
