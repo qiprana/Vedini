@@ -1082,3 +1082,9 @@ body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summar
  font-size:17px!important;
  line-height:1.55!important;
 }
+
+
+/* Override the more specific historical 15px Viduranīti reading rule. */
+body main.page.vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summary-grid > .name-essence{
+ font:500 18px/1.55 Georgia,"Times New Roman",serif!important;
+}
