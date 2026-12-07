@@ -1019,6 +1019,7 @@ function initNameAudio(){
     nameAudioPlayer=document.createElement("audio");
     nameAudioPlayer.preload="none";
     installAudioFocus(nameAudioPlayer);
+    nameAudioPlayer.addEventListener("play",syncIndividualNameHighlight);
     nameAudioPlayer.addEventListener("ended",()=>{
      if(!nameAudioActiveButton)return;
      if(nameAudioIndex+1<nameAudioQueue.length){
