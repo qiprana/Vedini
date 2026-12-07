@@ -131,6 +131,15 @@ async function checkReaderLayoutAndSpeed(page,path){
   kannada.menuBottom<=kannada.searchTop+4&&
   kannada.scrollWidth<=kannada.viewport+4,
   path+" Kannada/IAST must not overlap Search or tabs: "+JSON.stringify(kannada));
+ const scriptBounds=await page.evaluate(()=>{
+   const toolbar=document.querySelector(".lalita-reader-toolbar,.vidura-reader-toolbar");
+   const control=toolbar.querySelector(".vedini-reading-controls");
+   const outer=toolbar.getBoundingClientRect(),c=control.getBoundingClientRect();
+   return {right:outer.right,controlRight:c.right,children:[...control.querySelectorAll("select,button:not([hidden])")].map(x=>x.getBoundingClientRect().right)};
+ });
+ assert(scriptBounds.controlRight<=scriptBounds.right+3&&
+   scriptBounds.children.every(x=>x<=scriptBounds.right+3),
+   path+" language and IAST controls must fit inside the menu: "+JSON.stringify(scriptBounds));
  await language.selectOption("dev");
  if(path.includes("lalita")){
   const name=page.locator(".name-section .name-summary-grid").first();
@@ -142,6 +151,15 @@ async function checkReaderLayoutAndSpeed(page,path){
   }));
   assert(textMetrics.original>=18&&textMetrics.roman>=15&&textMetrics.meaning>=15,
    path+" Lalita name scripts and meanings must be legible: "+JSON.stringify(textMetrics));
+  const meta=await name.evaluate(el=>{
+    const slot=el.querySelector(".name-inline-wisdom-slot");
+    const title=slot?.querySelector(".name-meta-label");
+    const left=el.getBoundingClientRect(),r=slot?.getBoundingClientRect();
+    return {width:r?.width||0,available:left.width,title:title?.textContent,
+      significanceSize:slot?parseFloat(getComputedStyle(slot.querySelector(".name-inline-wisdom")).fontSize):0};
+  });
+  assert(meta.width>=meta.available*.7&&meta.title==="Significance"&&meta.significanceSize>=15,
+    path+" significance needs a readable labelled full-width row: "+JSON.stringify(meta));
   const details=page.locator(".name-section .name-details.compact-name-row").first();
   if(await details.getAttribute("open")===null)await details.locator(":scope > summary").click();
   const word=details.locator(".word-grid.glossary .glossary-row").first();
@@ -153,6 +171,26 @@ async function checkReaderLayoutAndSpeed(page,path){
   }));
   assert(fonts.devanagari>=18&&fonts.iast>=15&&fonts.translation>=15,
    path+" word-by-word text must not be tiny or faded: "+JSON.stringify(fonts));
+
+  if(!path.includes("mobile")){
+    await page.locator("#verse-selector").selectOption("s-80");
+    await page.locator("#vedini-reading-language").selectOption("kn");
+    const verse80=await page.locator(".verse-reading-panel").evaluate(el=>{
+      const rect=el.getBoundingClientRect();
+      return {width:el.clientWidth,scroll:el.scrollWidth,
+        weight:Number(getComputedStyle(el.querySelector(".verse-script.kannada")).fontWeight),
+        lineMetrics:[...el.querySelectorAll(".verse-line")].map(x=>({
+          client:x.clientWidth,scroll:x.scrollWidth,
+          textRight:x.querySelector(".line-content")?.getBoundingClientRect().right,
+          maxRight:rect.right
+        }))};
+    });
+    assert(verse80.weight>=600&&verse80.scroll<=verse80.width+2&&
+      verse80.lineMetrics.every(x=>x.scroll<=x.client+2&&x.textRight<=x.maxRight+2),
+      path+" śloka 80 must be bold and wrap fully inside the panel: "+JSON.stringify(verse80));
+    await page.locator("#vedini-reading-language").selectOption("dev");
+    await page.locator("#verse-selector").selectOption("s-1");
+  }
   const panel=page.locator(".verse-reading-panel").first();
   const lines=await panel.evaluate(el=>{
    const l=[...el.querySelectorAll(".verse-script .verse-line")];
@@ -162,7 +200,7 @@ async function checkReaderLayoutAndSpeed(page,path){
     scriptWidths:l.map(x=>x.getBoundingClientRect().width),
     panelWidth:el.getBoundingClientRect().width};
   });
-  assert(lines.scriptCount>=2&&lines.scriptCount===lines.iastCount&&lines.scriptSize<=23,
+  assert(lines.scriptCount>=2&&lines.scriptCount===lines.iastCount&&lines.scriptSize>=22&&lines.scriptSize<=27,
    path+" verse and IAST halves should be paired at readable size: "+JSON.stringify(lines));
  }else{
   assert.equal(await page.locator("#vidura-shruti-enabled, script[src*='shruti.js']").count(),0,
@@ -206,7 +244,7 @@ async function checkReaderTypographyAndSources(page,path){
     romanSize:roman?parseFloat(getComputedStyle(roman).fontSize):0,
     rowGap:parseFloat(s.rowGap)};
   });
-  assert.equal(metrics.columns,metrics.paneWidth>380?2:1,
+  assert.equal(metrics.columns,metrics.paneWidth>430?2:1,
    path+" name/meaning should use compact two-column layout where possible: "+JSON.stringify(metrics));
   assert(metrics.iastY>=metrics.devanagariY&&metrics.romanSize>=13&&metrics.rowGap<=4,
    path+" IAST should be legible without excessive gaps: "+JSON.stringify(metrics));
@@ -492,6 +530,23 @@ async function checkSeparateLalitaViews(){
   assert(nameBar.tabsBottom<=nameBar.searchTop+4&&
    nameBar.searchRight<=nameBar.scriptLeft+4&&nameBar.scriptLeft<=nameBar.barRight,
    "Divine Names tab/Search/script controls must not overlap: "+JSON.stringify(nameBar));
+
+  await page.locator("#vedini-reading-language").selectOption("kn");
+  const namavali=await page.evaluate(()=>{
+    const script=document.querySelector(".namavali-dev[lang='kn']");
+    const meaning=document.querySelector(".name-ref-table td:nth-child(3)[lang='kn']");
+    const benefit=document.querySelector(".name-ref-table td.benefit");
+    const bar=document.querySelector(".namavali-main-content .lalita-reader-toolbar").getBoundingClientRect();
+    const pick=document.querySelector(".namavali-main-content .vedini-reading-controls").getBoundingClientRect();
+    return {scriptWeight:Number(getComputedStyle(script).fontWeight),
+      meaningWeight:Number(getComputedStyle(meaning).fontWeight),
+      benefitSize:parseFloat(getComputedStyle(benefit).fontSize),
+      pickerRight:pick.right,barRight:bar.right};
+  });
+  assert(namavali.scriptWeight>=600&&namavali.meaningWeight>=600&&
+    namavali.benefitSize<=17&&namavali.pickerRight<=namavali.barRight+3,
+    "Nāmāvalī Kannada boldness and balanced English benefit: "+JSON.stringify(namavali));
+  await page.locator("#vedini-reading-language").selectOption("dev");
   await checkReadingMenuStyle(page,"/lalita/names.html");
   assert(errors.length===0,"Lalita separate-page navigation errors: "+errors.join("; "));
   console.log("PASS original standalone Divine Names page, 1000-name content and Full Chanting link");
