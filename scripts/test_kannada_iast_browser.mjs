@@ -28,7 +28,7 @@ async function ready(page,path){
 async function lang(page,value){
  await page.locator("#vedini-reading-language").selectOption(value);
  assert.equal(await page.locator("#vedini-reading-language").inputValue(),value);
- assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),false,"Kannada meanings must stay in Kannada script");
+ assert.equal(await page.locator(".vedini-roman-toggle").isVisible(),value==="kn","Simple Roman Kannada option appears only in Kannada mode");
  const select=page.locator("#vedini-reading-language");
  assert.equal(await select.getAttribute("lang"),value==="kn"?"kn":"en",
    "Language dropdown should use the correct typeface");
@@ -149,6 +149,18 @@ try{
  const detail=page.locator(".reader-page .name-significance").first();
  await detail.locator(":scope > summary").click();
  assert(hasKannada(await detail.locator(".deeper-reading").textContent()),"Significance explanation stays Kannada");
+ const romanButton=page.locator(".vedini-roman-toggle");
+ await romanButton.click();
+ const romanMeaning=await name.locator(".name-essence").textContent();
+ assert(!hasKannada(romanMeaning),"Roman toggle renders meaning in English letters");
+ assert(!/[āīūṛṝḷēōṭḍṇṅñśṣṃḥ]/u.test(romanMeaning),"Roman mode must not show scholarly diacritics");
+ assert(!hasKannada(await word.textContent()),"Roman mode covers word-by-word explanations");
+ assert(!hasKannada(await detail.locator(".deeper-reading").textContent()),"Roman mode covers deeper explanations");
+ assert(hasKannada(await page.locator(".verse-script.kannada").textContent()),"Roman mode must preserve Kannada śloka");
+ assert(!hasKannada(await page.locator(".verse-iast").textContent()),"Sanskrit IAST remains independent");
+ await romanButton.click();
+ assert(hasKannada(await name.locator(".name-essence").textContent()),"Second tap restores original Kannada");
+
  const benefits=page.locator(".name-benefit-line[lang=en]");
  assert.equal(await benefits.count(),0,"English-only benefits must not appear within Kannada name cards");
  await page.locator("#verse-next").click();
@@ -200,7 +212,7 @@ try{
    await lang(mobile,"kn");
    const metrics=await mobile.evaluate(()=>({viewport:innerWidth,content:document.documentElement.scrollWidth}));
    assert(metrics.content<=metrics.viewport+3,path+" mobile overflow: "+JSON.stringify(metrics));
-   assert.equal(await mobile.locator(".vedini-roman-toggle").isVisible(),false,"No duplicate Roman-Kannada meaning toggle");
+   assert.equal(await mobile.locator(".vedini-roman-toggle").isVisible(),true,"One contextual Roman Kannada button on mobile");
    console.log("PASS mobile "+path+" no mixed-language controls or overflow");
   }finally{await mobile.close();}
  }
