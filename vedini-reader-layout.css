@@ -973,7 +973,7 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-rea
 
 /* Shared compact toolbar: reading tabs, search and language on one line
    when the CONTENT PANEL has sufficient space; smaller screens wrap. */
-@media(min-width:1200px){
+@media(min-width:1600px){
  body .reader-page .study-main-content>.lalita-reader-toolbar,
  body .vidura-page .vidura-study-main>.vidura-reader-toolbar{
   display:flex!important;
