@@ -716,7 +716,7 @@ body .vidura-page #vidura-part-picker .vidura-study-phrase .vidura-phrase-summar
    open, readable śloka on the left; framed list of names on the right.
    Scoped to the ordinary Lalitā study card, not Dhyāna or full chanting. */
 body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid{
- grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
+ grid-template-columns:minmax(0,42fr) minmax(0,58fr)!important;
  gap:clamp(14px,2vw,26px)!important;
  align-items:start!important;
 }
@@ -837,10 +837,10 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-rea
  min-height:0!important;
 }
 body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script{
- margin:3px 0 6px!important;
+ margin:2px 0 5px!important;
 }
 body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-line{
- margin:0 0 3px!important;
+ margin:0 0 2px!important;
 }
 body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .iast-heading{
  margin-top:12px!important;
@@ -872,3 +872,28 @@ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-inl
  font-weight:500!important;
 }
 /* The full meaning and reflection remain accessible in the existing disclosure below. */
+
+
+/* Wider Divine Names/word-study pane with a tighter śloka reading column. */
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script.devanagari,
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-script.kannada{
+ font-size:clamp(19px,1.5vw,22px)!important;
+ line-height:1.52!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-iast{
+ font-size:clamp(15px,1.16vw,17px)!important;
+ line-height:1.5!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-inline-meaning{
+ margin-top:12px!important;
+ padding-top:11px!important;
+}
+body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-reading-panel .verse-inline-meaning p{
+ font-size:16px!important;
+ line-height:1.55!important;
+}
+@media(max-width:800px){
+ body main.page.reader-page:not(.full-view) #reader .vedini-study-card .verse-content-grid{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
