@@ -21,7 +21,7 @@ async function checkLibraryMenu(page,path){
  const links=holder.locator(".vedini-library-menu a");
  assert.equal(await links.count(),3,path+" Library menu should contain exactly two available chants and Library");
  const destinations=await links.evaluateAll(items=>items.map(a=>new URL(a.href).pathname));
- assert(destinations[0].endsWith("/lalita/index.html"),path+" Lalita quick link");
+ assert(destinations[0].endsWith("/lalita/"),path+" Lalita should open the canonical reader directly");
  assert(destinations[1].endsWith("/vidura/index.html"),path+" Viduraniti quick link");
  assert(destinations[2].endsWith("/library.html"),path+" full Library link");
  const toggle=holder.locator(".vedini-library-toggle");
