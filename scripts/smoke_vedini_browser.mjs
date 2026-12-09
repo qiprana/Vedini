@@ -113,7 +113,7 @@ async function checkWideReaderToolbar(page,path){
  await page.setViewportSize({width:1280,height:800});
 }
 async function checkReaderLayoutAndSpeed(page,path){
-  // Lalitā shares the same bounded chanting speed and 0.75× default.
+  // Lalitā shares the same bounded chanting speed and 0.90× default.
   if(path.includes("lalita")){
    const speed=page.locator("#chant-speed");
    assert.equal(await speed.count(),1,"Lalita speed control must exist");
