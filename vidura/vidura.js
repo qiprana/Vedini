@@ -91,7 +91,7 @@ function clipPath(i){const v=verse();if(v?.isPrayer)return '../audio/vidura/cand
 function repeatCount(){return Math.max(1,Number(repeats.value)||1);}
 function applyChantSpeed(){
  const value=Number(speed.value);
- const rate=Number.isFinite(value)?Math.max(.90,Math.min(1.10,value)):1;
+ const rate=Number.isFinite(value)?Math.max(.50,Math.min(1.25,value)):.75;
  if('preservesPitch' in audio)audio.preservesPitch=true;
  if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
  audio.defaultPlaybackRate=rate;
@@ -304,7 +304,8 @@ if(autoNext)autoNext.addEventListener('change',()=>{rangeTo.disabled=!autoNext.c
 syncModeButtons();
 repeats.addEventListener('change',()=>{stateLabel.textContent='Repeat '+repeatCount()+'× · '+(modeSelect.value==='full'?'whole śloka':'each part');});
 // No synthesized accompaniment; recitation recordings only.
-speed.addEventListener('input',()=>{speedLabel.textContent=Number(speed.value).toFixed(2)+'×';});
+// Apply the selected speed immediately while audio is playing, not only on release.
+speed.addEventListener('input',applyChantSpeed);
 speed.addEventListener('change',applyChantSpeed);
 applyChantSpeed();
 search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();if(q){const hit=state.verses.find(v=>[v.theme,...Object.values(v.reading).flat(),...Object.values(v.meaning),...Object.values(v.deeper_meaning),...v.word_by_word.flatMap(w=>Object.values(w)),...v.practice.flatMap(p=>Object.values(p))].join(' ').toLocaleLowerCase().includes(q));if(hit&&String(hit.verse_number)!==verseSelect.value){stopAudio();verseSelect.value=String(hit.verse_number);render();selectRecording();return;}}render();});
