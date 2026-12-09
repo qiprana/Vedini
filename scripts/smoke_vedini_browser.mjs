@@ -118,9 +118,9 @@ async function checkReaderLayoutAndSpeed(page,path){
    const speed=page.locator("#chant-speed");
    assert.equal(await speed.count(),1,"Lalita speed control must exist");
    const meta=await speed.evaluate(el=>({min:el.min,max:el.max,step:el.step,value:el.value}));
-   assert.deepEqual(meta,{min:"0.50",max:"1.25",step:"0.05",value:"0.75"},
+   assert.deepEqual(meta,{min:"0.90",max:"1.10",step:"0.05",value:"0.90"},
     "Lalita speed range and default should match Viduraniti");
-   assert.equal(await page.locator("#chant-speed-value").textContent(),"0.75×");
+   assert.equal(await page.locator("#chant-speed-value").textContent(),"0.90×");
   }
  await page.waitForFunction(()=>document.querySelector("#vedini-reading-language"),{timeout:15000});
  const metrics=await page.evaluate(()=>{
@@ -255,23 +255,23 @@ async function checkReaderLayoutAndSpeed(page,path){
   const speed=details.locator("#vidura-speed");
   assert.equal(await speed.count(),1,path+" speed only in More settings");
   if(!(await details.getAttribute("open")))await details.locator("summary").first().click();
-  assert(Math.abs(Number(await speed.inputValue())-.75)<.001,path+" Viduraniti defaults to 0.75×");
+  assert(Math.abs(Number(await speed.inputValue())-.90)<.001,path+" Viduraniti defaults to 0.90×");
   const initialRate=await page.locator("#vidura-audio").evaluate(a=>a.playbackRate);
-  assert(Math.abs(initialRate-.75)<.001,path+" audio element must start at 0.75×");
+  assert(Math.abs(initialRate-.90)<.001,path+" audio element must start at 0.90×");
   await speed.evaluate(el=>{
-   el.value="0.60";
+   el.value="0.95";
    el.dispatchEvent(new Event("input",{bubbles:true}));
   });
   const liveRate=await page.locator("#vidura-audio").evaluate(a=>a.playbackRate);
-  assert(Math.abs(liveRate-.60)<.001,path+" moving the slider must immediately adjust audio speed");
+  assert(Math.abs(liveRate-.95)<.001,path+" moving the slider must immediately adjust audio speed");
   await speed.evaluate(el=>{
-   el.value="1.05";
+   el.value="1.10";
    el.dispatchEvent(new Event("input",{bubbles:true}));
   });
   const rate=await page.locator("#vidura-audio").evaluate(a=>({
    value:a.playbackRate,pitch:a.preservesPitch,webkit:'webkitPreservesPitch' in a?a.webkitPreservesPitch:true
   }));
-  assert(Math.abs(rate.value-1.05)<.001&&rate.pitch!==false&&rate.webkit!==false,
+  assert(Math.abs(rate.value-1.10)<.001&&rate.pitch!==false&&rate.webkit!==false,
    path+" pitch preservation should be enabled: "+JSON.stringify(rate));
   if(wasCollapsed)await page.locator("#vidura-dock-toggle").click();
  }
