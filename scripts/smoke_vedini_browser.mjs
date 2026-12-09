@@ -246,11 +246,18 @@ async function checkReaderLayoutAndSpeed(page,path){
   const speed=details.locator("#vidura-speed");
   assert.equal(await speed.count(),1,path+" speed only in More settings");
   if(!(await details.getAttribute("open")))await details.locator("summary").first().click();
-  assert(Math.abs(Number(await speed.inputValue())-1)<.001,path+" original recording defaults to 1×");
+  assert(Math.abs(Number(await speed.inputValue())-.75)<.001,path+" Viduraniti defaults to 0.75×");
+  const initialRate=await page.locator("#vidura-audio").evaluate(a=>a.playbackRate);
+  assert(Math.abs(initialRate-.75)<.001,path+" audio element must start at 0.75×");
+  await speed.evaluate(el=>{
+   el.value="0.60";
+   el.dispatchEvent(new Event("input",{bubbles:true}));
+  });
+  const liveRate=await page.locator("#vidura-audio").evaluate(a=>a.playbackRate);
+  assert(Math.abs(liveRate-.60)<.001,path+" moving the slider must immediately adjust audio speed");
   await speed.evaluate(el=>{
    el.value="1.05";
    el.dispatchEvent(new Event("input",{bubbles:true}));
-   el.dispatchEvent(new Event("change",{bubbles:true}));
   });
   const rate=await page.locator("#vidura-audio").evaluate(a=>({
    value:a.playbackRate,pitch:a.preservesPitch,webkit:'webkitPreservesPitch' in a?a.webkitPreservesPitch:true
