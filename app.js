@@ -1773,10 +1773,12 @@ function loadAudio(){
     ]);
    }
    const speed=setting(langText("Speed","ವೇಗ"),langText("Playback speed","ಪ್ಲೇಬ್ಯಾಕ್ ವೇಗ"),[
-    ["0.75","0.75×"],["0.9","0.9×"],["1","1×"],
-    ["1.1","1.1×"],["1.25","1.25×"],["1.5","1.5×"]
+    ["0.50","0.50×"],["0.55","0.55×"],["0.60","0.60×"],["0.65","0.65×"],
+    ["0.70","0.70×"],["0.75","0.75×"],["0.80","0.80×"],["0.85","0.85×"],
+    ["0.90","0.90×"],["0.95","0.95×"],["1.00","1.00×"],["1.05","1.05×"],
+    ["1.10","1.10×"],["1.15","1.15×"],["1.20","1.20×"],["1.25","1.25×"]
    ]);
-   speed.value="0.9";player.playbackRate=0.9;
+   speed.value="0.75";player.playbackRate=0.75;
    const repeat=setting(langText("Repeat","ಪುನರಾವರ್ತನೆ"),langText("Number of plays","ಪುನರಾವರ್ತನೆಗಳ ಸಂಖ್ಯೆ"),[
     ["1",langText("Once","ಒಮ್ಮೆ")],["2",langText("Twice","ಎರಡು ಬಾರಿ")],
     ["3",langText("3 times","ಮೂರು ಬಾರಿ")],
@@ -1874,9 +1876,9 @@ function loadAudio(){
   }catch(_){/* Keep the placeholder if the verse recording itself is unavailable. */}
  });
 }
-let chantSpeed=1.0;
+let chantSpeed=.75;
 function selectedChantSpeed(){return chantSpeed;}
-function setupChantSpeed(){const slider=$("#chant-speed"),output=$("#chant-speed-value");if(!slider||!output)return;const update=()=>{chantSpeed=Number(slider.value);output.textContent=chantSpeed.toFixed(2)+"×";output.value=output.textContent;if(nameAudioPlayer)nameAudioPlayer.playbackRate=chantSpeed;};slider.addEventListener("input",update);update();}
+function setupChantSpeed(){const slider=$("#chant-speed"),output=$("#chant-speed-value");if(!slider||!output)return;const update=()=>{chantSpeed=Math.max(.5,Math.min(1.25,Number(slider.value)||.75));output.textContent=chantSpeed.toFixed(2)+"×";output.value=output.textContent;if(nameAudioPlayer)nameAudioPlayer.playbackRate=chantSpeed;};slider.addEventListener("input",update);update();}
 const practice={active:false,paused:false,current:1,end:1,reps:1,played:0,token:0,dhyana:false,fullSequence:false};
 function syncLalitaReadingHighlight(){
  const playing=practice.active&&!practice.paused||guided.active&&!guided.paused;
