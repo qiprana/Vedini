@@ -242,4 +242,4 @@ assert six["source_context"][0]["url"].startswith("https://manblunder.com/")
 print("PASS first ten Kannada-only Lalitā revisions; English Name 6 wording restored")
 
 assert "significance-rewrites.json?v=20261206-kannada-only-v2" in (ROOT/"app.js").read_text(encoding="utf-8"), "Load updated editorial content after revisions"
-assert "app.js?v=20261206-continuous-names-v6" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"
+assert "app.js?v=20261208-lalita-speed075-v1" in (ROOT/"lalita/index.html").read_text(encoding="utf-8"), "Reader must refresh cached editorial script"
