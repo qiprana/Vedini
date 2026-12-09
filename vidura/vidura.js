@@ -91,7 +91,7 @@ function clipPath(i){const v=verse();if(v?.isPrayer)return '../audio/vidura/cand
 function repeatCount(){return Math.max(1,Number(repeats.value)||1);}
 function applyChantSpeed(){
  const value=Number(speed.value);
- const rate=Number.isFinite(value)?Math.max(.50,Math.min(1.25,value)):.75;
+ const rate=Number.isFinite(value)?Math.max(.90,Math.min(1.10,value)):.90;
  if('preservesPitch' in audio)audio.preservesPitch=true;
  if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true;
  audio.defaultPlaybackRate=rate;
