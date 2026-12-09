@@ -629,6 +629,33 @@ try{
    console.log("PASS desktop "+path+" sticky navigation");
   }finally{await page.close();}
  }
+ for(const width of [390,768,1280]){
+  const {page,errors}=await open("/",{width,height:844});
+  try{
+   const hero=page.locator(".home-hero");
+   const cards=page.locator(".home-launch-card");
+   assert.equal(await cards.count(),2,"Home should present both published collections first");
+   const geometry=await page.evaluate(()=>{
+    const hero=document.querySelector(".home-hero").getBoundingClientRect();
+    const cards=[...document.querySelectorAll(".home-launch-card")].map(e=>e.getBoundingClientRect());
+    return {heroHeight:hero.height,heroBottom:hero.bottom,firstCardTop:cards[0].top,
+     secondCardTop:cards[1].top,viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth};
+   });
+   assert(geometry.scrollWidth<=geometry.viewport+3,"Home mobile horizontal overflow: "+JSON.stringify(geometry));
+   assert(geometry.heroHeight<(width<=390?250:360),"Home hero should be compact: "+JSON.stringify(geometry));
+   assert(geometry.firstCardTop>=geometry.heroBottom-3,"Collection actions should immediately follow the hero");
+   assert(geometry.firstCardTop<(width<=390?550:480),"Quick launch cards should appear high on the page: "+JSON.stringify(geometry));
+   for(const suffix of ["lalita","vidura"]){
+    const card=page.locator(".home-launch-card").filter({has:page.locator('h3', {hasText:suffix==="lalita"?"Lalitā Sahasranāma":"Viduranītiḥ"})});
+    assert.equal(await card.locator('a.home-launch-audio').count(),1,"Listen entry is needed for "+suffix);
+    assert.equal(await card.locator('a.home-launch-learn').count(),1,"Learn entry is needed for "+suffix);
+    assert((await card.locator('a.home-launch-audio').getAttribute('href')).endsWith("?mode=full"),"Listen must open existing full chanting");
+    assert((await card.locator('a.home-launch-learn').getAttribute('href')).endsWith("?mode=study"),"Learn must open study mode");
+   }
+   assert.equal(errors.length,0,"Home console errors: "+errors.join("; "));
+   console.log("PASS home quick launch at "+width+"px");
+  }finally{await page.close();}
+ }
  await reader("/lalita/","data-chant-mode","lalita-auto-next","lalita-player-to","names");
  await reader("/vidura/","data-vidura-mode","vidura-auto-next","vidura-range-to","practice");
  await checkSeparateLalitaViews();
