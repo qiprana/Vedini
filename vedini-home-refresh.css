@@ -155,3 +155,95 @@ html{scroll-behavior:smooth}
 .vedini-home .library-view-all a{display:inline-flex;align-items:center;gap:9px;padding:9px 1px;color:#315b47;text-decoration:none;font:500 16px/1.4 Georgia,"Times New Roman",serif;border-bottom:1px solid #bc9b72}
 .vedini-home .library-view-all a:hover{border-bottom-color:#284b3b;color:#254936}
 @media(max-width:700px){.vedini-home .library-view-all{text-align:center}}
+
+
+/* Mobile-first quick launch: compact hero, collections before explanatory content.
+   Preserve Vedini's existing visual identity and keep listening/study paths distinct. */
+.vedini-home .home-hero.home-hero-compact{
+ min-height:0!important;margin:14px 0 0!important;
+ padding:clamp(25px,3.8vw,43px) clamp(18px,4vw,46px)!important;
+ border-radius:20px!important;text-align:left!important;
+ justify-content:flex-start!important;
+}
+.vedini-home .home-hero-compact .home-hero-inner{max-width:1050px;width:100%;margin:0}
+.vedini-home .home-hero-compact .hero-kicker{margin:0 0 8px;font-size:10px}
+.vedini-home .home-hero-compact h1{
+ font-size:clamp(29px,3.5vw,46px)!important;
+ line-height:1.2!important;letter-spacing:-.035em!important;
+}
+.vedini-home .home-hero-compact .hero-intro{
+ max-width:710px;margin:9px 0 0!important;
+ font:16px/1.55 Georgia,serif!important;
+}
+.vedini-home .home-launch{max-width:1150px;margin:24px auto 0}
+.vedini-home .home-launch-head{
+ display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;
+ margin:0 0 13px;
+}
+.vedini-home .home-launch-head .section-eyebrow{margin:0 0 3px}
+.vedini-home .home-launch-head h2{
+ margin:0;color:var(--home-forest);font:400 clamp(25px,2.7vw,34px)/1.2 Georgia,serif;
+}
+.vedini-home .home-all-link{color:var(--home-forest);font:600 13px/1.4 system-ui,sans-serif;text-decoration:none;padding:7px 0}
+.vedini-home .home-launch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vedini-home .home-launch-card{
+ min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+ padding:clamp(17px,2.4vw,26px);border:1px solid #d6e2d7;border-radius:17px;
+ background:linear-gradient(130deg,#f2f7ef,#fffdf8);box-shadow:0 4px 16px rgba(39,70,54,.035);
+}
+.vedini-home .home-launch-card:nth-child(2){background:linear-gradient(130deg,#fbf4ee,#fffdf8);border-color:#e4ddd4}
+.vedini-home .home-launch-info .collection-overline{margin:0;font-size:10px}
+.vedini-home .home-launch-info h3{margin:6px 0 0;font:500 clamp(23px,2.4vw,29px)/1.3 Georgia,serif;color:var(--home-forest)}
+.vedini-home .home-launch-script{margin:4px 0 0;font:18px/1.45 "Noto Serif Devanagari","Kohinoor Devanagari",serif;color:#587762}
+.vedini-home .home-launch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vedini-home .home-launch-actions a{
+ display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;
+ min-height:58px;padding:11px 13px;border:1px solid #b8d0ba;border-radius:12px;
+ color:#295440;text-decoration:none;background:#fffefa;
+ font:600 16px/1.25 system-ui,sans-serif;
+}
+.vedini-home .home-launch-actions a>span:first-child{
+ display:flex;align-items:center;justify-content:center;flex:0 0 25px;
+ font:19px/1 system-ui,sans-serif;
+}
+.vedini-home .home-launch-actions a span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.vedini-home .home-launch-actions strong{font-size:16px}
+.vedini-home .home-launch-actions small{font:500 11px/1.25 system-ui,sans-serif;color:#607b69}
+.vedini-home .home-launch-actions .home-launch-audio{background:var(--home-forest);color:white;border-color:var(--home-forest)}
+.vedini-home .home-launch-actions .home-launch-audio small{color:#e6f0e8}
+.vedini-home .home-launch-actions a:hover{box-shadow:0 2px 9px rgba(45,78,56,.11)}
+.vedini-home .home-listen-note{margin:10px 2px 0;color:#63746a;font:12px/1.55 system-ui,sans-serif}
+.vedini-home .experience{margin-top:28px;padding-bottom:23px}
+.vedini-home .experience-item h2{font-size:22px}
+.vedini-home .home-future-collections{margin-top:30px}
+.vedini-home .home-future-collections .upcoming{padding-top:0}
+@media(max-width:700px){
+ .vedini-home .vedini-site-header{gap:6px 12px!important;padding:10px 2px 7px!important}
+ .vedini-home .site-tabs{gap:17px!important}
+ .vedini-home .home-hero.home-hero-compact{
+  margin:9px 0 0!important;padding:18px 17px 19px!important;
+  border-radius:15px!important;
+ }
+ .vedini-home .home-hero-compact::after{inset:7px!important}
+ .vedini-home .home-hero-compact .hero-kicker{font-size:9px;margin-bottom:5px}
+ .vedini-home .home-hero-compact h1{font-size:clamp(26px,7.3vw,32px)!important;line-height:1.18!important}
+ .vedini-home .home-hero-compact .hero-intro{font-size:14px!important;line-height:1.5!important;margin-top:7px!important}
+ .vedini-home .home-launch{margin:17px auto 0}
+ .vedini-home .home-launch-head{margin-bottom:9px}
+ .vedini-home .home-launch-head h2{font-size:24px}
+ .vedini-home .home-launch-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .vedini-home .home-launch-card{gap:10px;padding:15px 15px 14px;border-radius:14px}
+ .vedini-home .home-launch-info h3{font-size:23px;margin-top:3px}
+ .vedini-home .home-launch-script{font-size:16px}
+ .vedini-home .home-launch-actions{gap:9px}
+ .vedini-home .home-launch-actions a{min-height:60px;padding:9px 11px;gap:7px}
+ .vedini-home .home-launch-actions strong{font-size:16px}
+ .vedini-home .home-launch-actions small{font-size:11px}
+ .vedini-home .experience{margin-top:23px}
+ .vedini-home .home-future-collections{margin-top:27px}
+}
+@media(max-width:350px){
+ .vedini-home .home-launch-actions a{padding:9px 7px;gap:4px}
+ .vedini-home .home-launch-actions a>span:first-child{flex-basis:20px}
+ .vedini-home .home-launch-actions strong{font-size:15px}
+}
