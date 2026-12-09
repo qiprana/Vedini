@@ -113,6 +113,15 @@ async function checkWideReaderToolbar(page,path){
  await page.setViewportSize({width:1280,height:800});
 }
 async function checkReaderLayoutAndSpeed(page,path){
+  // Lalitā shares the same bounded chanting speed and 0.75× default.
+  if(path.includes("lalita")){
+   const speed=page.locator("#chant-speed");
+   assert.equal(await speed.count(),1,"Lalita speed control must exist");
+   const meta=await speed.evaluate(el=>({min:el.min,max:el.max,step:el.step,value:el.value}));
+   assert.deepEqual(meta,{min:"0.50",max:"1.25",step:"0.05",value:"0.75"},
+    "Lalita speed range and default should match Viduraniti");
+   assert.equal(await page.locator("#chant-speed-value").textContent(),"0.75×");
+  }
  await page.waitForFunction(()=>document.querySelector("#vedini-reading-language"),{timeout:15000});
  const metrics=await page.evaluate(()=>{
   const vid=!!document.querySelector(".vidura-page");
