@@ -650,7 +650,8 @@ try{
   try{
    const hero=page.locator(".home-hero");
    const cards=page.locator(".home-launch-card");
-   assert.equal(await cards.count(),2,"Home should present both published collections first");
+   assert.equal(await cards.count(),3,"Home should present Lalitā, Viduranīti and Kagga");
+   assert.equal(await cards.locator('a[href="kagga/?mode=study"]').count(),1,"Kagga guide must be reachable from Home");
    const geometry=await page.evaluate(()=>{
     const hero=document.querySelector(".home-hero").getBoundingClientRect();
     const cards=[...document.querySelectorAll(".home-launch-card")].map(e=>e.getBoundingClientRect());
