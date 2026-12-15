@@ -5,6 +5,12 @@ try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:8765/kagga/?mode=study');
+ await page.locator('#themes a').click();
+ await page.locator('#original .verse-line').first().waitFor();
+ assert.equal(await page.locator('#original .verse-line').count(),4);
+ await page.locator('#roman').uncheck();
+ assert.equal(await page.locator('#transliteration').isVisible(),false);
+ await page.locator('#roman').check();
  await page.locator('#kagga-card').waitFor({state:'visible'});
  assert.match(await page.locator('#title').innerText(),/Kagga 001/);
  const dock=await page.locator('#practice-dock').boundingBox(),reader=await page.locator('.study-main-content').boundingBox(),left=await page.locator('.verse-reading-panel').boundingBox(),right=await page.locator('.verse-names-panel').boundingBox();
@@ -21,8 +27,8 @@ try{
  assert.equal(await page.locator('#practice-dock-toggle').getAttribute('aria-expanded'),'false');
  await page.locator('#verse-selector').selectOption('2');
  await page.waitForFunction(()=>document.getElementById('title').textContent.includes('002'));
- assert.equal(await page.locator('#simple-section').isVisible(),false);
- assert.equal(await page.locator('#words details').count(),0);
+ assert.equal(await page.locator('#simple-section').isVisible(),true);
+ assert.equal(await page.locator('#words details').count(),4);
  await page.locator('#search').fill('devotion');
  await page.waitForFunction(()=>document.getElementById('title').textContent.includes('001'));
  assert.equal(await page.locator('#verse-selector option').count(),1);

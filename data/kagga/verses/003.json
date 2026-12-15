@@ -4,18 +4,44 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "One Reality, Many Forms",
+    "kn": "ಒಂದು ತತ್ತ್ವ, ಹಲವು ರೂಪಗಳು"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ಇಹುದೋ ಇಲ್ಲವೋ ತಿಳಿಯಗೊಡದೊಂದು ವಸ್ತು ನಿಜ ।",
+      "ಮಹಿಮೆಯಿಂ ಜಗವಾಗಿ ಜೀವವೇಷದಲಿ ॥",
+      "ವಿಹರಿಪುದದೊಳ್ಳಿತೆಂಬುದು ನಿಸದವಾದೊಡಾ ।",
+      "ಗಹನ ತತ್ತ್ವಕೆ ಶರಣೊ – ಮಂಕುತಿಮ್ಮ ॥ 3 ॥"
+    ],
+    "roman": [
+      "ihudō illavō tiḷiyagoḍadoṃdu vastu nija ।",
+      "mahimeyiṃ jagavāgi jīvavēṣadali ॥",
+      "viharipudadoḷḷiteṃbudu nisadavādoḍā ।",
+      "gahana tattvake śaraṇo – maṃkutimma ॥ 3 ॥"
+    ]
   },
-  "wordByWord": [],
+  "wordByWord": [
+    {
+      "kn": "ಮಹಿಮೆಯಿಂ",
+      "en": "by its power",
+      "knMeaning": "ತನ್ನ ಶಕ್ತಿಯಿಂದ"
+    },
+    {
+      "kn": "ಜೀವವೇಷದಲಿ",
+      "en": "in living form",
+      "knMeaning": "ಜೀವಿಯ ರೂಪದಲ್ಲಿ"
+    },
+    {
+      "kn": "ಗಹನ",
+      "en": "profound",
+      "knMeaning": "ಆಳವಾದ"
+    }
+  ],
   "lineByLine": [],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "If a reality we cannot prove or disprove takes the form of the world and its living beings, bow to that profound mystery.",
+    "kn": "ಇದೆ ಎಂದೂ ಇಲ್ಲ ಎಂದೂ ಹೇಳಲಾಗದ ಒಂದು ತತ್ತ್ವವೇ ಜಗತ್ತಾಗಿ, ಜೀವಿಗಳಾಗಿ ಕಾಣುವುದಾದರೆ ಆ ಗಹನ ತತ್ತ್ವಕ್ಕೆ ಶರಣಾಗು."
   },
   "deeperMeaning": {
     "en": null,
@@ -36,8 +62,9 @@
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
+    "meaningVerified": false,
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   }
 }

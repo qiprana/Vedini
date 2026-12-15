@@ -16,37 +16,48 @@
       "ಭಕ್ತಿ",
       "ವಿನಯ",
       "ವಿಸ್ಮಯ"
-    ]
+    ],
+    "section": 1
   },
   {
     "number": 2,
     "file": "002.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "The Unseen Presence",
+    "status": "editorial-draft",
+    "titleKn": "ಕಾಣದ ಸಾನ್ನಿಧ್ಯ",
+    "section": 1
   },
   {
     "number": 3,
     "file": "003.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "One Reality, Many Forms",
+    "status": "editorial-draft",
+    "titleKn": "ಒಂದು ತತ್ತ್ವ, ಹಲವು ರೂಪಗಳು",
+    "section": 1
   },
   {
     "number": 4,
     "file": "004.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "What Can We Know?",
+    "status": "editorial-draft",
+    "titleKn": "ನಾವು ತಿಳಿಯಬಲ್ಲುದೇನು?",
+    "section": 1
   },
   {
     "number": 5,
     "file": "005.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "What Do We Mean by God?",
+    "status": "editorial-draft",
+    "titleKn": "ದೇವರೆಂದರೆ ಏನು?",
+    "section": 1
   },
   {
     "number": 6,
     "file": "006.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "The Riddle of Creation",
+    "status": "editorial-draft",
+    "titleKn": "ಸೃಷ್ಟಿಯ ಒಗಟು",
+    "section": 1
   },
   {
     "number": 7,

@@ -4,18 +4,44 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "What Do We Mean by God?",
+    "kn": "ದೇವರೆಂದರೆ ಏನು?"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ದೇವರೆಂಬುದದೇನು ಕಗ್ಗತ್ತಲೆಯ ಗವಿಯೆ? ।",
+      "ನಾವರಿಯಲಾರದೆಲ್ಲದರೊಟ್ಟು ಹೆಸರೆ? ॥",
+      "ಕಾವನೋರ್ವನಿರಲ್ಕೆ ಜಗದ ಕಥೆಯೇಕಿಂತು? ।",
+      "ಸಾವು ಹುಟ್ಟುಗಳೇನು? – ಮಂಕುತಿಮ್ಮ ॥ 5 ॥"
+    ],
+    "roman": [
+      "dēvareṃbudadēnu kaggattaleya gaviye? ।",
+      "nāvariyalāradelladaroṭṭu hesare? ॥",
+      "kāvanōrvaniralke jagada katheyēkiṃtu? ।",
+      "sāvu huṭṭugaḷēnu? – maṃkutimma ॥ 5 ॥"
+    ]
   },
-  "wordByWord": [],
+  "wordByWord": [
+    {
+      "kn": "ಕಗ್ಗತ್ತಲೆ",
+      "en": "pitch darkness",
+      "knMeaning": "ಗಾಢ ಕತ್ತಲೆ"
+    },
+    {
+      "kn": "ಗವಿ",
+      "en": "cave",
+      "knMeaning": "ಗುಹೆ"
+    },
+    {
+      "kn": "ಕಾವನೋರ್ವ",
+      "en": "one who protects",
+      "knMeaning": "ಕಾಯುವವನು"
+    }
+  ],
   "lineByLine": [],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "Is God a name for all we cannot understand? If someone watches over us, why does the world unfold this way? What are birth and death?",
+    "kn": "ನಮಗೆ ಅರ್ಥವಾಗದ ಎಲ್ಲದಕ್ಕೂ ದೇವರೆಂದು ಕರೆಯುತ್ತೇವೆಯೇ? ಕಾಯುವವನೊಬ್ಬನಿದ್ದರೆ ಜಗತ್ತು ಹೀಗೇಕಿದೆ? ಹುಟ್ಟು ಸಾವು ಎಂದರೇನು?"
   },
   "deeperMeaning": {
     "en": null,
@@ -36,8 +62,9 @@
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
+    "meaningVerified": false,
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   }
 }

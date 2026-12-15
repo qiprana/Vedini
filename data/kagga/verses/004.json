@@ -4,18 +4,44 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "What Can We Know?",
+    "kn": "ನಾವು ತಿಳಿಯಬಲ್ಲುದೇನು?"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ಏನು ಜೀವನದರ್ಥ? ಏನು ಪ್ರಪಂಚಾರ್ಥ? ।",
+      "ಏನು ಜೀವಪ್ರಪಂಚಗಳ ಸಂಬಂಧ? ॥",
+      "ಕಾಣದಿಲ್ಲಿರ್ಪುದೇನಾನುಮುಂಟೆ? ಅದೇನು? ।",
+      "ಜ್ಞಾನಪ್ರಮಾಣವೇಂ? – ಮಂಕುತಿಮ್ಮ ॥ 4 ॥"
+    ],
+    "roman": [
+      "ēnu jīvanadartha? ēnu prapaṃcārtha? ।",
+      "ēnu jīvaprapaṃcagaḷa saṃbaṃdha? ॥",
+      "kāṇadillirpudēnānumuṃṭe? adēnu? ।",
+      "jñānapramāṇavēṃ? – maṃkutimma ॥ 4 ॥"
+    ]
   },
-  "wordByWord": [],
+  "wordByWord": [
+    {
+      "kn": "ಪ್ರಪಂಚ",
+      "en": "world",
+      "knMeaning": "ಜಗತ್ತು"
+    },
+    {
+      "kn": "ಸಂಬಂಧ",
+      "en": "relationship",
+      "knMeaning": "ನಂಟು"
+    },
+    {
+      "kn": "ಪ್ರಮಾಣ",
+      "en": "basis for knowledge",
+      "knMeaning": "ತಿಳಿವಿಗೆ ಆಧಾರ"
+    }
+  ],
   "lineByLine": [],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "What does life mean? How are we related to the world? Is there something here we cannot see, and how could we know?",
+    "kn": "ಬಾಳಿನ ಅರ್ಥವೇನು? ನಮಗೂ ಜಗತ್ತಿಗೂ ಏನು ಸಂಬಂಧ? ಇಲ್ಲಿ ಕಣ್ಣಿಗೆ ಕಾಣದ್ದು ಏನಾದರೂ ಇದೆಯೇ? ಅದನ್ನು ತಿಳಿಯಲು ಆಧಾರವೇನು?"
   },
   "deeperMeaning": {
     "en": null,
@@ -36,8 +62,9 @@
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
+    "meaningVerified": false,
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   }
 }

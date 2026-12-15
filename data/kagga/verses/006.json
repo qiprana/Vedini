@@ -4,18 +4,44 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "The Riddle of Creation",
+    "kn": "ಸೃಷ್ಟಿಯ ಒಗಟು"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ಒಗಟೆಯೇನೀ ಸೃಷ್ಟಿ? ಬಾಳಿನರ್ಥವದೇನು? ।",
+      "ಬಗೆದು ಬಿಡಿಸುವರಾರು ಸೊಜಿಗವನಿದನು? ॥",
+      "ಜಗವ ನಿರವಿಸಿದ ಕೈಯೊಂದಾದೊಡೇಕಿಂತು ।",
+      "ಬಗೆಬಗೆಯ ಜೀವಗತಿ? – ಮಂಕುತಿಮ್ಮ ॥ 6 ॥"
+    ],
+    "roman": [
+      "ogaṭeyēnī sṛṣṭi? bāḷinarthavadēnu? ।",
+      "bagedu biḍisuvarāru sojigavanidanu? ॥",
+      "jagava niravisida kaiyoṃdādoḍēkiṃtu ।",
+      "bagebageya jīvagati? – maṃkutimma ॥ 6 ॥"
+    ]
   },
-  "wordByWord": [],
+  "wordByWord": [
+    {
+      "kn": "ಒಗಟು",
+      "en": "riddle",
+      "knMeaning": "ಬಿಡಿಸಬೇಕಾದ ಪ್ರಶ್ನೆ"
+    },
+    {
+      "kn": "ಸೊಜಿಗ",
+      "en": "wonder",
+      "knMeaning": "ಅಚ್ಚರಿ"
+    },
+    {
+      "kn": "ಜೀವಗತಿ",
+      "en": "course of a life",
+      "knMeaning": "ಬದುಕಿನ ಹಾದಿ"
+    }
+  ],
   "lineByLine": [],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "Who can unravel the mystery of life? If one hand arranged the world, why do lives take such different paths?",
+    "kn": "ಬಾಳಿನ ಈ ಒಗಟನ್ನು ಬಿಡಿಸುವವರು ಯಾರು? ಜಗತ್ತನ್ನು ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆದರೆ ಜೀವಿಗಳ ಬದುಕು ಇಷ್ಟು ಬೇರೆ ಬೇರೆ ಏಕೆ?"
   },
   "deeperMeaning": {
     "en": null,
@@ -36,8 +62,9 @@
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
+    "meaningVerified": false,
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   }
 }

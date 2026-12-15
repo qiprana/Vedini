@@ -4,18 +4,49 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "The Unseen Presence",
+    "kn": "ಕಾಣದ ಸಾನ್ನಿಧ್ಯ"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ಜೀವ ಜಡರೂಪ ಪ್ರಪಂಚವನದಾವುದೋ ।",
+      "ಆವರಿಸಿಕೊಂಡುಮೊಳನೆರೆದುಮಿಹುದಂತೆ ॥",
+      "ಭಾವಕೊಳಪಡದಂತೆ ಅಳತೆಗಳವಡದಂತೆ ।",
+      "ಆ ವಿಶೇಷಕೆ ನಮಿಸೊ – ಮಂಕುತಿಮ್ಮ ॥ 2 ॥"
+    ],
+    "roman": [
+      "jīva jaḍarūpa prapaṃcavanadāvudō ।",
+      "āvarisikoṃḍumoḷaneredumihudaṃte ॥",
+      "bhāvakoḷapaḍadaṃte aḷategaḷavaḍadaṃte ।",
+      "ā viśēṣake namiso – maṃkutimma ॥ 2 ॥"
+    ]
   },
-  "wordByWord": [],
+  "wordByWord": [
+    {
+      "kn": "ಜೀವ",
+      "en": "living being",
+      "knMeaning": "ಜೀವಿ"
+    },
+    {
+      "kn": "ಜಡ",
+      "en": "lifeless matter",
+      "knMeaning": "ಜೀವವಿಲ್ಲದ ವಸ್ತು"
+    },
+    {
+      "kn": "ಅಳತೆ",
+      "en": "measure",
+      "knMeaning": "ಮಾಪನ"
+    },
+    {
+      "kn": "ವಿಶೇಷ",
+      "en": "wonder",
+      "knMeaning": "ವಿಸ್ಮಯ"
+    }
+  ],
   "lineByLine": [],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "What could surround and fill both living things and lifeless matter, yet escape our thoughts and measurements? Bow to that wonder.",
+    "kn": "ಜೀವಿಗಳಲ್ಲೂ ಜಡವಸ್ತುಗಳಲ್ಲೂ ತುಂಬಿರುವುದು ಯಾವುದು? ಕಲ್ಪನೆಗೂ ಅಳತೆಗೂ ಸಿಗದ ಆ ವಿಸ್ಮಯಕ್ಕೆ ನಮಿಸು."
   },
   "deeperMeaning": {
     "en": null,
@@ -36,8 +67,9 @@
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
+    "meaningVerified": false,
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   }
 }

@@ -8,8 +8,18 @@
     "kn": "ಅಸ್ತಿತ್ವದ ನಿಗೂಢತೆಗೆ ನಮನ"
   },
   "text": {
-    "kn": null,
-    "roman": null
+    "kn": [
+      "ಶ್ರೀ ವಿಷ್ಣು ವಿಶ್ವಾದಿಮೂಲ ಮಾಯಾಲೋಲ ।",
+      "ದೇವ ಸರ್ವೇಶ ಪರಬ್ಬೊಮ್ಮನೆಂದು ಜನಂ ॥",
+      "ಆವುದನು ಕಾಣದೊಡಮಳ್ತಿಯಿಂ ನಂಬಿಹುದೊ ।",
+      "ಆ ವಿಚಿತ್ರಕೆ ನಮಿಸೊ – ಮಂಕುತಿಮ್ಮ ॥ 1 ॥"
+    ],
+    "roman": [
+      "śrī viṣṇu viśvādimūla māyālōla ।",
+      "dēva sarvēśa parabbommaneṃdu janaṃ ॥",
+      "āvudanu kāṇadoḍamaḷtiyiṃ naṃbihudo ।",
+      "ā vicitrake namiso – maṃkutimma ॥ 1 ॥"
+    ]
   },
   "wordByWord": [
     {
@@ -111,7 +121,7 @@
     "textVerified": false,
     "meaningVerified": false,
     "sourceConsulted": true,
-    "notes": "Independent editorial interpretation based on reference verse 1. Selected vocabulary only; not exhaustive. Original text and full transliteration withheld pending reuse authorization. Kannada linguistic review and user approval pending."
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
   },
   "subtheme": "Mystery and humility"
 }
