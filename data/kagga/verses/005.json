@@ -1,0 +1,43 @@
+{
+  "id": "kagga-005",
+  "number": 5,
+  "schemaVersion": 1,
+  "batch": 1,
+  "title": {
+    "en": null,
+    "kn": null
+  },
+  "text": {
+    "kn": null,
+    "roman": null
+  },
+  "wordByWord": [],
+  "lineByLine": [],
+  "simpleMeaning": {
+    "en": null,
+    "kn": null
+  },
+  "deeperMeaning": {
+    "en": null,
+    "kn": null
+  },
+  "takeaway": null,
+  "application": null,
+  "reflectionQuestions": [],
+  "theme": null,
+  "tags": [],
+  "related": [],
+  "sources": [
+    {
+      "url": "https://mankuthimmanakagga.org/en/kaggas/5",
+      "role": "reference",
+      "reuse": "unverified"
+    }
+  ],
+  "audio": null,
+  "review": {
+    "status": "source-pending",
+    "textVerified": false,
+    "meaningVerified": false
+  }
+}
