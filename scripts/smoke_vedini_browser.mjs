@@ -118,7 +118,7 @@ async function checkReaderLayoutAndSpeed(page,path){
    const speed=page.locator("#chant-speed");
    assert.equal(await speed.count(),1,"Lalita speed control must exist");
    const meta=await speed.evaluate(el=>({min:el.min,max:el.max,step:el.step,value:el.value}));
-   assert.deepEqual(meta,{min:"0.90",max:"1.10",step:"0.05",value:"1.00"},
+   assert.deepEqual({...meta,value:Number(meta.value)},{min:"0.90",max:"1.10",step:"0.05",value:1},
     "Lalita speed range and default should match Viduraniti");
    assert.equal(await page.locator("#chant-speed-value").textContent(),"1.00×");
   }
