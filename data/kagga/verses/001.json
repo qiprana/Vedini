@@ -4,40 +4,114 @@
   "schemaVersion": 1,
   "batch": 1,
   "title": {
-    "en": null,
-    "kn": null
+    "en": "Bowing to the Mystery of Existence",
+    "kn": "ಅಸ್ತಿತ್ವದ ನಿಗೂಢತೆಗೆ ನಮನ"
   },
   "text": {
     "kn": null,
     "roman": null
   },
-  "wordByWord": [],
-  "lineByLine": [],
+  "wordByWord": [
+    {
+      "kn": "ಮೂಲ",
+      "en": "Origin or foundation",
+      "knMeaning": "ಆದಿ ಕಾರಣ ಅಥವಾ ಆಧಾರ"
+    },
+    {
+      "kn": "ಮಾಯಾ",
+      "en": "The power of appearance or illusion; in this context, the mystery of manifestation",
+      "knMeaning": "ಜಗತ್ತು ಪ್ರಕಟವಾಗುವ ನಿಗೂಢ ಶಕ್ತಿ"
+    },
+    {
+      "kn": "ಸರ್ವೇಶ",
+      "en": "Lord of all",
+      "knMeaning": "ಎಲ್ಲಕ್ಕೂ ಒಡೆಯ"
+    },
+    {
+      "kn": "ಪರಬೊಮ್ಮ",
+      "en": "The supreme Brahman, in a Kannada form",
+      "knMeaning": "ಪರಬ್ರಹ್ಮ"
+    },
+    {
+      "kn": "ಅಳ್ತಿ",
+      "en": "Affection or earnest devotion",
+      "knMeaning": "ಪ್ರೀತಿ ಅಥವಾ ಭಕ್ತಿ"
+    },
+    {
+      "kn": "ವಿಚಿತ್ರ",
+      "en": "Something wondrous or mysterious",
+      "knMeaning": "ವಿಸ್ಮಯ ಹುಟ್ಟಿಸುವುದು"
+    },
+    {
+      "kn": "ನಮಿಸು",
+      "en": "Bow or offer reverence",
+      "knMeaning": "ಗೌರವದಿಂದ ತಲೆಬಾಗು"
+    }
+  ],
+  "lineByLine": [
+    {
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "The opening invokes the divine as the ground from which the cosmos arises.",
+      "knMeaning": "ಜಗತ್ತಿನ ಮೂಲವಾದ ದೈವತತ್ತ್ವವನ್ನು ನೆನೆಯುತ್ತದೆ."
+    },
+    {
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "Several sacred designations point toward an ultimate reality.",
+      "knMeaning": "ಪರಮತತ್ತ್ವವನ್ನು ಬೇರೆ ಬೇರೆ ಹೆಸರುಗಳಿಂದ ಕರೆಯಲಾಗುತ್ತದೆ."
+    },
+    {
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "Human trust in that reality can endure even without direct sight.",
+      "knMeaning": "ಕಣ್ಣಿಗೆ ಕಾಣದಿದ್ದರೂ ಮನುಷ್ಯರಲ್ಲಿ ಅದರ ಬಗ್ಗೆ ನಂಬಿಕೆ ಇರುತ್ತದೆ."
+    },
+    {
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "The poet invites reverence toward the mystery itself.",
+      "knMeaning": "ಆ ನಿಗೂಢತೆಯ ಮುಂದೆ ಗೌರವದಿಂದ ತಲೆಬಾಗಲು ಕವಿ ಸೂಚಿಸುತ್ತಾರೆ."
+    }
+  ],
   "simpleMeaning": {
-    "en": null,
-    "kn": null
+    "en": "People use different sacred names for the unseen source of existence. Though they cannot directly see it, they approach it with devotion. The opening Kagga invites us to honor that profound mystery.",
+    "kn": "ಜಗತ್ತಿನ ಮೂಲವಾದ, ಕಣ್ಣಿಗೆ ಕಾಣದ ಪರಮತತ್ತ್ವವನ್ನು ಜನರು ಹಲವು ಹೆಸರುಗಳಿಂದ ಕರೆಯುತ್ತಾರೆ. ಅದರಲ್ಲಿ ಪ್ರೀತಿ ಮತ್ತು ಭಕ್ತಿಯಿಂದ ನಂಬಿಕೆ ಇಡುತ್ತಾರೆ. ಆ ನಿಗೂಢತೆಯನ್ನು ಗೌರವಿಸುವಂತೆ ಈ ಕಗ್ಗ ಹೇಳುತ್ತದೆ."
   },
   "deeperMeaning": {
-    "en": null,
-    "kn": null
+    "en": "The opening moves from familiar divine names toward the limits of human knowing. Reverence need not depend on possessing a final explanation of reality. One way to contemplate the verse is to hold devotion and intellectual humility together: names can guide inquiry without exhausting what they signify. This is an editorial reading, not a claim that the poet rejects particular traditions.",
+    "kn": "ಪರಮತತ್ತ್ವವನ್ನು ತಿಳಿಯಲು ನಾವು ಹೆಸರುಗಳು ಮತ್ತು ಪರಿಕಲ್ಪನೆಗಳನ್ನು ಬಳಸುತ್ತೇವೆ. ಆದರೆ ಅವುಗಳಿಂದಲೇ ಅದರ ಸಂಪೂರ್ಣ ಸ್ವರೂಪ ತಿಳಿಯುತ್ತದೆ ಎನ್ನಲಾಗದು. ಭಕ್ತಿಯ ಜೊತೆಗೆ ನಮ್ಮ ತಿಳಿವಳಿಕೆಯ ಮಿತಿಯನ್ನು ಒಪ್ಪಿಕೊಳ್ಳುವ ವಿನಯವೂ ಇರಬಹುದು. ಇದು ಕಗ್ಗವನ್ನು ಚಿಂತಿಸಲು ಒಂದು ದೃಷ್ಟಿಕೋನ."
   },
-  "takeaway": null,
-  "application": null,
-  "reflectionQuestions": [],
-  "theme": null,
-  "tags": [],
+  "takeaway": "Reverence and humility can coexist with unanswered questions.",
+  "application": "When encountering a different spiritual belief, listen with curiosity rather than assuming your own vocabulary captures every aspect of reality.",
+  "reflectionQuestions": [
+    "What mysteries of life evoke wonder in me?",
+    "Can I remain open to what I do not fully understand?",
+    "How do I respond when another person uses different names for the sacred?"
+  ],
+  "theme": "spirituality",
+  "tags": [
+    "devotion",
+    "divinity",
+    "existence",
+    "wonder",
+    "humility",
+    "faith",
+    "ಭಕ್ತಿ",
+    "ವಿನಯ",
+    "ವಿಸ್ಮಯ"
+  ],
   "related": [],
   "sources": [
     {
       "url": "https://mankuthimmanakagga.org/en/kaggas/1",
-      "role": "reference",
+      "role": "reference-consulted",
       "reuse": "unverified"
     }
   ],
   "audio": null,
   "review": {
-    "status": "source-pending",
+    "status": "editorial-draft",
     "textVerified": false,
-    "meaningVerified": false
-  }
+    "meaningVerified": false,
+    "sourceConsulted": true,
+    "notes": "Independent editorial interpretation based on reference verse 1. Selected vocabulary only; not exhaustive. Original text and full transliteration withheld pending reuse authorization. Kannada linguistic review and user approval pending."
+  },
+  "subtheme": "Mystery and humility"
 }

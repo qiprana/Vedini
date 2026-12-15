@@ -2,8 +2,21 @@
   {
     "number": 1,
     "file": "001.json",
-    "title": null,
-    "status": "source-pending"
+    "title": "Bowing to the Mystery of Existence",
+    "status": "editorial-draft",
+    "titleKn": "ಅಸ್ತಿತ್ವದ ನಿಗೂಢತೆಗೆ ನಮನ",
+    "theme": "spirituality",
+    "tags": [
+      "devotion",
+      "divinity",
+      "existence",
+      "wonder",
+      "humility",
+      "faith",
+      "ಭಕ್ತಿ",
+      "ವಿನಯ",
+      "ವಿಸ್ಮಯ"
+    ]
   },
   {
     "number": 2,
