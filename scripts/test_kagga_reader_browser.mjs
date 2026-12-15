@@ -16,10 +16,15 @@ try{
  const dock=await page.locator('#practice-dock').boundingBox(),reader=await page.locator('.study-main-content').boundingBox(),left=await page.locator('.verse-reading-panel').boundingBox(),right=await page.locator('.verse-names-panel').boundingBox();
  assert.ok(dock&&reader&&dock.x+dock.width<=reader.x+2,'Desktop chanting dock must be left of study content');
  assert.ok(left&&right&&left.x+left.width<=right.x+2,'Desktop verse and word meanings must be side by side');
- assert.equal(await page.locator('#words details').count(),7);
+ assert.equal(await page.locator('#words details').count(),4);
+ await page.waitForFunction(()=>document.querySelector('#original').classList.contains('kagga-fitting'));
+ assert.ok(await page.locator('#original').evaluate(e=>e.scrollWidth<=e.clientWidth+3),'Verse must not overflow');
+ assert.equal(await page.locator('#words details[open]').count(),0);
  assert.equal(await page.locator('#dock-play').isDisabled(),true);
  await page.locator('#words details summary').first().click();
  assert.equal(await page.locator('#words details').first().getAttribute('open'),'');
+ assert.equal(await page.locator('#words details').first().locator('.word-row').count(),4);
+ assert.ok((await page.locator('#words details').first().locator('.name-written').innerText()).includes('ವಿಷ್ಣು'));
  await page.locator('#vedini-reading-language').selectOption('kn');
  await page.waitForFunction(()=>document.getElementById('simple').lang==='kn');
  assert.match(await page.locator('#simple').innerText(),/[\u0c80-\u0cff]/u);
@@ -29,6 +34,7 @@ try{
  await page.waitForFunction(()=>document.getElementById('title').textContent.includes('002'));
  assert.equal(await page.locator('#simple-section').isVisible(),true);
  assert.equal(await page.locator('#words details').count(),4);
+ assert.ok(await page.locator('#words .word-row').count()>8);
  await page.locator('#search').fill('devotion');
  await page.waitForFunction(()=>document.getElementById('title').textContent.includes('001'));
  assert.equal(await page.locator('#verse-selector option').count(),1);
