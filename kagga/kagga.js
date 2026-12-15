@@ -1,28 +1,36 @@
 "use strict";
 const $=id=>document.getElementById(id);
-const pending="Not yet available — content review pending.";
-let index=[],current=null,seq=0,loading=false;
-const display=(id,value)=>{$(id).textContent=value||pending};
-const select=()=>$("verse-selector");
-function buttons(){const i=index.findIndex(x=>x.number===current?.number);$("prev").disabled=loading||i<=0;$("next").disabled=loading||i<0||i>=index.length-1;}
-function disclosures(id,items,l){const node=$(id);node.replaceChildren();if(!items?.length){node.textContent=pending;return;}items.forEach((item,i)=>{const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");s.textContent=item.kn||"Line "+(i+1);p.textContent=(l==="kn"?item.knMeaning:item.en)||pending;d.append(s,p);node.append(d);});}
-function render(){if(!current)return;const v=current,l=$("language").value;
-display("title","Kagga "+String(v.number).padStart(3,"0")+(v.title[l]?" — "+v.title[l]:""));
-$("title-other").textContent=v.title[l==="en"?"kn":"en"]||"";
-$("theme").textContent=[v.theme,v.subtheme].filter(Boolean).join(" · ");
-display("original",v.text.kn||"Original Kannada verse: read at the linked source.");
-$("original").classList.toggle("is-missing",!v.text.kn);
-$("roman-control").hidden=!v.text.roman;
-$("transliteration").hidden=!v.text.roman||!$("roman").checked;
-$("transliteration").textContent=v.text.roman||"";
-display("simple",v.simpleMeaning[l]);display("deeper",v.deeperMeaning[l]);
-disclosures("words",v.wordByWord,l);disclosures("lines",v.lineByLine,l);
-display("takeaway",v.takeaway);display("application",v.application);
-$("reflection").replaceChildren();for(const q of v.reflectionQuestions||[]){const li=document.createElement("li");li.textContent=q;$("reflection").append(li);}if(!$("reflection").children.length){const li=document.createElement("li");li.textContent=pending;$("reflection").append(li);}
-$("tags").replaceChildren();for(const tag of v.tags||[]){const span=document.createElement("span");span.textContent=tag;$("tags").append(span);}
-$("source").href=v.sources[0].url;
-$("status").textContent=v.review.status==="source-pending"?"Content in preparation · reference link only":"Editorial study preview · not yet reviewed. Reflections currently in English.";
-buttons();}
-async function load(n){const token=++seq;loading=true;buttons();try{const entry=index.find(x=>x.number===Number(n));if(!entry)throw Error("Unknown Kagga");const res=await fetch("../data/kagga/verses/"+entry.file);if(!res.ok)throw Error("Record unavailable");const v=await res.json();if(token!==seq)return;current=v;select().value=String(n);render();}catch(e){if(token===seq){$("status").textContent="Unable to load Kagga: "+e.message;if(current)select().value=String(current.number);}}finally{if(token===seq){loading=false;buttons();}}}
-function step(n){const i=index.findIndex(x=>x.number===current?.number);if(index[i+n])load(index[i+n].number);}
-async function init(){try{const r=await fetch("../data/kagga/index.json");if(!r.ok)throw Error("Index unavailable");index=await r.json();index.forEach(e=>{const o=document.createElement("option");o.value=e.number;o.textContent="Kagga "+String(e.number).padStart(3,"0")+(e.title?" — "+e.title:" — In preparation");select().append(o);});select().onchange=()=>load(select().value);$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("roman").onchange=render;$("language").onchange=render;await load(index[0].number);}catch(e){$("status").textContent="Unable to load collection: "+e.message;}}init();
+let records=[],filtered=[],current=null,language="en",seq=0,loading=false;
+const pending=()=>language==="kn"?"ವಿಷಯ ಸಿದ್ಧವಾಗುತ್ತಿದೆ.":"Content in preparation.";
+const label=(en,kn)=>language==="kn"?kn:en;
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}
+function set(id,value){$(id).textContent=value||"";}
+function num(n){return String(n).padStart(3,"0");}
+function updateButtons(){const i=filtered.findIndex(x=>x.number===current?.number);for(const k of ["prev","bottom-prev"])$(k).disabled=loading||i<=0;for(const k of ["next","bottom-next"])$(k).disabled=loading||i<0||i>=filtered.length-1;set("position",current?"Kagga "+num(current.number)+" · "+(i+1)+" of "+filtered.length:"");}
+function lines(id,value){const node=$(id);node.replaceChildren();const arr=Array.isArray(value)?value:typeof value==="string"?value.split(/\r?\n/):[];for(const line of arr.filter(Boolean)){const row=el("div","verse-line wrapped");row.append(el("span","line-content",line));node.append(row);}}
+function disclosureRows(id,items){const node=$(id);node.replaceChildren();if(!items?.length){node.append(el("p","kagga-empty",pending()));return;}items.forEach((item,i)=>{const meaning=language==="kn"?item.knMeaning:item.en;const paired=language==="kn"?item.en:item.knMeaning;
+const card=el("div","name-audio-card dhyana-phrase-card"),d=el("details","name-details compact-name-row dhyana-phrase-details"),s=el("summary"),grid=el("span","name-summary-grid"),identity=el("span","name-identity-inline");
+identity.append(el("span","name-number",String(i+1)+"."));const word=el("span","name-written",item.kn||label("Line "+(i+1),"ಸಾಲು "+(i+1)));word.lang="kn";identity.append(word);
+grid.append(identity,el("span","name-essence",meaning||pending()));s.append(grid);d.append(s);const inner=el("div","study-inner");inner.append(el("p","phrase-simple-meaning",paired||meaning||pending()));d.append(inner);card.append(d);node.append(card);});}
+function render(){if(!current)return;const v=current;
+$("kagga-card").hidden=false;
+$("title").replaceChildren(document.createTextNode(label("Kagga ","ಕಗ್ಗ ")+num(v.number)));if(v.title?.[language])$("title").append(el("span","vedini-verse-title","· "+v.title[language]));
+lines("original",v.text?.kn);$("text-note").hidden=!!v.text?.kn;set("text-note",label("Original verse not yet available.","ಮೂಲ ಕಗ್ಗ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ."));
+lines("transliteration",v.text?.roman);$("roman-control").hidden=!v.text?.roman;
+$("roman-label").hidden=$("transliteration").hidden=!v.text?.roman||!$("roman").checked;
+set("simple-label",label("Overall meaning","ಒಟ್ಟಾರೆ ಅರ್ಥ"));set("simple",v.simpleMeaning?.[language]);$("simple-section").hidden=!v.simpleMeaning?.[language];
+set("words-label",label("Word-by-word","ಪದಗಳ ಅರ್ಥ"));set("word-note",v.wordByWord?.length?label("Selected vocabulary","ಆಯ್ದ ಪದಗಳು"):"");
+set("lines-label",label("Line-by-line meaning","ಸಾಲುಗಳ ಅರ್ಥ"));disclosureRows("words",v.wordByWord);disclosureRows("lines",v.lineByLine);
+set("deeper-label",label("Deeper meaning","ಆಳವಾದ ಅರ್ಥ"));set("deeper",v.deeperMeaning?.[language]);
+set("takeaway",v.takeaway);set("application",v.application);$("reflection").replaceChildren();for(const q of v.reflectionQuestions||[])$("reflection").append(el("li","",q));
+set("theme",[v.theme,v.subtheme].filter(Boolean).join(" · "));$("tags").replaceChildren();for(const t of v.tags||[])$("tags").append(el("span","",t));
+$("extra-section").hidden=!v.deeperMeaning?.[language]&&!v.takeaway;
+set("reflection-note",language==="kn"? "ಚಿಂತನೆಯ ಪ್ರಶ್ನೆಗಳು ಸದ್ಯಕ್ಕೆ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿವೆ.":"");
+set("review-note",v.review?.status==="editorial-draft"?label("Interpretation draft · Kannada editorial review recommended","ವ್ಯಾಖ್ಯಾನ ಕರಡು · ಕನ್ನಡ ಪರಿಶೀಲನೆ ಅಗತ್ಯ"):"");
+set("status",v.review?.status==="source-pending"?pending():"");$("status").hidden=!$("status").textContent;
+updateButtons();}
+async function load(n){const token=++seq;loading=true;updateButtons();try{const e=records.find(x=>x.number===Number(n));if(!e)throw Error("Unknown Kagga");const r=await fetch("../data/kagga/verses/"+e.file);if(!r.ok)throw Error("Record unavailable");const v=await r.json();if(token!==seq)return;current=v;$("verse-selector").value=String(n);render();}catch(e){if(token===seq){$("status").hidden=false;set("status","Unable to load Kagga: "+e.message);if(current)$("verse-selector").value=String(current.number);}}finally{if(token===seq){loading=false;updateButtons();}}}
+function filter(){const q=$("search").value.trim().toLowerCase();filtered=records.filter(e=>!q||[e.number,num(e.number),e.title,e.titleKn,e.theme,...(e.tags||[])].join(" ").toLowerCase().includes(q));const select=$("verse-selector");select.replaceChildren();for(const e of filtered){const o=el("option","",label("Kagga ","ಕಗ್ಗ ")+num(e.number)+(e[language==="kn"?"titleKn":"title"]?" — "+e[language==="kn"?"titleKn":"title"]:" — "+pending()));o.value=e.number;select.append(o);}select.disabled=!filtered.length;if(!filtered.length){seq++;loading=false;$("kagga-card").hidden=true;$("status").hidden=false;set("status",label("No matching Kaggas.","ಹೊಂದುವ ಕಗ್ಗಗಳು ಇಲ್ಲ."));updateButtons();return;}if(filtered.some(e=>e.number===current?.number)){if(loading)seq++;loading=false;select.value=String(current.number);render();}else load(filtered[0].number);}
+function step(delta){const i=filtered.findIndex(e=>e.number===current?.number);if(filtered[i+delta])load(filtered[i+delta].number);}
+function lang(l){language=l;for(const k of ["en","kn"]){$(k).classList.toggle("chosen",k===l);$(k).setAttribute("aria-pressed",String(k===l));}filter();}
+async function init(){try{const r=await fetch("../data/kagga/index.json");if(!r.ok)throw Error("Index unavailable");records=await r.json();$("verse-selector").onchange=()=>load($("verse-selector").value);$("search").oninput=filter;$("en").onclick=()=>lang("en");$("kn").onclick=()=>lang("kn");$("prev").onclick=$("bottom-prev").onclick=()=>step(-1);$("next").onclick=$("bottom-next").onclick=()=>step(1);$("roman").onchange=render;filter();}catch(e){$("status").hidden=false;set("status","Unable to load collection: "+e.message);}}init();

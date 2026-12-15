@@ -1,2 +1,15 @@
-.kagga-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem;align-items:center;margin:1rem 0}.kagga-nav select,.kagga-controls select{min-width:0;width:100%;font:inherit;padding:.65rem}.kagga-controls{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin:1rem 0}.kagga-controls label{display:flex;align-items:center;gap:.5rem}.kagga-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}.kagga-panel{border:1px solid #ded6ca;border-radius:12px;padding:clamp(1rem,2vw,1.5rem);background:var(--card,#fffdf8);margin-bottom:1rem;min-width:0;overflow-wrap:anywhere}.kagga-original{font-size:clamp(1.25rem,2vw,1.65rem);font-weight:700;text-align:center;white-space:pre-line;line-height:1.8}.kagga-roman{text-align:center;white-space:pre-line}.kagga-notice{font-size:.9rem;color:inherit}.kagga-panel details{padding:.6rem 0;border-bottom:1px solid #ded6ca}.kagga-panel summary{cursor:pointer;font-weight:600}@media(max-width:760px){.kagga-layout{grid-template-columns:1fr}.kagga-nav button{font-size:.85rem;padding:.5rem}}
-.kagga-panel{border-color:#d7e2d5;background:#fffdf8;color:#263f32;line-height:1.65}.kagga-panel h2{font-size:1.25rem;margin:0 0 .7rem}.kagga-panel h3{font-size:1rem;margin:1.15rem 0 .4rem;color:#345c42}.kagga-panel p{margin:.5rem 0}.kagga-other-title{font-weight:600;font-size:1.15rem}.kagga-muted,.kagga-theme{font-size:.9rem;color:#54755d}.kagga-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}.kagga-tags span{border:1px solid #d7e2d5;border-radius:1rem;padding:.15rem .65rem;font-size:.85rem}.kagga-panel details{border-color:#d7e2d5}.kagga-panel summary{font-size:1rem}.kagga-panel details p{padding-left:1.1rem}.kagga-panel a{color:#345c42;text-decoration:underline}.kagga-original.is-missing{font-size:1rem;font-weight:400;text-align:left}.kagga-controls [hidden]{display:none!important}.kagga-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}@media(max-width:760px){.kagga-layout{grid-template-columns:minmax(0,1fr)}}
+/* Reuse the Lalita study-card, toolbar, language toggle and dropdown styles. */
+.kagga-page .study-main-content{width:100%;min-width:0}
+.kagga-page #reader .verse-script.kannada{font-weight:700!important;text-align:center}
+.kagga-page #reader .verse-reading-panel .verse-line{text-align:center!important;white-space:normal!important;overflow-wrap:anywhere}
+.kagga-page #reader .verse-reading-panel .verse-line>.line-content{display:inline!important;white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere!important}
+.kagga-page [hidden]{display:none!important}
+.kagga-page .kagga-roman-setting{display:flex;gap:5px;align-items:center;font:13px system-ui,sans-serif}
+.kagga-page .kagga-line-heading{margin-top:16px}
+.kagga-page .name-section .name-study-list{min-width:0}
+.kagga-page .kagga-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kagga-page .kagga-tags span{border:1px solid #cbd7ca;border-radius:14px;padding:2px 9px;font:13px system-ui,sans-serif;color:#345c42}
+.kagga-page .name-section .name-study-list .compact-name-row>summary .name-summary-grid{min-width:0}
+.kagga-page .name-section .name-study-list .compact-name-row>summary .name-written{overflow-wrap:anywhere}
+.kagga-page .kagga-empty{margin:7px 0;color:#526459;font-size:15px}
+@media(max-width:760px){body .reader-page.kagga-page #reader .verse-content-grid{grid-template-columns:minmax(0,1fr)!important}}
