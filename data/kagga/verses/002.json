@@ -24,26 +24,109 @@
   "wordByWord": [
     {
       "kn": "ಜೀವ",
-      "en": "living being",
-      "knMeaning": "ಜೀವಿ"
+      "en": "Life; living being",
+      "knMeaning": "ಜೀವ",
+      "line": 1
     },
     {
-      "kn": "ಜಡ",
-      "en": "lifeless matter",
-      "knMeaning": "ಜೀವವಿಲ್ಲದ ವಸ್ತು"
+      "kn": "ಜಡರೂಪ",
+      "en": "Inanimate form",
+      "knMeaning": "ಜೀವವಿಲ್ಲದ ರೂಪ",
+      "line": 1
     },
     {
-      "kn": "ಅಳತೆ",
-      "en": "measure",
-      "knMeaning": "ಮಾಪನ"
+      "kn": "ಪ್ರಪಂಚವನ",
+      "en": "The world, as object",
+      "knMeaning": "ಜಗತ್ತನ್ನು",
+      "line": 1
     },
     {
-      "kn": "ವಿಶೇಷ",
-      "en": "wonder",
-      "knMeaning": "ವಿಸ್ಮಯ"
+      "kn": "ಅದಾವುದೋ",
+      "en": "Some unknown reality",
+      "knMeaning": "ಯಾವುದೋ ತತ್ತ್ವ",
+      "line": 1
+    },
+    {
+      "kn": "ಆವರಿಸಿಕೊಂಡುಂ",
+      "en": "Encompassing",
+      "knMeaning": "ಆವರಿಸಿಕೊಂಡು",
+      "line": 2
+    },
+    {
+      "kn": "ಒಳನೆರೆದುಂ",
+      "en": "Pervading within",
+      "knMeaning": "ಒಳಗೂ ತುಂಬಿಕೊಂಡು",
+      "line": 2
+    },
+    {
+      "kn": "ಇಹುದಂತೆ",
+      "en": "Seems to be present",
+      "knMeaning": "ಇರುವಂತೆ",
+      "line": 2
+    },
+    {
+      "kn": "ಭಾವಕೊಳಪಡದಂತೆ",
+      "en": "Beyond the grasp of thought",
+      "knMeaning": "ಭಾವನೆಗೆ ಸಿಗದಂತೆ",
+      "line": 3
+    },
+    {
+      "kn": "ಅಳತೆಗಳವಡದಂತೆ",
+      "en": "Not contained within measures",
+      "knMeaning": "ಅಳತೆಗಳಿಗೆ ಒಳಪಡದಂತೆ",
+      "line": 3
+    },
+    {
+      "kn": "ಆ",
+      "en": "That",
+      "knMeaning": "ಅದು",
+      "line": 4
+    },
+    {
+      "kn": "ವಿಶೇಷಕೆ",
+      "en": "To that extraordinary reality",
+      "knMeaning": "ಆ ವಿಶೇಷ ತತ್ತ್ವಕ್ಕೆ",
+      "line": 4
+    },
+    {
+      "kn": "ನಮಿಸೊ",
+      "en": "Bow",
+      "knMeaning": "ನಮಿಸು",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "Poetic signature",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
-  "lineByLine": [],
+  "lineByLine": [
+    {
+      "line": 1,
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "Some unknown reality encompasses the world of living and inanimate forms.",
+      "knMeaning": "ಜೀವ ಮತ್ತು ಜಡರೂಪದ ಜಗತ್ತಿಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೋ ತತ್ತ್ವವಿದೆ."
+    },
+    {
+      "line": 2,
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "It seems to surround the world and pervade it from within.",
+      "knMeaning": "ಅದು ಜಗತ್ತನ್ನು ಆವರಿಸಿ ಅದರೊಳಗೂ ತುಂಬಿರುವಂತೆ ತೋರುತ್ತದೆ."
+    },
+    {
+      "line": 3,
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "It eludes thought and measurement.",
+      "knMeaning": "ಅದು ಭಾವನೆಗೂ ಅಳತೆಗೂ ಸಿಗುವುದಿಲ್ಲ."
+    },
+    {
+      "line": 4,
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "Bow to that extraordinary reality.",
+      "knMeaning": "ಆ ವಿಶೇಷ ತತ್ತ್ವಕ್ಕೆ ನಮಿಸು."
+    }
+  ],
   "simpleMeaning": {
     "en": "What could surround and fill both living things and lifeless matter, yet escape our thoughts and measurements? Bow to that wonder.",
     "kn": "ಜೀವಿಗಳಲ್ಲೂ ಜಡವಸ್ತುಗಳಲ್ಲೂ ತುಂಬಿರುವುದು ಯಾವುದು? ಕಲ್ಪನೆಗೂ ಅಳತೆಗೂ ಸಿಗದ ಆ ವಿಸ್ಮಯಕ್ಕೆ ನಮಿಸು."
@@ -70,6 +153,109 @@
     "status": "editorial-draft",
     "textVerified": false,
     "meaningVerified": false,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
-  }
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
+  },
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "Some unknown reality encompasses the world of living and inanimate forms.",
+        "kn": "ಜೀವ ಮತ್ತು ಜಡರೂಪದ ಜಗತ್ತಿಗೆ ಸಂಬಂಧಿಸಿದ ಯಾವುದೋ ತತ್ತ್ವವಿದೆ."
+      },
+      "words": [
+        {
+          "kn": "ಜೀವ",
+          "en": "Life; living being",
+          "knMeaning": "ಜೀವ"
+        },
+        {
+          "kn": "ಜಡರೂಪ",
+          "en": "Inanimate form",
+          "knMeaning": "ಜೀವವಿಲ್ಲದ ರೂಪ"
+        },
+        {
+          "kn": "ಪ್ರಪಂಚವನ",
+          "en": "The world, as object",
+          "knMeaning": "ಜಗತ್ತನ್ನು"
+        },
+        {
+          "kn": "ಅದಾವುದೋ",
+          "en": "Some unknown reality",
+          "knMeaning": "ಯಾವುದೋ ತತ್ತ್ವ"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "It seems to surround the world and pervade it from within.",
+        "kn": "ಅದು ಜಗತ್ತನ್ನು ಆವರಿಸಿ ಅದರೊಳಗೂ ತುಂಬಿರುವಂತೆ ತೋರುತ್ತದೆ."
+      },
+      "words": [
+        {
+          "kn": "ಆವರಿಸಿಕೊಂಡುಂ",
+          "en": "Encompassing",
+          "knMeaning": "ಆವರಿಸಿಕೊಂಡು"
+        },
+        {
+          "kn": "ಒಳನೆರೆದುಂ",
+          "en": "Pervading within",
+          "knMeaning": "ಒಳಗೂ ತುಂಬಿಕೊಂಡು"
+        },
+        {
+          "kn": "ಇಹುದಂತೆ",
+          "en": "Seems to be present",
+          "knMeaning": "ಇರುವಂತೆ"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "It eludes thought and measurement.",
+        "kn": "ಅದು ಭಾವನೆಗೂ ಅಳತೆಗೂ ಸಿಗುವುದಿಲ್ಲ."
+      },
+      "words": [
+        {
+          "kn": "ಭಾವಕೊಳಪಡದಂತೆ",
+          "en": "Beyond the grasp of thought",
+          "knMeaning": "ಭಾವನೆಗೆ ಸಿಗದಂತೆ"
+        },
+        {
+          "kn": "ಅಳತೆಗಳವಡದಂತೆ",
+          "en": "Not contained within measures",
+          "knMeaning": "ಅಳತೆಗಳಿಗೆ ಒಳಪಡದಂತೆ"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "Bow to that extraordinary reality.",
+        "kn": "ಆ ವಿಶೇಷ ತತ್ತ್ವಕ್ಕೆ ನಮಿಸು."
+      },
+      "words": [
+        {
+          "kn": "ಆ",
+          "en": "That",
+          "knMeaning": "ಅದು"
+        },
+        {
+          "kn": "ವಿಶೇಷಕೆ",
+          "en": "To that extraordinary reality",
+          "knMeaning": "ಆ ವಿಶೇಷ ತತ್ತ್ವಕ್ಕೆ"
+        },
+        {
+          "kn": "ನಮಿಸೊ",
+          "en": "Bow",
+          "knMeaning": "ನಮಿಸು"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "Poetic signature",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }

@@ -23,22 +23,110 @@
   },
   "wordByWord": [
     {
-      "kn": "ಪ್ರಪಂಚ",
-      "en": "world",
-      "knMeaning": "ಜಗತ್ತು"
+      "kn": "ಏನು",
+      "en": "What",
+      "knMeaning": "ಏನು",
+      "line": 1
+    },
+    {
+      "kn": "ಜೀವನದರ್ಥ",
+      "en": "Meaning of life",
+      "knMeaning": "ಜೀವನದ ಅರ್ಥ",
+      "line": 1
+    },
+    {
+      "kn": "ಏನು",
+      "en": "What",
+      "knMeaning": "ಏನು",
+      "line": 1
+    },
+    {
+      "kn": "ಪ್ರಪಂಚಾರ್ಥ",
+      "en": "Meaning of the world",
+      "knMeaning": "ಪ್ರಪಂಚದ ಅರ್ಥ",
+      "line": 1
+    },
+    {
+      "kn": "ಏನು",
+      "en": "What",
+      "knMeaning": "ಏನು",
+      "line": 2
+    },
+    {
+      "kn": "ಜೀವಪ್ರಪಂಚಗಳ",
+      "en": "Of life and the world",
+      "knMeaning": "ಜೀವ ಮತ್ತು ಪ್ರಪಂಚಗಳ",
+      "line": 2
     },
     {
       "kn": "ಸಂಬಂಧ",
-      "en": "relationship",
-      "knMeaning": "ನಂಟು"
+      "en": "Relationship",
+      "knMeaning": "ನಂಟು",
+      "line": 2
     },
     {
-      "kn": "ಪ್ರಮಾಣ",
-      "en": "basis for knowledge",
-      "knMeaning": "ತಿಳಿವಿಗೆ ಆಧಾರ"
+      "kn": "ಕಾಣದಿಲ್ಲಿರ್ಪುದು",
+      "en": "What may be here but unseen (compound reading)",
+      "knMeaning": "ಇಲ್ಲಿ ಇದ್ದು ಕಾಣದಿರುವುದು",
+      "line": 3
+    },
+    {
+      "kn": "ಏನಾನುಮುಂಟೆ",
+      "en": "Is there anything at all?",
+      "knMeaning": "ಏನಾದರೂ ಇದೆಯೇ?",
+      "line": 3
+    },
+    {
+      "kn": "ಅದೇನು",
+      "en": "What is that?",
+      "knMeaning": "ಅದು ಏನು?",
+      "line": 3
+    },
+    {
+      "kn": "ಜ್ಞಾನ",
+      "en": "Knowledge",
+      "knMeaning": "ತಿಳಿವಳಿಕೆ",
+      "line": 4
+    },
+    {
+      "kn": "ಪ್ರಮಾಣವೇಂ",
+      "en": "What is the basis of knowing?",
+      "knMeaning": "ತಿಳಿವಿಗೆ ಪ್ರಮಾಣವೇನು?",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "Poetic signature",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
-  "lineByLine": [],
+  "lineByLine": [
+    {
+      "line": 1,
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "What is the meaning of life and of the world?",
+      "knMeaning": "ಜೀವನದ ಅರ್ಥವೇನು? ಪ್ರಪಂಚದ ಅರ್ಥವೇನು?"
+    },
+    {
+      "line": 2,
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "What is the relationship between life and the world?",
+      "knMeaning": "ಜೀವ ಮತ್ತು ಪ್ರಪಂಚದ ಸಂಬಂಧವೇನು?"
+    },
+    {
+      "line": 3,
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "Is there anything here beyond what is seen? If so, what is it?",
+      "knMeaning": "ಇಲ್ಲಿ ಕಾಣದಿರುವ ಏನಾದರೂ ಇದೆಯೇ? ಅದು ಏನು?"
+    },
+    {
+      "line": 4,
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "What constitutes a valid basis for knowledge?",
+      "knMeaning": "ಜ್ಞಾನಕ್ಕೆ ಸರಿಯಾದ ಪ್ರಮಾಣ ಯಾವುದು?"
+    }
+  ],
   "simpleMeaning": {
     "en": "What does life mean? How are we related to the world? Is there something here we cannot see, and how could we know?",
     "kn": "ಬಾಳಿನ ಅರ್ಥವೇನು? ನಮಗೂ ಜಗತ್ತಿಗೂ ಏನು ಸಂಬಂಧ? ಇಲ್ಲಿ ಕಣ್ಣಿಗೆ ಕಾಣದ್ದು ಏನಾದರೂ ಇದೆಯೇ? ಅದನ್ನು ತಿಳಿಯಲು ಆಧಾರವೇನು?"
@@ -65,6 +153,109 @@
     "status": "editorial-draft",
     "textVerified": false,
     "meaningVerified": false,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
-  }
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
+  },
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "What is the meaning of life and of the world?",
+        "kn": "ಜೀವನದ ಅರ್ಥವೇನು? ಪ್ರಪಂಚದ ಅರ್ಥವೇನು?"
+      },
+      "words": [
+        {
+          "kn": "ಏನು",
+          "en": "What",
+          "knMeaning": "ಏನು"
+        },
+        {
+          "kn": "ಜೀವನದರ್ಥ",
+          "en": "Meaning of life",
+          "knMeaning": "ಜೀವನದ ಅರ್ಥ"
+        },
+        {
+          "kn": "ಏನು",
+          "en": "What",
+          "knMeaning": "ಏನು"
+        },
+        {
+          "kn": "ಪ್ರಪಂಚಾರ್ಥ",
+          "en": "Meaning of the world",
+          "knMeaning": "ಪ್ರಪಂಚದ ಅರ್ಥ"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "What is the relationship between life and the world?",
+        "kn": "ಜೀವ ಮತ್ತು ಪ್ರಪಂಚದ ಸಂಬಂಧವೇನು?"
+      },
+      "words": [
+        {
+          "kn": "ಏನು",
+          "en": "What",
+          "knMeaning": "ಏನು"
+        },
+        {
+          "kn": "ಜೀವಪ್ರಪಂಚಗಳ",
+          "en": "Of life and the world",
+          "knMeaning": "ಜೀವ ಮತ್ತು ಪ್ರಪಂಚಗಳ"
+        },
+        {
+          "kn": "ಸಂಬಂಧ",
+          "en": "Relationship",
+          "knMeaning": "ನಂಟು"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "Is there anything here beyond what is seen? If so, what is it?",
+        "kn": "ಇಲ್ಲಿ ಕಾಣದಿರುವ ಏನಾದರೂ ಇದೆಯೇ? ಅದು ಏನು?"
+      },
+      "words": [
+        {
+          "kn": "ಕಾಣದಿಲ್ಲಿರ್ಪುದು",
+          "en": "What may be here but unseen (compound reading)",
+          "knMeaning": "ಇಲ್ಲಿ ಇದ್ದು ಕಾಣದಿರುವುದು"
+        },
+        {
+          "kn": "ಏನಾನುಮುಂಟೆ",
+          "en": "Is there anything at all?",
+          "knMeaning": "ಏನಾದರೂ ಇದೆಯೇ?"
+        },
+        {
+          "kn": "ಅದೇನು",
+          "en": "What is that?",
+          "knMeaning": "ಅದು ಏನು?"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "What constitutes a valid basis for knowledge?",
+        "kn": "ಜ್ಞಾನಕ್ಕೆ ಸರಿಯಾದ ಪ್ರಮಾಣ ಯಾವುದು?"
+      },
+      "words": [
+        {
+          "kn": "ಜ್ಞಾನ",
+          "en": "Knowledge",
+          "knMeaning": "ತಿಳಿವಳಿಕೆ"
+        },
+        {
+          "kn": "ಪ್ರಮಾಣವೇಂ",
+          "en": "What is the basis of knowing?",
+          "knMeaning": "ತಿಳಿವಿಗೆ ಪ್ರಮಾಣವೇನು?"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "Poetic signature",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }

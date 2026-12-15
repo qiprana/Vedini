@@ -23,22 +23,122 @@
   },
   "wordByWord": [
     {
+      "kn": "ಇಹುದೋ",
+      "en": "Whether it exists",
+      "knMeaning": "ಇದೆಯೋ",
+      "line": 1
+    },
+    {
+      "kn": "ಇಲ್ಲವೋ",
+      "en": "Or not",
+      "knMeaning": "ಇಲ್ಲವೋ",
+      "line": 1
+    },
+    {
+      "kn": "ತಿಳಿಯಗೊಡದೊಂದು",
+      "en": "Something that does not permit certainty",
+      "knMeaning": "ತಿಳಿಯಲು ಬಿಡದ ಒಂದು",
+      "line": 1
+    },
+    {
+      "kn": "ವಸ್ತು",
+      "en": "Entity",
+      "knMeaning": "ವಸ್ತು",
+      "line": 1
+    },
+    {
+      "kn": "ನಿಜ",
+      "en": "Real; true",
+      "knMeaning": "ನಿಜವಾದ",
+      "line": 1
+    },
+    {
       "kn": "ಮಹಿಮೆಯಿಂ",
-      "en": "by its power",
-      "knMeaning": "ತನ್ನ ಶಕ್ತಿಯಿಂದ"
+      "en": "Through its power",
+      "knMeaning": "ತನ್ನ ಮಹಿಮೆಯಿಂದ",
+      "line": 2
+    },
+    {
+      "kn": "ಜಗವಾಗಿ",
+      "en": "As the world",
+      "knMeaning": "ಜಗತ್ತಾಗಿ",
+      "line": 2
     },
     {
       "kn": "ಜೀವವೇಷದಲಿ",
-      "en": "in living form",
-      "knMeaning": "ಜೀವಿಯ ರೂಪದಲ್ಲಿ"
+      "en": "In living form",
+      "knMeaning": "ಜೀವಿಗಳ ರೂಪದಲ್ಲಿ",
+      "line": 2
+    },
+    {
+      "kn": "ವಿಹರಿಪುದು",
+      "en": "Moving or playing freely",
+      "knMeaning": "ವಿಹರಿಸುವುದು",
+      "line": 3
+    },
+    {
+      "kn": "ಅದೊಳ್ಳಿತೆಂಬುದು",
+      "en": "The statement that it is good",
+      "knMeaning": "ಅದು ಒಳಿತೆಂಬ ಮಾತು",
+      "line": 3
+    },
+    {
+      "kn": "ನಿಸದವಾದೊಡಾ",
+      "en": "If that is indeed true (poetic reading; review needed)",
+      "knMeaning": "ಅದು ನಿಜವಾಗಿದ್ದರೆ (ಪದರೂಪ ಪರಿಶೀಲಿಸಬೇಕು)",
+      "line": 3
     },
     {
       "kn": "ಗಹನ",
-      "en": "profound",
-      "knMeaning": "ಆಳವಾದ"
+      "en": "Profound",
+      "knMeaning": "ಆಳವಾದ",
+      "line": 4
+    },
+    {
+      "kn": "ತತ್ತ್ವಕೆ",
+      "en": "To the principle",
+      "knMeaning": "ತತ್ತ್ವಕ್ಕೆ",
+      "line": 4
+    },
+    {
+      "kn": "ಶರಣೊ",
+      "en": "Seek refuge",
+      "knMeaning": "ಶರಣಾಗು",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "Poetic signature",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
-  "lineByLine": [],
+  "lineByLine": [
+    {
+      "line": 1,
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "There may be a real principle whose existence cannot be determined with certainty.",
+      "knMeaning": "ಇದೆಯೋ ಇಲ್ಲವೋ ಎಂದು ಖಚಿತವಾಗಿ ತಿಳಿಯಲಾಗದ ನಿಜತತ್ತ್ವವಿರಬಹುದು."
+    },
+    {
+      "line": 2,
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "Through its power it takes the form of the world and of living beings.",
+      "knMeaning": "ತನ್ನ ಮಹಿಮೆಯಿಂದ ಜಗತ್ತಿನ ಮತ್ತು ಜೀವಿಗಳ ರೂಪದಲ್ಲಿ ಪ್ರಕಟವಾಗುತ್ತದೆ."
+    },
+    {
+      "line": 3,
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "If its activity in those forms is good, and that is indeed true, the thought invites reverence.",
+      "knMeaning": "ಅದು ವಿಹರಿಸುವುದು ಒಳಿತೆಂಬ ಮಾತು ನಿಜವಾಗಿದ್ದರೆ, ಆ ಭಾವನೆ ಗೌರವವನ್ನು ಹುಟ್ಟಿಸುತ್ತದೆ."
+    },
+    {
+      "line": 4,
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "Seek refuge in that profound principle.",
+      "knMeaning": "ಆ ಗಹನ ತತ್ತ್ವಕ್ಕೆ ಶರಣಾಗು."
+    }
+  ],
   "simpleMeaning": {
     "en": "If a reality we cannot prove or disprove takes the form of the world and its living beings, bow to that profound mystery.",
     "kn": "ಇದೆ ಎಂದೂ ಇಲ್ಲ ಎಂದೂ ಹೇಳಲಾಗದ ಒಂದು ತತ್ತ್ವವೇ ಜಗತ್ತಾಗಿ, ಜೀವಿಗಳಾಗಿ ಕಾಣುವುದಾದರೆ ಆ ಗಹನ ತತ್ತ್ವಕ್ಕೆ ಶರಣಾಗು."
@@ -65,6 +165,119 @@
     "status": "editorial-draft",
     "textVerified": false,
     "meaningVerified": false,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
-  }
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
+  },
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "There may be a real principle whose existence cannot be determined with certainty.",
+        "kn": "ಇದೆಯೋ ಇಲ್ಲವೋ ಎಂದು ಖಚಿತವಾಗಿ ತಿಳಿಯಲಾಗದ ನಿಜತತ್ತ್ವವಿರಬಹುದು."
+      },
+      "words": [
+        {
+          "kn": "ಇಹುದೋ",
+          "en": "Whether it exists",
+          "knMeaning": "ಇದೆಯೋ"
+        },
+        {
+          "kn": "ಇಲ್ಲವೋ",
+          "en": "Or not",
+          "knMeaning": "ಇಲ್ಲವೋ"
+        },
+        {
+          "kn": "ತಿಳಿಯಗೊಡದೊಂದು",
+          "en": "Something that does not permit certainty",
+          "knMeaning": "ತಿಳಿಯಲು ಬಿಡದ ಒಂದು"
+        },
+        {
+          "kn": "ವಸ್ತು",
+          "en": "Entity",
+          "knMeaning": "ವಸ್ತು"
+        },
+        {
+          "kn": "ನಿಜ",
+          "en": "Real; true",
+          "knMeaning": "ನಿಜವಾದ"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "Through its power it takes the form of the world and of living beings.",
+        "kn": "ತನ್ನ ಮಹಿಮೆಯಿಂದ ಜಗತ್ತಿನ ಮತ್ತು ಜೀವಿಗಳ ರೂಪದಲ್ಲಿ ಪ್ರಕಟವಾಗುತ್ತದೆ."
+      },
+      "words": [
+        {
+          "kn": "ಮಹಿಮೆಯಿಂ",
+          "en": "Through its power",
+          "knMeaning": "ತನ್ನ ಮಹಿಮೆಯಿಂದ"
+        },
+        {
+          "kn": "ಜಗವಾಗಿ",
+          "en": "As the world",
+          "knMeaning": "ಜಗತ್ತಾಗಿ"
+        },
+        {
+          "kn": "ಜೀವವೇಷದಲಿ",
+          "en": "In living form",
+          "knMeaning": "ಜೀವಿಗಳ ರೂಪದಲ್ಲಿ"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "If its activity in those forms is good, and that is indeed true, the thought invites reverence.",
+        "kn": "ಅದು ವಿಹರಿಸುವುದು ಒಳಿತೆಂಬ ಮಾತು ನಿಜವಾಗಿದ್ದರೆ, ಆ ಭಾವನೆ ಗೌರವವನ್ನು ಹುಟ್ಟಿಸುತ್ತದೆ."
+      },
+      "words": [
+        {
+          "kn": "ವಿಹರಿಪುದು",
+          "en": "Moving or playing freely",
+          "knMeaning": "ವಿಹರಿಸುವುದು"
+        },
+        {
+          "kn": "ಅದೊಳ್ಳಿತೆಂಬುದು",
+          "en": "The statement that it is good",
+          "knMeaning": "ಅದು ಒಳಿತೆಂಬ ಮಾತು"
+        },
+        {
+          "kn": "ನಿಸದವಾದೊಡಾ",
+          "en": "If that is indeed true (poetic reading; review needed)",
+          "knMeaning": "ಅದು ನಿಜವಾಗಿದ್ದರೆ (ಪದರೂಪ ಪರಿಶೀಲಿಸಬೇಕು)"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "Seek refuge in that profound principle.",
+        "kn": "ಆ ಗಹನ ತತ್ತ್ವಕ್ಕೆ ಶರಣಾಗು."
+      },
+      "words": [
+        {
+          "kn": "ಗಹನ",
+          "en": "Profound",
+          "knMeaning": "ಆಳವಾದ"
+        },
+        {
+          "kn": "ತತ್ತ್ವಕೆ",
+          "en": "To the principle",
+          "knMeaning": "ತತ್ತ್ವಕ್ಕೆ"
+        },
+        {
+          "kn": "ಶರಣೊ",
+          "en": "Seek refuge",
+          "knMeaning": "ಶರಣಾಗು"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "Poetic signature",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }

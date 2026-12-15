@@ -23,61 +23,132 @@
   },
   "wordByWord": [
     {
-      "kn": "ಮೂಲ",
-      "en": "Origin or foundation",
-      "knMeaning": "ಆದಿ ಕಾರಣ ಅಥವಾ ಆಧಾರ"
+      "kn": "ಶ್ರೀ",
+      "en": "Auspicious; venerable",
+      "knMeaning": "ಮಂಗಳಕರ, ಪೂಜ್ಯ",
+      "line": 1
     },
     {
-      "kn": "ಮಾಯಾ",
-      "en": "The power of appearance or illusion; in this context, the mystery of manifestation",
-      "knMeaning": "ಜಗತ್ತು ಪ್ರಕಟವಾಗುವ ನಿಗೂಢ ಶಕ್ತಿ"
+      "kn": "ವಿಷ್ಣು",
+      "en": "Viṣṇu, the all-pervading divine",
+      "knMeaning": "ಎಲ್ಲೆಡೆ ವ್ಯಾಪಿಸಿರುವ ವಿಷ್ಣು",
+      "line": 1
+    },
+    {
+      "kn": "ವಿಶ್ವಾದಿಮೂಲ",
+      "en": "Primal source of the universe (ವಿಶ್ವ + ಆದಿ + ಮೂಲ)",
+      "knMeaning": "ವಿಶ್ವದ ಆದಿಕಾರಣ",
+      "line": 1
+    },
+    {
+      "kn": "ಮಾಯಾಲೋಲ",
+      "en": "One who delights in the play of māyā",
+      "knMeaning": "ಮಾಯೆಯ ಲೀಲೆಯಲ್ಲಿ ತೊಡಗಿರುವವನು",
+      "line": 1
+    },
+    {
+      "kn": "ದೇವ",
+      "en": "God; divine",
+      "knMeaning": "ದೇವರು",
+      "line": 2
     },
     {
       "kn": "ಸರ್ವೇಶ",
-      "en": "Lord of all",
-      "knMeaning": "ಎಲ್ಲಕ್ಕೂ ಒಡೆಯ"
+      "en": "Lord of all (ಸರ್ವ + ಈಶ)",
+      "knMeaning": "ಎಲ್ಲಕ್ಕೂ ಒಡೆಯ",
+      "line": 2
     },
     {
-      "kn": "ಪರಬೊಮ್ಮ",
-      "en": "The supreme Brahman, in a Kannada form",
-      "knMeaning": "ಪರಬ್ರಹ್ಮ"
+      "kn": "ಪರಬ್ಬೊಮ್ಮ",
+      "en": "Supreme Brahman; poetic Kannada form",
+      "knMeaning": "ಪರಬ್ರಹ್ಮ",
+      "line": 2
     },
     {
-      "kn": "ಅಳ್ತಿ",
-      "en": "Affection or earnest devotion",
-      "knMeaning": "ಪ್ರೀತಿ ಅಥವಾ ಭಕ್ತಿ"
+      "kn": "ಎಂದು",
+      "en": "As; calling",
+      "knMeaning": "ಎಂಬುದಾಗಿ",
+      "line": 2
     },
     {
-      "kn": "ವಿಚಿತ್ರ",
-      "en": "Something wondrous or mysterious",
-      "knMeaning": "ವಿಸ್ಮಯ ಹುಟ್ಟಿಸುವುದು"
+      "kn": "ಜನಂ",
+      "en": "People",
+      "knMeaning": "ಜನರು",
+      "line": 2
     },
     {
-      "kn": "ನಮಿಸು",
-      "en": "Bow or offer reverence",
-      "knMeaning": "ಗೌರವದಿಂದ ತಲೆಬಾಗು"
+      "kn": "ಆವುದನು",
+      "en": "That which; the reality in question",
+      "knMeaning": "ಯಾವ ತತ್ತ್ವವನ್ನು",
+      "line": 3
+    },
+    {
+      "kn": "ಕಾಣದೊಡಂ",
+      "en": "Even though unseen",
+      "knMeaning": "ಕಾಣದಿದ್ದರೂ",
+      "line": 3
+    },
+    {
+      "kn": "ಅಳ್ತಿಯಿಂ",
+      "en": "With affection or devotion",
+      "knMeaning": "ಪ್ರೀತಿಯಿಂದ, ಭಕ್ತಿಯಿಂದ",
+      "line": 3
+    },
+    {
+      "kn": "ನಂಬಿಹುದೊ",
+      "en": "Believe in or trust",
+      "knMeaning": "ನಂಬಿರುವರೋ",
+      "line": 3
+    },
+    {
+      "kn": "ಆ",
+      "en": "That",
+      "knMeaning": "ಅದು",
+      "line": 4
+    },
+    {
+      "kn": "ವಿಚಿತ್ರಕೆ",
+      "en": "To that wonder",
+      "knMeaning": "ಆ ವಿಸ್ಮಯಕ್ಕೆ",
+      "line": 4
+    },
+    {
+      "kn": "ನಮಿಸೊ",
+      "en": "Bow; offer reverence",
+      "knMeaning": "ನಮಿಸು",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "The poet's signature and addressee",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
   "lineByLine": [
     {
+      "line": 1,
       "kn": "ಮೊದಲ ಸಾಲು",
-      "en": "The opening invokes the divine as the ground from which the cosmos arises.",
-      "knMeaning": "ಜಗತ್ತಿನ ಮೂಲವಾದ ದೈವತತ್ತ್ವವನ್ನು ನೆನೆಯುತ್ತದೆ."
+      "en": "Viṣṇu is invoked as the primordial source of the universe and the one who delights in the play of māyā.",
+      "knMeaning": "ಶ್ರೀವಿಷ್ಣುವನ್ನು ವಿಶ್ವದ ಆದಿಕಾರಣ ಮತ್ತು ಮಾಯೆಯ ಲೀಲೆಯಲ್ಲಿ ತೊಡಗಿರುವವನಾಗಿ ನೆನೆಯುತ್ತದೆ."
     },
     {
+      "line": 2,
       "kn": "ಎರಡನೆಯ ಸಾಲು",
-      "en": "Several sacred designations point toward an ultimate reality.",
-      "knMeaning": "ಪರಮತತ್ತ್ವವನ್ನು ಬೇರೆ ಬೇರೆ ಹೆಸರುಗಳಿಂದ ಕರೆಯಲಾಗುತ್ತದೆ."
+      "en": "People call this reality God, Lord of all, or the supreme Brahman.",
+      "knMeaning": "ಜನರು ಆ ತತ್ತ್ವವನ್ನು ದೇವ, ಸರ್ವೇಶ ಮತ್ತು ಪರಬ್ರಹ್ಮ ಎಂದು ಕರೆಯುತ್ತಾರೆ."
     },
     {
+      "line": 3,
       "kn": "ಮೂರನೆಯ ಸಾಲು",
-      "en": "Human trust in that reality can endure even without direct sight.",
-      "knMeaning": "ಕಣ್ಣಿಗೆ ಕಾಣದಿದ್ದರೂ ಮನುಷ್ಯರಲ್ಲಿ ಅದರ ಬಗ್ಗೆ ನಂಬಿಕೆ ಇರುತ್ತದೆ."
+      "en": "Though unseen, it is held in loving faith.",
+      "knMeaning": "ಕಣ್ಣಿಗೆ ಕಾಣದಿದ್ದರೂ ಅದನ್ನು ಪ್ರೀತಿಯಿಂದ ನಂಬುತ್ತಾರೆ."
     },
     {
+      "line": 4,
       "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
-      "en": "The poet invites reverence toward the mystery itself.",
-      "knMeaning": "ಆ ನಿಗೂಢತೆಯ ಮುಂದೆ ಗೌರವದಿಂದ ತಲೆಬಾಗಲು ಕವಿ ಸೂಚಿಸುತ್ತಾರೆ."
+      "en": "Bow to that wonder, Mankutimma.",
+      "knMeaning": "ಆ ವಿಸ್ಮಯಕರ ತತ್ತ್ವಕ್ಕೆ ನಮಿಸು, ಮಂಕುತಿಮ್ಮ."
     }
   ],
   "simpleMeaning": {
@@ -121,7 +192,130 @@
     "textVerified": false,
     "meaningVerified": false,
     "sourceConsulted": true,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
   },
-  "subtheme": "Mystery and humility"
+  "subtheme": "Mystery and humility",
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "Viṣṇu is invoked as the primordial source of the universe and the one who delights in the play of māyā.",
+        "kn": "ಶ್ರೀವಿಷ್ಣುವನ್ನು ವಿಶ್ವದ ಆದಿಕಾರಣ ಮತ್ತು ಮಾಯೆಯ ಲೀಲೆಯಲ್ಲಿ ತೊಡಗಿರುವವನಾಗಿ ನೆನೆಯುತ್ತದೆ."
+      },
+      "words": [
+        {
+          "kn": "ಶ್ರೀ",
+          "en": "Auspicious; venerable",
+          "knMeaning": "ಮಂಗಳಕರ, ಪೂಜ್ಯ"
+        },
+        {
+          "kn": "ವಿಷ್ಣು",
+          "en": "Viṣṇu, the all-pervading divine",
+          "knMeaning": "ಎಲ್ಲೆಡೆ ವ್ಯಾಪಿಸಿರುವ ವಿಷ್ಣು"
+        },
+        {
+          "kn": "ವಿಶ್ವಾದಿಮೂಲ",
+          "en": "Primal source of the universe (ವಿಶ್ವ + ಆದಿ + ಮೂಲ)",
+          "knMeaning": "ವಿಶ್ವದ ಆದಿಕಾರಣ"
+        },
+        {
+          "kn": "ಮಾಯಾಲೋಲ",
+          "en": "One who delights in the play of māyā",
+          "knMeaning": "ಮಾಯೆಯ ಲೀಲೆಯಲ್ಲಿ ತೊಡಗಿರುವವನು"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "People call this reality God, Lord of all, or the supreme Brahman.",
+        "kn": "ಜನರು ಆ ತತ್ತ್ವವನ್ನು ದೇವ, ಸರ್ವೇಶ ಮತ್ತು ಪರಬ್ರಹ್ಮ ಎಂದು ಕರೆಯುತ್ತಾರೆ."
+      },
+      "words": [
+        {
+          "kn": "ದೇವ",
+          "en": "God; divine",
+          "knMeaning": "ದೇವರು"
+        },
+        {
+          "kn": "ಸರ್ವೇಶ",
+          "en": "Lord of all (ಸರ್ವ + ಈಶ)",
+          "knMeaning": "ಎಲ್ಲಕ್ಕೂ ಒಡೆಯ"
+        },
+        {
+          "kn": "ಪರಬ್ಬೊಮ್ಮ",
+          "en": "Supreme Brahman; poetic Kannada form",
+          "knMeaning": "ಪರಬ್ರಹ್ಮ"
+        },
+        {
+          "kn": "ಎಂದು",
+          "en": "As; calling",
+          "knMeaning": "ಎಂಬುದಾಗಿ"
+        },
+        {
+          "kn": "ಜನಂ",
+          "en": "People",
+          "knMeaning": "ಜನರು"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "Though unseen, it is held in loving faith.",
+        "kn": "ಕಣ್ಣಿಗೆ ಕಾಣದಿದ್ದರೂ ಅದನ್ನು ಪ್ರೀತಿಯಿಂದ ನಂಬುತ್ತಾರೆ."
+      },
+      "words": [
+        {
+          "kn": "ಆವುದನು",
+          "en": "That which; the reality in question",
+          "knMeaning": "ಯಾವ ತತ್ತ್ವವನ್ನು"
+        },
+        {
+          "kn": "ಕಾಣದೊಡಂ",
+          "en": "Even though unseen",
+          "knMeaning": "ಕಾಣದಿದ್ದರೂ"
+        },
+        {
+          "kn": "ಅಳ್ತಿಯಿಂ",
+          "en": "With affection or devotion",
+          "knMeaning": "ಪ್ರೀತಿಯಿಂದ, ಭಕ್ತಿಯಿಂದ"
+        },
+        {
+          "kn": "ನಂಬಿಹುದೊ",
+          "en": "Believe in or trust",
+          "knMeaning": "ನಂಬಿರುವರೋ"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "Bow to that wonder, Mankutimma.",
+        "kn": "ಆ ವಿಸ್ಮಯಕರ ತತ್ತ್ವಕ್ಕೆ ನಮಿಸು, ಮಂಕುತಿಮ್ಮ."
+      },
+      "words": [
+        {
+          "kn": "ಆ",
+          "en": "That",
+          "knMeaning": "ಅದು"
+        },
+        {
+          "kn": "ವಿಚಿತ್ರಕೆ",
+          "en": "To that wonder",
+          "knMeaning": "ಆ ವಿಸ್ಮಯಕ್ಕೆ"
+        },
+        {
+          "kn": "ನಮಿಸೊ",
+          "en": "Bow; offer reverence",
+          "knMeaning": "ನಮಿಸು"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "The poet's signature and addressee",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }

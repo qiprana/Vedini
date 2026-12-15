@@ -23,22 +23,128 @@
   },
   "wordByWord": [
     {
-      "kn": "ಕಗ್ಗತ್ತಲೆ",
-      "en": "pitch darkness",
-      "knMeaning": "ಗಾಢ ಕತ್ತಲೆ"
+      "kn": "ದೇವರೆಂಬುದು",
+      "en": "That which is called God",
+      "knMeaning": "ದೇವರು ಎನ್ನುವುದು",
+      "line": 1
     },
     {
-      "kn": "ಗವಿ",
-      "en": "cave",
-      "knMeaning": "ಗುಹೆ"
+      "kn": "ಅದೇನು",
+      "en": "What is it?",
+      "knMeaning": "ಅದು ಏನು?",
+      "line": 1
+    },
+    {
+      "kn": "ಕಗ್ಗತ್ತಲೆಯ",
+      "en": "Of pitch darkness",
+      "knMeaning": "ಗಾಢ ಕತ್ತಲೆಯ",
+      "line": 1
+    },
+    {
+      "kn": "ಗವಿಯೆ",
+      "en": "Is it a cave?",
+      "knMeaning": "ಗುಹೆಯೇ?",
+      "line": 1
+    },
+    {
+      "kn": "ನಾವು",
+      "en": "We",
+      "knMeaning": "ನಾವು",
+      "line": 2
+    },
+    {
+      "kn": "ಅರಿಯಲಾರದೆಲ್ಲದರ",
+      "en": "Of all that we cannot know",
+      "knMeaning": "ತಿಳಿಯಲಾಗದ ಎಲ್ಲದರ",
+      "line": 2
+    },
+    {
+      "kn": "ಒಟ್ಟು",
+      "en": "Collective",
+      "knMeaning": "ಒಟ್ಟಿನ",
+      "line": 2
+    },
+    {
+      "kn": "ಹೆಸರೆ",
+      "en": "Is it a name?",
+      "knMeaning": "ಹೆಸರೇ?",
+      "line": 2
     },
     {
       "kn": "ಕಾವನೋರ್ವ",
-      "en": "one who protects",
-      "knMeaning": "ಕಾಯುವವನು"
+      "en": "One who protects",
+      "knMeaning": "ಕಾಯುವ ಒಬ್ಬನು",
+      "line": 3
+    },
+    {
+      "kn": "ಇರಲ್ಕೆ",
+      "en": "If such a one exists",
+      "knMeaning": "ಇದ್ದರೆ",
+      "line": 3
+    },
+    {
+      "kn": "ಜಗದ",
+      "en": "Of the world",
+      "knMeaning": "ಜಗತ್ತಿನ",
+      "line": 3
+    },
+    {
+      "kn": "ಕಥೆ",
+      "en": "Story; course of events",
+      "knMeaning": "ಕಥೆ",
+      "line": 3
+    },
+    {
+      "kn": "ಏಕಿಂತು",
+      "en": "Why thus?",
+      "knMeaning": "ಏಕೆ ಹೀಗೆ?",
+      "line": 3
+    },
+    {
+      "kn": "ಸಾವು",
+      "en": "Death",
+      "knMeaning": "ಮರಣ",
+      "line": 4
+    },
+    {
+      "kn": "ಹುಟ್ಟುಗಳೇನು",
+      "en": "What are births?",
+      "knMeaning": "ಹುಟ್ಟುಗಳ ಅರ್ಥವೇನು?",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "Poetic signature",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
-  "lineByLine": [],
+  "lineByLine": [
+    {
+      "line": 1,
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "What is God? Is it like a cave of deep darkness?",
+      "knMeaning": "ದೇವರು ಎಂದರೇನು? ಗಾಢ ಕತ್ತಲೆಯ ಗುಹೆಯೇ?"
+    },
+    {
+      "line": 2,
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "Or is it a collective name for everything we cannot know?",
+      "knMeaning": "ನಮಗೆ ತಿಳಿಯಲಾಗದ ಎಲ್ಲಕ್ಕೂ ಇಟ್ಟ ಒಟ್ಟಿನ ಹೆಸರೇ?"
+    },
+    {
+      "line": 3,
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "If there is a protector, why does the world's story unfold this way?",
+      "knMeaning": "ಜಗತ್ತನ್ನು ಕಾಯುವವನು ಇದ್ದರೆ ಅದರ ಕಥೆ ಹೀಗೆ ಏಕೆ?"
+    },
+    {
+      "line": 4,
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "What are death and birth?",
+      "knMeaning": "ಸಾವು ಮತ್ತು ಹುಟ್ಟು ಎಂದರೇನು?"
+    }
+  ],
   "simpleMeaning": {
     "en": "Is God a name for all we cannot understand? If someone watches over us, why does the world unfold this way? What are birth and death?",
     "kn": "ನಮಗೆ ಅರ್ಥವಾಗದ ಎಲ್ಲದಕ್ಕೂ ದೇವರೆಂದು ಕರೆಯುತ್ತೇವೆಯೇ? ಕಾಯುವವನೊಬ್ಬನಿದ್ದರೆ ಜಗತ್ತು ಹೀಗೇಕಿದೆ? ಹುಟ್ಟು ಸಾವು ಎಂದರೇನು?"
@@ -65,6 +171,124 @@
     "status": "editorial-draft",
     "textVerified": false,
     "meaningVerified": false,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
-  }
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
+  },
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "What is God? Is it like a cave of deep darkness?",
+        "kn": "ದೇವರು ಎಂದರೇನು? ಗಾಢ ಕತ್ತಲೆಯ ಗುಹೆಯೇ?"
+      },
+      "words": [
+        {
+          "kn": "ದೇವರೆಂಬುದು",
+          "en": "That which is called God",
+          "knMeaning": "ದೇವರು ಎನ್ನುವುದು"
+        },
+        {
+          "kn": "ಅದೇನು",
+          "en": "What is it?",
+          "knMeaning": "ಅದು ಏನು?"
+        },
+        {
+          "kn": "ಕಗ್ಗತ್ತಲೆಯ",
+          "en": "Of pitch darkness",
+          "knMeaning": "ಗಾಢ ಕತ್ತಲೆಯ"
+        },
+        {
+          "kn": "ಗವಿಯೆ",
+          "en": "Is it a cave?",
+          "knMeaning": "ಗುಹೆಯೇ?"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "Or is it a collective name for everything we cannot know?",
+        "kn": "ನಮಗೆ ತಿಳಿಯಲಾಗದ ಎಲ್ಲಕ್ಕೂ ಇಟ್ಟ ಒಟ್ಟಿನ ಹೆಸರೇ?"
+      },
+      "words": [
+        {
+          "kn": "ನಾವು",
+          "en": "We",
+          "knMeaning": "ನಾವು"
+        },
+        {
+          "kn": "ಅರಿಯಲಾರದೆಲ್ಲದರ",
+          "en": "Of all that we cannot know",
+          "knMeaning": "ತಿಳಿಯಲಾಗದ ಎಲ್ಲದರ"
+        },
+        {
+          "kn": "ಒಟ್ಟು",
+          "en": "Collective",
+          "knMeaning": "ಒಟ್ಟಿನ"
+        },
+        {
+          "kn": "ಹೆಸರೆ",
+          "en": "Is it a name?",
+          "knMeaning": "ಹೆಸರೇ?"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "If there is a protector, why does the world's story unfold this way?",
+        "kn": "ಜಗತ್ತನ್ನು ಕಾಯುವವನು ಇದ್ದರೆ ಅದರ ಕಥೆ ಹೀಗೆ ಏಕೆ?"
+      },
+      "words": [
+        {
+          "kn": "ಕಾವನೋರ್ವ",
+          "en": "One who protects",
+          "knMeaning": "ಕಾಯುವ ಒಬ್ಬನು"
+        },
+        {
+          "kn": "ಇರಲ್ಕೆ",
+          "en": "If such a one exists",
+          "knMeaning": "ಇದ್ದರೆ"
+        },
+        {
+          "kn": "ಜಗದ",
+          "en": "Of the world",
+          "knMeaning": "ಜಗತ್ತಿನ"
+        },
+        {
+          "kn": "ಕಥೆ",
+          "en": "Story; course of events",
+          "knMeaning": "ಕಥೆ"
+        },
+        {
+          "kn": "ಏಕಿಂತು",
+          "en": "Why thus?",
+          "knMeaning": "ಏಕೆ ಹೀಗೆ?"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "What are death and birth?",
+        "kn": "ಸಾವು ಮತ್ತು ಹುಟ್ಟು ಎಂದರೇನು?"
+      },
+      "words": [
+        {
+          "kn": "ಸಾವು",
+          "en": "Death",
+          "knMeaning": "ಮರಣ"
+        },
+        {
+          "kn": "ಹುಟ್ಟುಗಳೇನು",
+          "en": "What are births?",
+          "knMeaning": "ಹುಟ್ಟುಗಳ ಅರ್ಥವೇನು?"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "Poetic signature",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }

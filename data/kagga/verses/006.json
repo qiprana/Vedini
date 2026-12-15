@@ -23,22 +23,110 @@
   },
   "wordByWord": [
     {
-      "kn": "ಒಗಟು",
-      "en": "riddle",
-      "knMeaning": "ಬಿಡಿಸಬೇಕಾದ ಪ್ರಶ್ನೆ"
+      "kn": "ಒಗಟೆಯೇನೀ",
+      "en": "Is this a riddle?",
+      "knMeaning": "ಇದು ಒಗಟೇ?",
+      "line": 1
     },
     {
-      "kn": "ಸೊಜಿಗ",
-      "en": "wonder",
-      "knMeaning": "ಅಚ್ಚರಿ"
+      "kn": "ಸೃಷ್ಟಿ",
+      "en": "Creation",
+      "knMeaning": "ಸೃಷ್ಟಿ",
+      "line": 1
+    },
+    {
+      "kn": "ಬಾಳಿನರ್ಥವದೇನು",
+      "en": "What is life's meaning?",
+      "knMeaning": "ಬಾಳಿನ ಅರ್ಥವೇನು?",
+      "line": 1
+    },
+    {
+      "kn": "ಬಗೆದು",
+      "en": "Thinking through",
+      "knMeaning": "ಆಲೋಚಿಸಿ",
+      "line": 2
+    },
+    {
+      "kn": "ಬಿಡಿಸುವರಾರು",
+      "en": "Who can unravel?",
+      "knMeaning": "ಬಿಡಿಸುವವರು ಯಾರು?",
+      "line": 2
+    },
+    {
+      "kn": "ಸೊಜಿಗವನಿದನು",
+      "en": "This wonder",
+      "knMeaning": "ಈ ಅಚ್ಚರಿಯನ್ನು",
+      "line": 2
+    },
+    {
+      "kn": "ಜಗವ",
+      "en": "The world",
+      "knMeaning": "ಜಗತ್ತನ್ನು",
+      "line": 3
+    },
+    {
+      "kn": "ನಿರವಿಸಿದ",
+      "en": "Arranged or formed",
+      "knMeaning": "ರೂಪಿಸಿದ",
+      "line": 3
+    },
+    {
+      "kn": "ಕೈಯೊಂದಾದೊಡ",
+      "en": "If the shaping hand is one",
+      "knMeaning": "ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆಗಿದ್ದರೆ",
+      "line": 3
+    },
+    {
+      "kn": "ಏಕಿಂತು",
+      "en": "Why thus?",
+      "knMeaning": "ಏಕೆ ಹೀಗೆ?",
+      "line": 3
+    },
+    {
+      "kn": "ಬಗೆಬಗೆಯ",
+      "en": "Of many kinds",
+      "knMeaning": "ವಿವಿಧ ರೀತಿಯ",
+      "line": 4
     },
     {
       "kn": "ಜೀವಗತಿ",
-      "en": "course of a life",
-      "knMeaning": "ಬದುಕಿನ ಹಾದಿ"
+      "en": "Course of life",
+      "knMeaning": "ಬದುಕಿನ ಗತಿ",
+      "line": 4
+    },
+    {
+      "kn": "ಮಂಕುತಿಮ್ಮ",
+      "en": "Poetic signature",
+      "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ",
+      "line": 4
     }
   ],
-  "lineByLine": [],
+  "lineByLine": [
+    {
+      "line": 1,
+      "kn": "ಮೊದಲ ಸಾಲು",
+      "en": "Is creation a riddle? What is the meaning of life?",
+      "knMeaning": "ಈ ಸೃಷ್ಟಿ ಒಗಟೇ? ಬದುಕಿನ ಅರ್ಥವೇನು?"
+    },
+    {
+      "line": 2,
+      "kn": "ಎರಡನೆಯ ಸಾಲು",
+      "en": "Who can reflect on and unravel this wonder?",
+      "knMeaning": "ಈ ಅಚ್ಚರಿಯನ್ನು ಆಲೋಚಿಸಿ ಬಿಡಿಸಬಲ್ಲವರು ಯಾರು?"
+    },
+    {
+      "line": 3,
+      "kn": "ಮೂರನೆಯ ಸಾಲು",
+      "en": "If one hand shaped the world, why is it thus?",
+      "knMeaning": "ಜಗತ್ತನ್ನು ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆಗಿದ್ದರೆ ಹೀಗೆ ಏಕೆ?"
+    },
+    {
+      "line": 4,
+      "kn": "ನಾಲ್ಕನೆಯ ಸಾಲು",
+      "en": "Why do lives follow such different courses?",
+      "knMeaning": "ಜೀವಿಗಳ ಬದುಕಿನ ಗತಿ ಏಕೆ ಬಗೆಬಗೆಯಾಗಿದೆ?"
+    }
+  ],
   "simpleMeaning": {
     "en": "Who can unravel the mystery of life? If one hand arranged the world, why do lives take such different paths?",
     "kn": "ಬಾಳಿನ ಈ ಒಗಟನ್ನು ಬಿಡಿಸುವವರು ಯಾರು? ಜಗತ್ತನ್ನು ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆದರೆ ಜೀವಿಗಳ ಬದುಕು ಇಷ್ಟು ಬೇರೆ ಬೇರೆ ಏಕೆ?"
@@ -65,6 +153,109 @@
     "status": "editorial-draft",
     "textVerified": false,
     "meaningVerified": false,
-    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release."
-  }
+    "notes": "Transcribed from supplied book photo, p. 2. Check spellings against print before final release. Four-line glosses are editorial drafts; poetic compounds and spellings need Kannada review. Source text unchanged."
+  },
+  "segments": [
+    {
+      "line": 1,
+      "meaning": {
+        "en": "Is creation a riddle? What is the meaning of life?",
+        "kn": "ಈ ಸೃಷ್ಟಿ ಒಗಟೇ? ಬದುಕಿನ ಅರ್ಥವೇನು?"
+      },
+      "words": [
+        {
+          "kn": "ಒಗಟೆಯೇನೀ",
+          "en": "Is this a riddle?",
+          "knMeaning": "ಇದು ಒಗಟೇ?"
+        },
+        {
+          "kn": "ಸೃಷ್ಟಿ",
+          "en": "Creation",
+          "knMeaning": "ಸೃಷ್ಟಿ"
+        },
+        {
+          "kn": "ಬಾಳಿನರ್ಥವದೇನು",
+          "en": "What is life's meaning?",
+          "knMeaning": "ಬಾಳಿನ ಅರ್ಥವೇನು?"
+        }
+      ]
+    },
+    {
+      "line": 2,
+      "meaning": {
+        "en": "Who can reflect on and unravel this wonder?",
+        "kn": "ಈ ಅಚ್ಚರಿಯನ್ನು ಆಲೋಚಿಸಿ ಬಿಡಿಸಬಲ್ಲವರು ಯಾರು?"
+      },
+      "words": [
+        {
+          "kn": "ಬಗೆದು",
+          "en": "Thinking through",
+          "knMeaning": "ಆಲೋಚಿಸಿ"
+        },
+        {
+          "kn": "ಬಿಡಿಸುವರಾರು",
+          "en": "Who can unravel?",
+          "knMeaning": "ಬಿಡಿಸುವವರು ಯಾರು?"
+        },
+        {
+          "kn": "ಸೊಜಿಗವನಿದನು",
+          "en": "This wonder",
+          "knMeaning": "ಈ ಅಚ್ಚರಿಯನ್ನು"
+        }
+      ]
+    },
+    {
+      "line": 3,
+      "meaning": {
+        "en": "If one hand shaped the world, why is it thus?",
+        "kn": "ಜಗತ್ತನ್ನು ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆಗಿದ್ದರೆ ಹೀಗೆ ಏಕೆ?"
+      },
+      "words": [
+        {
+          "kn": "ಜಗವ",
+          "en": "The world",
+          "knMeaning": "ಜಗತ್ತನ್ನು"
+        },
+        {
+          "kn": "ನಿರವಿಸಿದ",
+          "en": "Arranged or formed",
+          "knMeaning": "ರೂಪಿಸಿದ"
+        },
+        {
+          "kn": "ಕೈಯೊಂದಾದೊಡ",
+          "en": "If the shaping hand is one",
+          "knMeaning": "ರೂಪಿಸಿದ ಕೈ ಒಂದೇ ಆಗಿದ್ದರೆ"
+        },
+        {
+          "kn": "ಏಕಿಂತು",
+          "en": "Why thus?",
+          "knMeaning": "ಏಕೆ ಹೀಗೆ?"
+        }
+      ]
+    },
+    {
+      "line": 4,
+      "meaning": {
+        "en": "Why do lives follow such different courses?",
+        "kn": "ಜೀವಿಗಳ ಬದುಕಿನ ಗತಿ ಏಕೆ ಬಗೆಬಗೆಯಾಗಿದೆ?"
+      },
+      "words": [
+        {
+          "kn": "ಬಗೆಬಗೆಯ",
+          "en": "Of many kinds",
+          "knMeaning": "ವಿವಿಧ ರೀತಿಯ"
+        },
+        {
+          "kn": "ಜೀವಗತಿ",
+          "en": "Course of life",
+          "knMeaning": "ಬದುಕಿನ ಗತಿ"
+        },
+        {
+          "kn": "ಮಂಕುತಿಮ್ಮ",
+          "en": "Poetic signature",
+          "knMeaning": "ಕವಿಯ ಅಂಕಿತನಾಮ"
+        }
+      ]
+    }
+  ]
 }
