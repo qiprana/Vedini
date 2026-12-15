@@ -1,0 +1,36 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:900}});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/kagga/?mode=study');
+ await page.locator('#kagga-card').waitFor({state:'visible'});
+ assert.match(await page.locator('#title').innerText(),/Kagga 001/);
+ const dock=await page.locator('#practice-dock').boundingBox(),reader=await page.locator('.study-main-content').boundingBox(),left=await page.locator('.verse-reading-panel').boundingBox(),right=await page.locator('.verse-names-panel').boundingBox();
+ assert.ok(dock&&reader&&dock.x+dock.width<=reader.x+2,'Desktop chanting dock must be left of study content');
+ assert.ok(left&&right&&left.x+left.width<=right.x+2,'Desktop verse and word meanings must be side by side');
+ assert.equal(await page.locator('#words details').count(),7);
+ assert.equal(await page.locator('#dock-play').isDisabled(),true);
+ await page.locator('#words details summary').first().click();
+ assert.equal(await page.locator('#words details').first().getAttribute('open'),'');
+ await page.locator('#vedini-reading-language').selectOption('kn');
+ await page.waitForFunction(()=>document.getElementById('simple').lang==='kn');
+ assert.match(await page.locator('#simple').innerText(),/[\u0c80-\u0cff]/u);
+ await page.locator('#practice-dock-toggle').click();
+ assert.equal(await page.locator('#practice-dock-toggle').getAttribute('aria-expanded'),'false');
+ await page.locator('#verse-selector').selectOption('2');
+ await page.waitForFunction(()=>document.getElementById('title').textContent.includes('002'));
+ assert.equal(await page.locator('#simple-section').isVisible(),false);
+ assert.equal(await page.locator('#words details').count(),0);
+ await page.locator('#search').fill('devotion');
+ await page.waitForFunction(()=>document.getElementById('title').textContent.includes('001'));
+ assert.equal(await page.locator('#verse-selector option').count(),1);
+ await page.setViewportSize({width:390,height:844});await page.reload();
+ await page.locator('#kagga-card').waitFor({state:'visible'});
+ const ml=await page.locator('.verse-reading-panel').boundingBox(),mr=await page.locator('.verse-names-panel').boundingBox();
+ assert.ok(ml&&mr&&mr.y>=ml.y+ml.height-2,'Mobile study panels must stack');
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'No horizontal page overflow');
+ assert.deepEqual(errors,[]);
+ console.log('Kagga shared-reader desktop/mobile smoke checks passed');
+}finally{await browser.close();}

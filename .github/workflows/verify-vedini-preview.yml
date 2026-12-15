@@ -34,6 +34,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: |
+          node --check kagga/kagga.js
+          node --check scripts/test_kagga_reader_browser.mjs
           node --check app.js
           node --check lalita-source-review.js
           node --check vidura/vidura.js
@@ -66,3 +68,4 @@ jobs:
           sleep 2
           node scripts/smoke_vedini_browser.mjs
           node scripts/test_kannada_iast_browser.mjs
+          node scripts/test_kagga_reader_browser.mjs

@@ -13,3 +13,20 @@
 .kagga-page .name-section .name-study-list .compact-name-row>summary .name-written{overflow-wrap:anywhere}
 .kagga-page .kagga-empty{margin:7px 0;color:#526459;font-size:15px}
 @media(max-width:760px){body .reader-page.kagga-page #reader .verse-content-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* Same desktop workspace and panel hierarchy as Lalita; no custom card system. */
+body .kagga-page .study-workspace{margin-top:0}
+body .kagga-page #practice-dock .practice-dock-body button:disabled,body .kagga-page #practice-dock input:disabled{opacity:.5;cursor:not-allowed}
+body .kagga-page .kagga-card-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+body .kagga-page .kagga-card-actions button{font:600 13px/1.4 system-ui,sans-serif;color:#426b50;background:#f5f9f3;border:1px solid #b9cbb8;border-radius:8px;padding:8px 11px;opacity:.55;cursor:not-allowed}
+body main.page.reader-page.kagga-page #reader .vedini-study-card .verse-reading-panel .verse-script.kannada{font-weight:700!important}
+body main.page.reader-page.kagga-page #reader .vedini-study-card .verse-reading-panel .verse-inline-meaning p{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+body main.page.reader-page.kagga-page #reader .vedini-study-card .verse-names-panel .name-audio-card>.compact-name-row{margin-left:0!important}
+body main.page.reader-page.kagga-page #reader .vedini-study-card .verse-names-panel .name-section .compact-name-row>summary{padding-left:12px!important}
+body main.page.reader-page.kagga-page #reader .vedini-study-card .verse-names-panel .name-section .name-summary-grid .name-identity-inline{grid-template-columns:25px minmax(0,1fr)!important}
+body .kagga-page #practice-dock.is-collapsed #practice-dock-body{display:none!important}
+@media(max-width:620px){
+ body .reader-page.kagga-page .study-workspace{padding-bottom:0!important}
+ body .reader-page.kagga-page #practice-dock.vedini-compact-player{position:relative!important;inset:auto!important;width:100%!important;max-height:none!important;margin-bottom:12px!important;border-radius:13px!important}
+ body .reader-page.kagga-page #practice-dock.is-collapsed .dock-live,body .reader-page.kagga-page #practice-dock.is-collapsed .practice-dock-transport,body .reader-page.kagga-page #practice-dock.is-collapsed .dock-status{display:none!important}
+}
